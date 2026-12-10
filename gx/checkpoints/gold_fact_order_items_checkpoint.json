@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "name": "update_data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "c53212d0-1285-4315-82d4-0088d5ed2615",
+  "name": "gold_fact_order_items_checkpoint",
+  "result_format": {
+    "result_format": "SUMMARY"
+  },
+  "validation_definitions": [
+    {
+      "id": "cf83fa04-9542-48b2-a274-1f308611446c",
+      "name": "gold_fact_order_items_vd"
+    }
+  ]
+}

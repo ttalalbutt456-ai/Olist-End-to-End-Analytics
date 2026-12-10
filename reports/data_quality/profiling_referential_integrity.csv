@@ -1,0 +1,13 @@
+child,parent,child_rows,orphan_rows,orphan_distinct_values,coverage_pct
+orders.customer_id,customers.customer_id,99441,0,0,100.0
+order_items.order_id,orders.order_id,112650,0,0,100.0
+order_items.product_id,products.product_id,112650,0,0,100.0
+order_items.seller_id,sellers.seller_id,112650,0,0,100.0
+order_payments.order_id,orders.order_id,103886,0,0,100.0
+order_reviews.order_id,orders.order_id,99224,0,0,100.0
+products.product_category_name,category_translation.product_category_name,32341,13,2,99.96
+customers.customer_zip_code_prefix,geolocation.geolocation_zip_code_prefix,99441,278,157,99.72
+sellers.seller_zip_code_prefix,geolocation.geolocation_zip_code_prefix,3095,7,7,99.774
+orders.order_id,order_items.order_id (orders lacking order_items),99441,775,775,99.221
+orders.order_id,order_payments.order_id (orders lacking order_payments),99441,1,1,99.999
+orders.order_id,order_reviews.order_id (orders lacking order_reviews),99441,768,768,99.228

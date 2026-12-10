@@ -1,0 +1,29 @@
+category,rule,severity,baseline_before,optimized_before,directlake_before,optimized_after,directlake_after
+Maintenance,Visible objects with no description,1,160,26,26,0,0
+Formatting,Do not summarize numeric columns,3,40,0,0,0,0
+Performance,Do not use floating point data types,2,26,0,0,0,0
+DAX Expressions,Use the DIVIDE function for division,2,12,0,0,0,0
+Formatting,Whole numbers should be formatted with thousands separators and no decimals,2,11,7,7,0,0
+Formatting,Percentages should be formatted with thousands separators and 1 decimal,2,10,12,12,0,0
+Formatting,First letter of objects must be capitalized,1,10,7,7,7,7
+Formatting,Hide foreign keys,2,10,0,0,0,0
+DAX Expressions,Filter column values with proper syntax,2,9,0,0,0,0
+Maintenance,Remove roles with no members,1,6,6,6,6,6
+Formatting,Provide format string for measures,3,6,0,0,0,0
+DAX Expressions,Column references should be fully qualified,3,6,6,6,0,0
+Formatting,Mark primary keys,1,4,0,0,0,0
+Formatting,Hide fact table columns,2,4,0,0,0,0
+Formatting,Month (as a string) must be sorted,2,3,1,1,0,0
+Maintenance,Ensure tables have relationships,1,2,2,2,2,2
+Formatting,Add data category for columns,1,2,2,2,0,0
+Performance,Reduce usage of calculated columns that use the RELATED function,2,2,0,0,0,0
+Formatting,"Provide format string for ""Date"" columns",1,1,1,1,1,1
+Maintenance,Remove unnecessary columns,2,1,4,4,1,1
+Performance,Check if bi-directional and many-to-many relationships are valid,1,1,0,0,0,0
+Performance,Check if dynamic row level security (RLS) is necessary,1,1,1,1,1,1
+Performance,Date/calendar tables should be marked as a date table,2,1,0,0,0,0
+DAX Expressions,Inactive relationships that are never activated,2,1,1,1,0,0
+Performance,Model should have a date table,2,1,0,0,0,0
+Performance,Remove redundant columns in related tables,2,1,0,0,0,0
+Performance,Set IsAvailableInMdx to false on non-attribute columns,2,1,0,0,0,0
+Performance,Reduce usage of calculated tables,2,0,0,1,0,1

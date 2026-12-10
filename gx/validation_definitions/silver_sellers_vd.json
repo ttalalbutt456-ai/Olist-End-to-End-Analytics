@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "00b3f330-968d-412d-9181-d93092896d12",
+      "name": "silver_sellers"
+    },
+    "batch_definition": {
+      "id": "4cbc64fe-ffac-4ba0-8ffa-d6ac4a4b91a0",
+      "name": "silver_sellers_whole"
+    },
+    "datasource": {
+      "id": "e6c16be5-ce7d-4db1-815a-5b7b3812056e",
+      "name": "olist_silver"
+    }
+  },
+  "id": "342762a4-e715-4df2-a280-4d17ada3d511",
+  "name": "silver_sellers_vd",
+  "suite": {
+    "id": "40ffca9e-cec4-4cfd-9373-f22669e2f7e6",
+    "name": "silver_sellers_suite"
+  }
+}

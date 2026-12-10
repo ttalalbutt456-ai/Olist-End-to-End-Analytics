@@ -1,0 +1,18 @@
+check,count
+geolocation points outside Brazil bounding box,31
+customer_state not a valid Brazilian UF,0
+seller_state not a valid Brazilian UF,0
+order_items price <= 0,0
+order_items freight_value < 0,0
+order_items freight_value == 0,383
+payments payment_value == 0,9
+payments installments == 0,2
+payments type 'not_defined',3
+products weight_g == 0,4
+products missing category,610
+zip prefixes stored with <5 digits (leading zero lost) - customers,0
+zip prefixes stored with <5 digits (leading zero lost) - sellers,0
+review_score outside 1..5,0
+orders with >1 review,551
+review_id shared by >1 order (rows),1603
+customer_unique_id with >1 customer_id (repeat buyers),2997

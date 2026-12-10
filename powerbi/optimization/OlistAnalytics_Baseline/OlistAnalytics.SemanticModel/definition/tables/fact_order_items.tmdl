@@ -1,0 +1,176 @@
+table fact_order_items
+	lineageTag: 03e4b1ae-3302-5f3a-8ae8-29a24d6ff8c4
+
+	column order_item_key
+		dataType: int64
+		lineageTag: 3ba9fda3-f71b-5e8c-83df-afc65f793165
+		summarizeBy: none
+		sourceColumn: order_item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 608af598-a0a1-5f2a-84e2-f658cd82508c
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 302ca56b-bafa-53e0-912c-1f571402e42f
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_key
+		dataType: int64
+		lineageTag: 732921ff-7fae-516b-9e4d-347cb3dde040
+		summarizeBy: none
+		sourceColumn: order_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		lineageTag: 192b8483-dc25-5061-a6bc-8ec46b9859ca
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_key
+		dataType: int64
+		lineageTag: 484f6ef7-a053-5ab1-81c8-f0f01b8b852b
+		summarizeBy: none
+		sourceColumn: seller_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		lineageTag: ccbb0177-d0fd-58d2-b41b-f824d286bb2d
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date_key
+		dataType: int64
+		lineageTag: d66c0189-36dd-5ef4-a212-c709ad3a025a
+		summarizeBy: none
+		sourceColumn: purchase_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_limit_date_key
+		dataType: int64
+		lineageTag: bdda2cb5-9557-5311-a761-c402a91919c1
+		summarizeBy: none
+		sourceColumn: shipping_limit_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		formatString: \R$ #,0.00;-\R$ #,0.00;\R$ #,0.00
+		lineageTag: f291d708-f6ee-5fde-a7da-182ba1c4f834
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_value
+		dataType: double
+		formatString: \R$ #,0.00;-\R$ #,0.00;\R$ #,0.00
+		lineageTag: 8519dd07-719e-5a52-b20b-a05a13195908
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_total
+		dataType: double
+		formatString: \R$ #,0.00;-\R$ #,0.00;\R$ #,0.00
+		lineageTag: ec077959-ffad-56e0-9e4c-cd30fb6d0fa8
+		summarizeBy: sum
+		sourceColumn: item_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: d6124ca2-2e52-5a70-965b-624f73ccee70
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_revenue_order
+		dataType: boolean
+		lineageTag: a902e8bf-5a88-58db-bfb5-9220c7006146
+		summarizeBy: none
+		sourceColumn: is_revenue_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_delivered
+		dataType: boolean
+		lineageTag: 8416ecbd-7811-5196-9f55-9ca17096d282
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: boolean
+		lineageTag: bb898cce-2912-5868-a8cb-3e4bd3e367e4
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: c1d9ad25-24fb-5171-999c-34aab8e89e39
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_customer_distance_km
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 76822a89-c4a5-5f96-991e-082c74274787
+		summarizeBy: sum
+		sourceColumn: seller_customer_distance_km
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_region_calc = RELATED(dim_customer[customer_region])
+		dataType: string
+		lineageTag: 1ea9febe-d656-5dab-bd8f-313f575c7c05
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_calc = RELATED(dim_product[product_category])
+		dataType: string
+		lineageTag: e94cc294-c6b8-5b6b-949b-23e6c7ef24d5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_order_items = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(GoldFolder & "fact_order_items.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

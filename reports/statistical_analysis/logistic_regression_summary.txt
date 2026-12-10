@@ -1,0 +1,50 @@
+                 Generalized Linear Model Regression Results                  
+==============================================================================
+Dep. Variable:               negative   No. Observations:                95824
+Model:                            GLM   Df Residuals:                    95789
+Model Family:                Binomial   Df Model:                           34
+Link Function:                  Logit   Scale:                          1.0000
+Method:                          IRLS   Log-Likelihood:                -30457.
+Date:                Mon, 07 Dec 2026   Deviance:                       60914.
+Time:                        01:53:46   Pearson chi2:                 9.63e+04
+No. Iterations:                    19   Pseudo R-squ. (CS):             0.1216
+Covariance Type:                  HC1                                         
+================================================================================================================================
+                                                                   coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------------------------------------
+Intercept                                                       -3.3623      0.131    -25.731      0.000      -3.618      -3.106
+C(customer_region)[T.North]                                      0.0538      0.087      0.615      0.539      -0.118       0.225
+C(customer_region)[T.Northeast]                                  0.0196      0.055      0.355      0.723      -0.089       0.128
+C(customer_region)[T.South]                                     -0.0962      0.053     -1.829      0.067      -0.199       0.007
+C(customer_region)[T.Southeast]                                 -0.0009      0.046     -0.019      0.984      -0.091       0.089
+C(payment_fe)[T.credit_card]                                     0.0703      0.028      2.519      0.012       0.016       0.125
+C(payment_fe)[T.debit_card]                                      0.0554      0.096      0.578      0.563      -0.132       0.243
+C(payment_fe)[T.other]                                          37.2408      1.416     26.299      0.000      34.465      40.016
+C(payment_fe)[T.voucher]                                         0.2216      0.064      3.445      0.001       0.096       0.348
+C(month_fe, Treatment(reference='2018-01'))[T.2016-10]           0.4737      0.179      2.649      0.008       0.123       0.824
+C(month_fe, Treatment(reference='2018-01'))[T.2017-01]          -0.0235      0.125     -0.187      0.852      -0.269       0.222
+C(month_fe, Treatment(reference='2018-01'))[T.2017-02]          -0.0820      0.092     -0.892      0.373      -0.262       0.098
+C(month_fe, Treatment(reference='2018-01'))[T.2017-03]          -0.1723      0.079     -2.193      0.028      -0.326      -0.018
+C(month_fe, Treatment(reference='2018-01'))[T.2017-04]          -0.1094      0.079     -1.383      0.167      -0.264       0.046
+C(month_fe, Treatment(reference='2018-01'))[T.2017-05]          -0.2276      0.072     -3.164      0.002      -0.369      -0.087
+C(month_fe, Treatment(reference='2018-01'))[T.2017-06]          -0.1308      0.073     -1.798      0.072      -0.273       0.012
+C(month_fe, Treatment(reference='2018-01'))[T.2017-07]          -0.2622      0.068     -3.849      0.000      -0.396      -0.129
+C(month_fe, Treatment(reference='2018-01'))[T.2017-08]          -0.3332      0.068     -4.865      0.000      -0.467      -0.199
+C(month_fe, Treatment(reference='2018-01'))[T.2017-09]          -0.3046      0.068     -4.503      0.000      -0.437      -0.172
+C(month_fe, Treatment(reference='2018-01'))[T.2017-10]          -0.2123      0.064     -3.320      0.001      -0.338      -0.087
+C(month_fe, Treatment(reference='2018-01'))[T.2017-11]          -0.0875      0.052     -1.689      0.091      -0.189       0.014
+C(month_fe, Treatment(reference='2018-01'))[T.2017-12]           0.0051      0.056      0.090      0.928      -0.105       0.116
+C(month_fe, Treatment(reference='2018-01'))[T.2018-02]           0.1179      0.051      2.299      0.022       0.017       0.218
+C(month_fe, Treatment(reference='2018-01'))[T.2018-03]           0.0196      0.051      0.386      0.699      -0.080       0.119
+C(month_fe, Treatment(reference='2018-01'))[T.2018-04]          -0.1611      0.055     -2.926      0.003      -0.269      -0.053
+C(month_fe, Treatment(reference='2018-01'))[T.2018-05]          -0.4043      0.058     -6.916      0.000      -0.519      -0.290
+C(month_fe, Treatment(reference='2018-01'))[T.2018-06]          -0.1862      0.058     -3.195      0.001      -0.300      -0.072
+C(month_fe, Treatment(reference='2018-01'))[T.2018-07]          -0.3308      0.060     -5.505      0.000      -0.449      -0.213
+C(month_fe, Treatment(reference='2018-01'))[T.2018-08]          -0.5124      0.061     -8.447      0.000      -0.631      -0.393
+C(month_fe, Treatment(reference='2018-01'))[T.sparse_months]   -18.0708      1.001    -18.046      0.000     -20.033     -16.108
+late                                                             2.8556      0.030     94.397      0.000       2.796       2.915
+log_order_value                                                  0.1751      0.020      8.772      0.000       0.136       0.214
+freight_share                                                    0.8167      0.126      6.499      0.000       0.570       1.063
+multi_item                                                       0.9845      0.034     28.698      0.000       0.917       1.052
+multi_seller                                                     1.2812      0.064     19.990      0.000       1.156       1.407
+================================================================================================================================

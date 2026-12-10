@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "46f92123-e671-442c-9050-b88c69cf86a5",
+      "name": "gold_dim_customer"
+    },
+    "batch_definition": {
+      "id": "f7f6b11e-f113-483a-9f79-938b8e345718",
+      "name": "gold_dim_customer_whole"
+    },
+    "datasource": {
+      "id": "c410ceac-8d02-439f-9179-b4413dd1962a",
+      "name": "olist_gold"
+    }
+  },
+  "id": "e3c58992-202f-4a9e-8d05-e58d40c9c998",
+  "name": "gold_dim_customer_vd",
+  "suite": {
+    "id": "f4c30685-6f2c-466b-9da2-e18da01b5784",
+    "name": "gold_dim_customer_suite"
+  }
+}

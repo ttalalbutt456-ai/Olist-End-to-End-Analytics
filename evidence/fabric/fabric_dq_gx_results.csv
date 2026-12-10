@@ -1,0 +1,292 @@
+layer,suite,expectation,column,kwargs,success,element_count,unexpected_count,unexpected_percent,observed_value,run_at
+silver,silver_customers,expect_table_row_count_to_be_between,,{'min_value': 1},True,nan,nan,nan,99441.0,2026-12-09T21:27:15.967080+00:00
+silver,silver_customers,expect_column_values_to_not_be_null,customer_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_customers,expect_column_values_to_be_unique,customer_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_customers,expect_column_values_to_not_be_null,customer_unique_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_customers,expect_column_values_to_match_regex,customer_zip_code_prefix,{'regex': '^\\d{5}$'},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_customers,expect_column_values_to_be_in_set,customer_state,"{'value_set': ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO']}",True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_customers,expect_column_values_to_not_be_null,customer_region,{},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_customers,expect_column_values_to_be_in_set,_zip_geolocated,"{'mostly': 0.99, 'value_set': [True]}",True,99441.0,279.0,0.2806,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_sellers,expect_column_values_to_not_be_null,seller_id,{},True,3095.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_sellers,expect_column_values_to_be_unique,seller_id,{},True,3095.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_sellers,expect_column_values_to_match_regex,seller_zip_code_prefix,{'regex': '^\\d{5}$'},True,3095.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_sellers,expect_column_values_to_be_in_set,seller_state,"{'value_set': ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO']}",True,3095.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_sellers,expect_column_values_to_be_in_set,_zip_geolocated,"{'mostly': 0.99, 'value_set': [True]}",True,3095.0,7.0,0.2262,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_orders,expect_column_values_to_not_be_null,order_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_orders,expect_column_values_to_be_unique,order_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_orders,expect_column_values_to_not_be_null,customer_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_orders,expect_column_values_to_be_unique,customer_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_orders,expect_column_values_to_be_in_set,order_status,"{'value_set': ['created', 'approved', 'invoiced', 'processing', 'shipped', 'delivered', 'canceled', 'unavailable']}",True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_orders,expect_column_values_to_not_be_null,order_purchase_timestamp,{},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_orders,expect_column_values_to_not_be_null,order_estimated_delivery_date,{},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_orders,expect_column_values_to_be_in_set,_ri_customer_exists,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_orders,expect_column_pair_values_a_to_be_greater_than_b,order_approved_at >= order_purchase_timestamp,"{'or_equal': True, 'ignore_row_if': 'either_value_is_missing'}",True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_orders,expect_column_pair_values_a_to_be_greater_than_b,order_delivered_customer_date >= order_purchase_timestamp,"{'or_equal': True, 'ignore_row_if': 'either_value_is_missing'}",True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_orders,expect_column_pair_values_a_to_be_greater_than_b,order_delivered_carrier_date >= order_purchase_timestamp,"{'mostly': 0.999, 'or_equal': True, 'ignore_row_if': 'either_value_is_missing'}",False,99441.0,166.0,0.17,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_orders,expect_column_pair_values_a_to_be_greater_than_b,order_estimated_delivery_date >= order_purchase_timestamp,{'or_equal': True},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_items,expect_compound_columns_to_be_unique,"['order_id', 'order_item_id']",{},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_items,expect_column_values_to_not_be_null,product_id,{},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_items,expect_column_values_to_not_be_null,seller_id,{},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_items,expect_column_values_to_be_between,order_item_id,"{'min_value': 1.0, 'max_value': 50.0}",True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_items,expect_column_values_to_be_between,price,"{'min_value': 0.01, 'max_value': 10000.0}",True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_items,expect_column_values_to_be_between,freight_value,"{'min_value': 0.0, 'max_value': 1000.0}",True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_items,expect_column_values_to_not_be_null,shipping_limit_date,{},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_items,expect_column_values_to_be_in_set,_ri_order_exists,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_items,expect_column_values_to_be_in_set,_ri_product_exists,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_items,expect_column_values_to_be_in_set,_ri_seller_exists,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_payments,expect_compound_columns_to_be_unique,"['order_id', 'payment_sequential']",{},True,103886.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_payments,expect_column_values_to_be_in_set,payment_type,"{'value_set': ['credit_card', 'boleto', 'voucher', 'debit_card', 'not_defined']}",True,103886.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_payments,expect_column_values_to_be_between,payment_value,"{'min_value': 0.0, 'max_value': 15000.0}",True,103886.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_payments,expect_column_values_to_be_between,payment_installments,"{'mostly': 0.999, 'min_value': 1.0, 'max_value': 24.0}",True,103886.0,2.0,0.0019,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_payments,expect_column_values_to_be_in_set,_ri_order_exists,{'value_set': [True]},True,103886.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_reviews,expect_column_values_to_not_be_null,review_id,{},True,99224.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_reviews,expect_compound_columns_to_be_unique,"['review_id', 'order_id']",{},True,99224.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_reviews,expect_column_pair_values_a_to_be_greater_than_b,review_answer_timestamp >= review_creation_date,{'or_equal': True},True,99224.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_reviews,expect_column_values_to_be_in_set,review_score,"{'value_set': [1, 2, 3, 4, 5]}",True,99224.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_reviews,expect_column_values_to_not_be_null,review_creation_date,{},True,99224.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_reviews,expect_column_values_to_be_in_set,_ri_order_exists,{'value_set': [True]},True,99224.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_order_reviews,expect_column_values_to_be_unique,order_id,{'mostly': 0.99},False,99224.0,1098.0,1.1066,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_products,expect_column_values_to_not_be_null,product_id,{},True,32951.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_products,expect_column_values_to_be_unique,product_id,{},True,32951.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_products,expect_column_values_to_not_be_null,product_category_name,{'mostly': 0.98},True,32951.0,610.0,1.8512,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_products,expect_column_values_to_be_in_set,_translated_when_categorised,{'value_set': [True]},True,32951.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_products,expect_column_values_to_be_between,product_weight_g,"{'min_value': 0.0, 'max_value': 50000.0}",True,32951.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_products,expect_column_values_to_be_between,product_length_cm,"{'min_value': 1.0, 'max_value': 200.0}",True,32951.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_products,expect_column_values_to_be_between,product_photos_qty,"{'min_value': 1.0, 'max_value': 30.0}",True,32951.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_geolocation,expect_column_values_to_match_regex,geolocation_zip_code_prefix,{'regex': '^\\d{5}$'},True,720496.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_geolocation,expect_column_values_to_be_between,geolocation_lat,"{'mostly': 0.999, 'min_value': -34.0, 'max_value': 5.5}",True,720496.0,27.0,0.0037,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_geolocation,expect_column_values_to_be_between,geolocation_lng,"{'mostly': 0.999, 'min_value': -74.5, 'max_value': -28.5}",True,720496.0,23.0,0.0032,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_geolocation,expect_column_values_to_be_in_set,geolocation_state,"{'value_set': ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO']}",True,720496.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_category_translation,expect_column_values_to_be_unique,product_category_name,{},True,71.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_category_translation,expect_column_values_to_not_be_null,product_category_name_english,{},True,71.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_date,expect_column_values_to_be_unique,date_key,{},True,1096.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_date,expect_column_values_to_not_be_null,date_key,{},True,1096.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_date,expect_table_row_count_to_equal,,{'value': 1096},True,nan,nan,nan,1096.0,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_customer,expect_column_values_to_be_unique,customer_key,{},True,99442.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_customer,expect_column_values_to_be_unique,customer_id,{},True,99442.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_customer,expect_column_values_to_not_be_null,customer_region,{},True,99442.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_customer,expect_column_values_to_be_in_set,customer_region,"{'value_set': ['North', 'Northeast', 'Central-West', 'Southeast', 'South', 'Unknown']}",True,99442.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_customer,expect_table_row_count_to_equal,,{'value': 99442},True,nan,nan,nan,99442.0,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_seller,expect_column_values_to_be_unique,seller_key,{},True,3096.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_seller,expect_column_values_to_be_unique,seller_id,{},True,3096.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_seller,expect_table_row_count_to_equal,,{'value': 3096},True,nan,nan,nan,3096.0,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_product,expect_column_values_to_be_unique,product_key,{},True,32952.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_product,expect_column_values_to_be_unique,product_id,{},True,32952.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_product,expect_column_values_to_not_be_null,product_category,{},True,32952.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_dim_product,expect_table_row_count_to_equal,,{'value': 32952},True,nan,nan,nan,32952.0,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_orders,expect_column_values_to_be_unique,order_key,{},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_orders,expect_column_values_to_be_unique,order_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_orders,expect_table_row_count_to_equal,,{'value': 99441},True,nan,nan,nan,99441.0,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_orders,expect_column_values_to_be_in_set,_fk_customer_in_dim,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_orders,expect_column_values_to_be_in_set,_fk_purchase_date_in_dim,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_orders,expect_column_values_to_be_in_set,_fk_delivered_date_in_dim,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_orders,expect_column_values_to_be_in_set,_late_implies_delivered,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_orders,expect_column_values_to_be_between,customer_key,{'min_value': 1.0},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_orders,expect_column_values_to_be_between,review_score,"{'min_value': 1.0, 'max_value': 5.0}",True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_orders,expect_column_values_to_be_between,payment_value,{'min_value': 0.0},True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_orders,expect_column_values_to_be_between,delivery_days,"{'min_value': 0.0, 'max_value': 365.0}",True,99441.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_unique,order_item_key,{},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_order_items,expect_compound_columns_to_be_unique,"['order_id', 'order_item_id']",{},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_order_items,expect_table_row_count_to_equal,,{'value': 112650},True,nan,nan,nan,112650.0,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_fk_customer_in_dim,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_fk_seller_in_dim,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_fk_product_in_dim,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_fk_date_in_dim,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_total_equals_price_plus_freight,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_between,seller_key,{'min_value': 1.0},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_between,product_key,{'min_value': 1.0},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_between,price,{'min_value': 0.01},True,112650.0,0.0,0.0,nan,2026-12-09T21:27:15.967080+00:00
+silver,silver_customers,expect_table_row_count_to_be_between,,{'min_value': 1},True,nan,nan,nan,99441.0,2026-12-09T20:43:51.620036+00:00
+silver,silver_customers,expect_column_values_to_not_be_null,customer_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_customers,expect_column_values_to_be_unique,customer_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_customers,expect_column_values_to_not_be_null,customer_unique_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_customers,expect_column_values_to_match_regex,customer_zip_code_prefix,{'regex': '^\\d{5}$'},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_customers,expect_column_values_to_be_in_set,customer_state,"{'value_set': ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO']}",True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_customers,expect_column_values_to_not_be_null,customer_region,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_customers,expect_column_values_to_be_in_set,_zip_geolocated,"{'mostly': 0.99, 'value_set': [True]}",True,99441.0,279.0,0.2806,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_sellers,expect_column_values_to_not_be_null,seller_id,{},True,3095.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_sellers,expect_column_values_to_be_unique,seller_id,{},True,3095.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_sellers,expect_column_values_to_match_regex,seller_zip_code_prefix,{'regex': '^\\d{5}$'},True,3095.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_sellers,expect_column_values_to_be_in_set,seller_state,"{'value_set': ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO']}",True,3095.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_sellers,expect_column_values_to_be_in_set,_zip_geolocated,"{'mostly': 0.99, 'value_set': [True]}",True,3095.0,7.0,0.2262,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_orders,expect_column_values_to_not_be_null,order_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_orders,expect_column_values_to_be_unique,order_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_orders,expect_column_values_to_not_be_null,customer_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_orders,expect_column_values_to_be_unique,customer_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_orders,expect_column_values_to_be_in_set,order_status,"{'value_set': ['created', 'approved', 'invoiced', 'processing', 'shipped', 'delivered', 'canceled', 'unavailable']}",True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_orders,expect_column_values_to_not_be_null,order_purchase_timestamp,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_orders,expect_column_values_to_not_be_null,order_estimated_delivery_date,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_orders,expect_column_values_to_be_in_set,_ri_customer_exists,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_orders,expect_column_pair_values_a_to_be_greater_than_b,order_approved_at >= order_purchase_timestamp,"{'or_equal': True, 'ignore_row_if': 'either_value_is_missing'}",True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_orders,expect_column_pair_values_a_to_be_greater_than_b,order_delivered_customer_date >= order_purchase_timestamp,"{'or_equal': True, 'ignore_row_if': 'either_value_is_missing'}",True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_orders,expect_column_pair_values_a_to_be_greater_than_b,order_delivered_carrier_date >= order_purchase_timestamp,"{'mostly': 0.999, 'or_equal': True, 'ignore_row_if': 'either_value_is_missing'}",False,99441.0,166.0,0.17,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_orders,expect_column_pair_values_a_to_be_greater_than_b,order_estimated_delivery_date >= order_purchase_timestamp,{'or_equal': True},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_items,expect_compound_columns_to_be_unique,"['order_id', 'order_item_id']",{},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_items,expect_column_values_to_not_be_null,product_id,{},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_items,expect_column_values_to_not_be_null,seller_id,{},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_items,expect_column_values_to_be_between,order_item_id,"{'min_value': 1.0, 'max_value': 50.0}",True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_items,expect_column_values_to_be_between,price,"{'min_value': 0.01, 'max_value': 10000.0}",True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_items,expect_column_values_to_be_between,freight_value,"{'min_value': 0.0, 'max_value': 1000.0}",True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_items,expect_column_values_to_not_be_null,shipping_limit_date,{},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_items,expect_column_values_to_be_in_set,_ri_order_exists,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_items,expect_column_values_to_be_in_set,_ri_product_exists,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_items,expect_column_values_to_be_in_set,_ri_seller_exists,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_payments,expect_compound_columns_to_be_unique,"['order_id', 'payment_sequential']",{},True,103886.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_payments,expect_column_values_to_be_in_set,payment_type,"{'value_set': ['credit_card', 'boleto', 'voucher', 'debit_card', 'not_defined']}",True,103886.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_payments,expect_column_values_to_be_between,payment_value,"{'min_value': 0.0, 'max_value': 15000.0}",True,103886.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_payments,expect_column_values_to_be_between,payment_installments,"{'mostly': 0.999, 'min_value': 1.0, 'max_value': 24.0}",True,103886.0,2.0,0.0019,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_payments,expect_column_values_to_be_in_set,_ri_order_exists,{'value_set': [True]},True,103886.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_reviews,expect_column_values_to_not_be_null,review_id,{},True,99224.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_reviews,expect_compound_columns_to_be_unique,"['review_id', 'order_id']",{},True,99224.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_reviews,expect_column_pair_values_a_to_be_greater_than_b,review_answer_timestamp >= review_creation_date,{'or_equal': True},True,99224.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_reviews,expect_column_values_to_be_in_set,review_score,"{'value_set': [1, 2, 3, 4, 5]}",True,99224.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_reviews,expect_column_values_to_not_be_null,review_creation_date,{},True,99224.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_reviews,expect_column_values_to_be_in_set,_ri_order_exists,{'value_set': [True]},True,99224.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_order_reviews,expect_column_values_to_be_unique,order_id,{'mostly': 0.99},False,99224.0,1098.0,1.1066,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_products,expect_column_values_to_not_be_null,product_id,{},True,32951.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_products,expect_column_values_to_be_unique,product_id,{},True,32951.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_products,expect_column_values_to_not_be_null,product_category_name,{'mostly': 0.98},True,32951.0,610.0,1.8512,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_products,expect_column_values_to_be_in_set,_translated_when_categorised,{'value_set': [True]},True,32951.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_products,expect_column_values_to_be_between,product_weight_g,"{'min_value': 0.0, 'max_value': 50000.0}",True,32951.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_products,expect_column_values_to_be_between,product_length_cm,"{'min_value': 1.0, 'max_value': 200.0}",True,32951.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_products,expect_column_values_to_be_between,product_photos_qty,"{'min_value': 1.0, 'max_value': 30.0}",True,32951.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_geolocation,expect_column_values_to_match_regex,geolocation_zip_code_prefix,{'regex': '^\\d{5}$'},True,720496.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_geolocation,expect_column_values_to_be_between,geolocation_lat,"{'mostly': 0.999, 'min_value': -34.0, 'max_value': 5.5}",True,720496.0,27.0,0.0037,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_geolocation,expect_column_values_to_be_between,geolocation_lng,"{'mostly': 0.999, 'min_value': -74.5, 'max_value': -28.5}",True,720496.0,23.0,0.0032,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_geolocation,expect_column_values_to_be_in_set,geolocation_state,"{'value_set': ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO']}",True,720496.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_category_translation,expect_column_values_to_be_unique,product_category_name,{},True,71.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_category_translation,expect_column_values_to_not_be_null,product_category_name_english,{},True,71.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_date,expect_column_values_to_be_unique,date_key,{},True,1096.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_date,expect_column_values_to_not_be_null,date_key,{},True,1096.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_date,expect_table_row_count_to_equal,,{'value': 1096},True,nan,nan,nan,1096.0,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_customer,expect_column_values_to_be_unique,customer_key,{},True,99442.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_customer,expect_column_values_to_be_unique,customer_id,{},True,99442.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_customer,expect_column_values_to_not_be_null,customer_region,{},True,99442.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_customer,expect_column_values_to_be_in_set,customer_region,"{'value_set': ['North', 'Northeast', 'Central-West', 'Southeast', 'South', 'Unknown']}",True,99442.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_customer,expect_table_row_count_to_equal,,{'value': 99442},True,nan,nan,nan,99442.0,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_seller,expect_column_values_to_be_unique,seller_key,{},True,3096.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_seller,expect_column_values_to_be_unique,seller_id,{},True,3096.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_seller,expect_table_row_count_to_equal,,{'value': 3096},True,nan,nan,nan,3096.0,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_product,expect_column_values_to_be_unique,product_key,{},True,32952.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_product,expect_column_values_to_be_unique,product_id,{},True,32952.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_product,expect_column_values_to_not_be_null,product_category,{},True,32952.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_dim_product,expect_table_row_count_to_equal,,{'value': 32952},True,nan,nan,nan,32952.0,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_orders,expect_column_values_to_be_unique,order_key,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_orders,expect_column_values_to_be_unique,order_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_orders,expect_table_row_count_to_equal,,{'value': 99441},True,nan,nan,nan,99441.0,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_orders,expect_column_values_to_be_in_set,_fk_customer_in_dim,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_orders,expect_column_values_to_be_in_set,_fk_purchase_date_in_dim,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_orders,expect_column_values_to_be_in_set,_fk_delivered_date_in_dim,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_orders,expect_column_values_to_be_in_set,_late_implies_delivered,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_orders,expect_column_values_to_be_between,customer_key,{'min_value': 1.0},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_orders,expect_column_values_to_be_between,review_score,"{'min_value': 1.0, 'max_value': 5.0}",True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_orders,expect_column_values_to_be_between,payment_value,{'min_value': 0.0},True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_orders,expect_column_values_to_be_between,delivery_days,"{'min_value': 0.0, 'max_value': 365.0}",True,99441.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_unique,order_item_key,{},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_order_items,expect_compound_columns_to_be_unique,"['order_id', 'order_item_id']",{},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_order_items,expect_table_row_count_to_equal,,{'value': 112650},True,nan,nan,nan,112650.0,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_fk_customer_in_dim,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_fk_seller_in_dim,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_fk_product_in_dim,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_fk_date_in_dim,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_total_equals_price_plus_freight,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_between,seller_key,{'min_value': 1.0},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_between,product_key,{'min_value': 1.0},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_between,price,{'min_value': 0.01},True,112650.0,0.0,0.0,nan,2026-12-09T20:43:51.620036+00:00
+silver,silver_customers,expect_table_row_count_to_be_between,,{'min_value': 1},True,nan,nan,nan,99441.0,2026-12-09T20:29:10.083675+00:00
+silver,silver_customers,expect_column_values_to_not_be_null,customer_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_customers,expect_column_values_to_be_unique,customer_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_customers,expect_column_values_to_not_be_null,customer_unique_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_customers,expect_column_values_to_match_regex,customer_zip_code_prefix,{'regex': '^\\d{5}$'},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_customers,expect_column_values_to_be_in_set,customer_state,"{'value_set': ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO']}",True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_customers,expect_column_values_to_not_be_null,customer_region,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_customers,expect_column_values_to_be_in_set,_zip_geolocated,"{'mostly': 0.99, 'value_set': [True]}",True,99441.0,279.0,0.2806,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_sellers,expect_column_values_to_not_be_null,seller_id,{},True,3095.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_sellers,expect_column_values_to_be_unique,seller_id,{},True,3095.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_sellers,expect_column_values_to_match_regex,seller_zip_code_prefix,{'regex': '^\\d{5}$'},True,3095.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_sellers,expect_column_values_to_be_in_set,seller_state,"{'value_set': ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO']}",True,3095.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_sellers,expect_column_values_to_be_in_set,_zip_geolocated,"{'mostly': 0.99, 'value_set': [True]}",True,3095.0,7.0,0.2262,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_orders,expect_column_values_to_not_be_null,order_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_orders,expect_column_values_to_be_unique,order_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_orders,expect_column_values_to_not_be_null,customer_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_orders,expect_column_values_to_be_unique,customer_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_orders,expect_column_values_to_be_in_set,order_status,"{'value_set': ['created', 'approved', 'invoiced', 'processing', 'shipped', 'delivered', 'canceled', 'unavailable']}",True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_orders,expect_column_values_to_not_be_null,order_purchase_timestamp,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_orders,expect_column_values_to_not_be_null,order_estimated_delivery_date,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_orders,expect_column_values_to_be_in_set,_ri_customer_exists,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_orders,expect_column_pair_values_a_to_be_greater_than_b,order_approved_at >= order_purchase_timestamp,"{'or_equal': True, 'ignore_row_if': 'either_value_is_missing'}",True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_orders,expect_column_pair_values_a_to_be_greater_than_b,order_delivered_customer_date >= order_purchase_timestamp,"{'or_equal': True, 'ignore_row_if': 'either_value_is_missing'}",True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_orders,expect_column_pair_values_a_to_be_greater_than_b,order_delivered_carrier_date >= order_purchase_timestamp,"{'mostly': 0.999, 'or_equal': True, 'ignore_row_if': 'either_value_is_missing'}",False,99441.0,166.0,0.17,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_orders,expect_column_pair_values_a_to_be_greater_than_b,order_estimated_delivery_date >= order_purchase_timestamp,{'or_equal': True},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_items,expect_compound_columns_to_be_unique,"['order_id', 'order_item_id']",{},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_items,expect_column_values_to_not_be_null,product_id,{},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_items,expect_column_values_to_not_be_null,seller_id,{},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_items,expect_column_values_to_be_between,order_item_id,"{'min_value': 1.0, 'max_value': 50.0}",True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_items,expect_column_values_to_be_between,price,"{'min_value': 0.01, 'max_value': 10000.0}",True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_items,expect_column_values_to_be_between,freight_value,"{'min_value': 0.0, 'max_value': 1000.0}",True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_items,expect_column_values_to_not_be_null,shipping_limit_date,{},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_items,expect_column_values_to_be_in_set,_ri_order_exists,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_items,expect_column_values_to_be_in_set,_ri_product_exists,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_items,expect_column_values_to_be_in_set,_ri_seller_exists,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_payments,expect_compound_columns_to_be_unique,"['order_id', 'payment_sequential']",{},True,103886.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_payments,expect_column_values_to_be_in_set,payment_type,"{'value_set': ['credit_card', 'boleto', 'voucher', 'debit_card', 'not_defined']}",True,103886.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_payments,expect_column_values_to_be_between,payment_value,"{'min_value': 0.0, 'max_value': 15000.0}",True,103886.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_payments,expect_column_values_to_be_between,payment_installments,"{'mostly': 0.999, 'min_value': 1.0, 'max_value': 24.0}",True,103886.0,2.0,0.0019,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_payments,expect_column_values_to_be_in_set,_ri_order_exists,{'value_set': [True]},True,103886.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_reviews,expect_column_values_to_not_be_null,review_id,{},True,99224.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_reviews,expect_compound_columns_to_be_unique,"['review_id', 'order_id']",{},True,99224.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_reviews,expect_column_pair_values_a_to_be_greater_than_b,review_answer_timestamp >= review_creation_date,{'or_equal': True},True,99224.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_reviews,expect_column_values_to_be_in_set,review_score,"{'value_set': [1, 2, 3, 4, 5]}",True,99224.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_reviews,expect_column_values_to_not_be_null,review_creation_date,{},True,99224.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_reviews,expect_column_values_to_be_in_set,_ri_order_exists,{'value_set': [True]},True,99224.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_order_reviews,expect_column_values_to_be_unique,order_id,{'mostly': 0.99},False,99224.0,1098.0,1.1066,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_products,expect_column_values_to_not_be_null,product_id,{},True,32951.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_products,expect_column_values_to_be_unique,product_id,{},True,32951.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_products,expect_column_values_to_not_be_null,product_category_name,{'mostly': 0.98},True,32951.0,610.0,1.8512,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_products,expect_column_values_to_be_in_set,_translated_when_categorised,{'value_set': [True]},True,32951.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_products,expect_column_values_to_be_between,product_weight_g,"{'min_value': 0.0, 'max_value': 50000.0}",True,32951.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_products,expect_column_values_to_be_between,product_length_cm,"{'min_value': 1.0, 'max_value': 200.0}",True,32951.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_products,expect_column_values_to_be_between,product_photos_qty,"{'min_value': 1.0, 'max_value': 30.0}",True,32951.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_geolocation,expect_column_values_to_match_regex,geolocation_zip_code_prefix,{'regex': '^\\d{5}$'},True,720496.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_geolocation,expect_column_values_to_be_between,geolocation_lat,"{'mostly': 0.999, 'min_value': -34.0, 'max_value': 5.5}",True,720496.0,27.0,0.0037,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_geolocation,expect_column_values_to_be_between,geolocation_lng,"{'mostly': 0.999, 'min_value': -74.5, 'max_value': -28.5}",True,720496.0,23.0,0.0032,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_geolocation,expect_column_values_to_be_in_set,geolocation_state,"{'value_set': ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO']}",True,720496.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_category_translation,expect_column_values_to_be_unique,product_category_name,{},True,71.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+silver,silver_category_translation,expect_column_values_to_not_be_null,product_category_name_english,{},True,71.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_date,expect_column_values_to_be_unique,date_key,{},True,1096.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_date,expect_column_values_to_not_be_null,date_key,{},True,1096.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_date,expect_table_row_count_to_equal,,{'value': 1096},True,nan,nan,nan,1096.0,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_customer,expect_column_values_to_be_unique,customer_key,{},True,99442.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_customer,expect_column_values_to_be_unique,customer_id,{},True,99442.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_customer,expect_column_values_to_not_be_null,customer_region,{},True,99442.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_customer,expect_column_values_to_be_in_set,customer_region,"{'value_set': ['North', 'Northeast', 'Central-West', 'Southeast', 'South', 'Unknown']}",True,99442.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_customer,expect_table_row_count_to_equal,,{'value': 99442},True,nan,nan,nan,99442.0,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_seller,expect_column_values_to_be_unique,seller_key,{},True,3096.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_seller,expect_column_values_to_be_unique,seller_id,{},True,3096.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_seller,expect_table_row_count_to_equal,,{'value': 3096},True,nan,nan,nan,3096.0,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_product,expect_column_values_to_be_unique,product_key,{},True,32952.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_product,expect_column_values_to_be_unique,product_id,{},True,32952.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_product,expect_column_values_to_not_be_null,product_category,{},True,32952.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_dim_product,expect_table_row_count_to_equal,,{'value': 32952},True,nan,nan,nan,32952.0,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_orders,expect_column_values_to_be_unique,order_key,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_orders,expect_column_values_to_be_unique,order_id,{},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_orders,expect_table_row_count_to_equal,,{'value': 99441},True,nan,nan,nan,99441.0,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_orders,expect_column_values_to_be_in_set,_fk_customer_in_dim,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_orders,expect_column_values_to_be_in_set,_fk_purchase_date_in_dim,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_orders,expect_column_values_to_be_in_set,_fk_delivered_date_in_dim,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_orders,expect_column_values_to_be_in_set,_late_implies_delivered,{'value_set': [True]},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_orders,expect_column_values_to_be_between,customer_key,{'min_value': 1.0},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_orders,expect_column_values_to_be_between,review_score,"{'min_value': 1.0, 'max_value': 5.0}",True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_orders,expect_column_values_to_be_between,payment_value,{'min_value': 0.0},True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_orders,expect_column_values_to_be_between,delivery_days,"{'min_value': 0.0, 'max_value': 365.0}",True,99441.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_unique,order_item_key,{},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_order_items,expect_compound_columns_to_be_unique,"['order_id', 'order_item_id']",{},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_order_items,expect_table_row_count_to_equal,,{'value': 112650},True,nan,nan,nan,112650.0,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_fk_customer_in_dim,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_fk_seller_in_dim,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_fk_product_in_dim,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_fk_date_in_dim,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_in_set,_total_equals_price_plus_freight,{'value_set': [True]},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_between,seller_key,{'min_value': 1.0},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_between,product_key,{'min_value': 1.0},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00
+gold,gold_fact_order_items,expect_column_values_to_be_between,price,{'min_value': 0.01},True,112650.0,0.0,0.0,nan,2026-12-09T20:29:10.083675+00:00

@@ -1,0 +1,11 @@
+{
+  "id": "ebac510e-dc46-4107-9724-2978f460d280",
+  "itemId": "053dbd9d-130a-40bd-8457-fe142dddf00b",
+  "jobType": "RunNotebook",
+  "invokeType": "Manual",
+  "status": "Completed",
+  "failureReason": null,
+  "rootActivityId": "216647eb-a0f9-4905-a5ea-a86578b07308",
+  "startTimeUtc": "2026-12-09T21:27:49.0295041",
+  "endTimeUtc": "2026-12-09T21:33:52.1756928"
+}

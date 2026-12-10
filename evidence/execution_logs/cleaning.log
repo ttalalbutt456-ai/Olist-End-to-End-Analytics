@@ -1,0 +1,36 @@
+2026-12-07 00:48:09,921 | INFO | cleaning | Building Silver layer from Bronze
+2026-12-07 00:48:20,277 | INFO | cleaning | geolocation: removed 279667 exact duplicate points
+2026-12-07 00:48:28,281 | INFO | cleaning | silver_customers written: 99441 rows x 9 cols
+2026-12-07 00:48:28,305 | INFO | cleaning | silver_sellers written: 3095 rows x 8 cols
+2026-12-07 00:48:29,312 | INFO | cleaning | silver_geolocation written: 720496 rows x 7 cols
+2026-12-07 00:48:29,355 | INFO | cleaning | silver_zip_centroids written: 19011 rows x 6 cols
+2026-12-07 00:48:29,802 | INFO | cleaning | silver_orders written: 99441 rows x 15 cols
+2026-12-07 00:48:30,216 | INFO | cleaning | silver_order_items written: 112650 rows x 10 cols
+2026-12-07 00:48:30,423 | INFO | cleaning | silver_order_payments written: 103886 rows x 9 cols
+2026-12-07 00:48:30,742 | INFO | cleaning | silver_order_reviews written: 99224 rows x 12 cols
+2026-12-07 00:48:30,864 | INFO | cleaning | silver_products written: 32951 rows x 16 cols
+2026-12-07 00:48:30,875 | INFO | cleaning | silver_category_translation written: 71 rows x 4 cols
+2026-12-07 00:53:06,862 | INFO | cleaning | Building Silver layer from Bronze
+2026-12-07 00:53:26,900 | INFO | cleaning | geolocation: removed 279667 exact duplicate points
+2026-12-07 00:53:43,474 | INFO | cleaning | silver_customers written: 99441 rows x 9 cols
+2026-12-07 00:53:43,515 | INFO | cleaning | silver_sellers written: 3095 rows x 8 cols
+2026-12-07 00:53:45,143 | INFO | cleaning | silver_geolocation written: 720496 rows x 7 cols
+2026-12-07 00:53:45,214 | INFO | cleaning | silver_zip_centroids written: 19011 rows x 6 cols
+2026-12-07 00:53:45,774 | INFO | cleaning | silver_orders written: 99441 rows x 15 cols
+2026-12-07 00:53:46,249 | INFO | cleaning | silver_order_items written: 112650 rows x 10 cols
+2026-12-07 00:53:46,567 | INFO | cleaning | silver_order_payments written: 103886 rows x 9 cols
+2026-12-07 00:53:47,077 | INFO | cleaning | silver_order_reviews written: 99224 rows x 12 cols
+2026-12-07 00:53:47,280 | INFO | cleaning | silver_products written: 32951 rows x 16 cols
+2026-12-07 00:53:47,303 | INFO | cleaning | silver_category_translation written: 71 rows x 4 cols
+2026-12-07 01:50:13,943 | INFO | cleaning | Building Silver layer from Bronze
+2026-12-07 01:50:32,386 | INFO | cleaning | geolocation: removed 279667 exact duplicate points
+2026-12-07 01:50:47,853 | INFO | cleaning | silver_customers written: 99441 rows x 9 cols
+2026-12-07 01:50:47,899 | INFO | cleaning | silver_sellers written: 3095 rows x 8 cols
+2026-12-07 01:50:49,411 | INFO | cleaning | silver_geolocation written: 720496 rows x 7 cols
+2026-12-07 01:50:49,484 | INFO | cleaning | silver_zip_centroids written: 19011 rows x 6 cols
+2026-12-07 01:50:49,982 | INFO | cleaning | silver_orders written: 99441 rows x 15 cols
+2026-12-07 01:50:50,436 | INFO | cleaning | silver_order_items written: 112650 rows x 10 cols
+2026-12-07 01:50:50,748 | INFO | cleaning | silver_order_payments written: 103886 rows x 9 cols
+2026-12-07 01:50:51,221 | INFO | cleaning | silver_order_reviews written: 99224 rows x 12 cols
+2026-12-07 01:50:51,400 | INFO | cleaning | silver_products written: 32951 rows x 16 cols
+2026-12-07 01:50:51,423 | INFO | cleaning | silver_category_translation written: 71 rows x 4 cols

@@ -1,0 +1,8 @@
+rule,objects,decision,justification
+First letter of objects must be capitalized,7 tables (dim_*/fact_*/security_user_region),kept,Table names match the Gold Delta tables and the Fabric lakehouse one to one; renaming only the semantic model would break that lineage and the Direct Lake table mapping.
+Remove roles with no members,6 RLS roles,kept,Members are Entra users or groups and can only be assigned after publishing to the service (Manage security on the semantic model). A PBIP must not contain real user identities.
+Check if dynamic row level security (RLS) is necessary,security_user_region table permission,kept,Dynamic RLS (one role for all regional managers via USERPRINCIPALNAME) is a requirement of the brief; the static region roles are kept alongside it.
+Ensure tables have relationships,_Measures and security_user_region,kept,_Measures is a measure-only display table; security_user_region is read only inside the RLS filter expression and must not filter the model through a relationship.
+Remove unnecessary columns,_Measures[Anchor],kept,A measure table needs at least one column; the single hidden Anchor column holds one row.
+"Provide format string for ""Date"" columns",dim_date[date],kept,The rule asks for the fixed US pattern mm/dd/yyyy; the column keeps the locale-aware Short Date format so dates follow the viewer's regional settings (Brazilian data).
+Reduce usage of calculated tables,_Measures (Direct Lake model only),kept,The Direct Lake model has no Power Query source for a measure-only table; it is a one-row DATATABLE calculated table that refers to no Direct Lake table and holds no data that needs refreshing.

@@ -1,0 +1,68 @@
+{
+  "expectations": [
+    {
+      "id": "82a4fce6-e0b0-43a1-ab36-eb7f8d6f48a9",
+      "kwargs": {
+        "column_list": [
+          "order_id",
+          "payment_sequential"
+        ]
+      },
+      "meta": {},
+      "type": "expect_compound_columns_to_be_unique"
+    },
+    {
+      "id": "540f2d32-8f91-4e27-898a-a2ece44a7e37",
+      "kwargs": {
+        "column": "payment_type",
+        "value_set": [
+          "credit_card",
+          "boleto",
+          "voucher",
+          "debit_card",
+          "not_defined"
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "e5efe0e4-ee6d-4e0e-a72e-867240f6a793",
+      "kwargs": {
+        "column": "payment_value",
+        "max_value": 15000.0,
+        "min_value": 0.0
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "178ebdd1-b0f7-4dae-866c-e18eace5a3b3",
+      "kwargs": {
+        "column": "payment_installments",
+        "max_value": 24.0,
+        "min_value": 1.0,
+        "mostly": 0.999
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "200f2124-fb4e-411f-9fd5-49b43f8c7073",
+      "kwargs": {
+        "column": "_ri_order_exists",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "1e18c9e9-045f-4366-9961-d9f4cb4e71ed",
+  "meta": {
+    "great_expectations_version": "1.3.5"
+  },
+  "name": "silver_order_payments_suite",
+  "notes": null
+}

@@ -1,0 +1,7 @@
+// Page 2 category bar
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_product[product_category],
+    "Total Revenue", [Total Revenue], "Items Sold", [Items Sold], "Seller Late Rate", [Seller Late Rate]
+)
+ORDER BY dim_product[product_category]

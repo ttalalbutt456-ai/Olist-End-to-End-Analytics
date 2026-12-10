@@ -1,0 +1,71 @@
+ layer                table                 metric       local      fabric  match note
+silver            customers                   rows    99441.00    99441.00   True     
+silver            customers            cells_equal   696087.00   696087.00   True     
+silver              sellers                   rows     3095.00     3095.00   True     
+silver              sellers            cells_equal    18570.00    18570.00   True     
+silver          geolocation                   rows   720496.00   720496.00   True     
+silver          geolocation            cells_equal  4322976.00  4322976.00   True     
+silver        zip_centroids                   rows    19011.00    19011.00   True     
+silver        zip_centroids            cells_equal    95055.00    95055.00   True     
+silver               orders                   rows    99441.00    99441.00   True     
+silver               orders            cells_equal  1292733.00  1292733.00   True     
+silver          order_items                   rows   112650.00   112650.00   True     
+silver          order_items              sum_price 13591643.70 13591643.70   True     
+silver          order_items      sum_freight_value  2251909.54  2251909.54   True     
+silver          order_items            cells_equal   901200.00   901200.00   True     
+silver       order_payments                   rows   103886.00   103886.00   True     
+silver       order_payments      sum_payment_value 16008872.12 16008872.12   True     
+silver       order_payments            cells_equal   727202.00   727202.00   True     
+silver        order_reviews                   rows    99224.00    99224.00   True     
+silver        order_reviews            cells_equal   992240.00   992240.00   True     
+silver             products                   rows    32951.00    32951.00   True     
+silver             products            cells_equal   461314.00   461314.00   True     
+silver category_translation                   rows       71.00       71.00   True     
+silver category_translation            cells_equal      142.00      142.00   True     
+  gold             dim_date                   rows     1096.00     1096.00   True     
+  gold             dim_date            cells_equal    16440.00    16440.00   True     
+  gold         dim_customer                   rows    99442.00    99442.00   True     
+  gold         dim_customer            cells_equal   994420.00   994420.00   True     
+  gold           dim_seller                   rows     3096.00     3096.00   True     
+  gold           dim_seller            cells_equal    24768.00    24768.00   True     
+  gold          dim_product                   rows    32952.00    32952.00   True     
+  gold          dim_product            cells_equal   428376.00   428376.00   True     
+  gold          fact_orders                   rows    99441.00    99441.00   True     
+  gold          fact_orders      sum_payment_value 16008872.12 16008872.12   True     
+  gold          fact_orders        sum_order_value 15843553.24 15843553.24   True     
+  gold          fact_orders     count_is_delivered    96470.00    96470.00   True     
+  gold          fact_orders          count_is_late     6534.00     6534.00   True     
+  gold          fact_orders count_is_revenue_order    98207.00    98207.00   True     
+  gold          fact_orders            cells_equal  3480435.00  3480435.00   True     
+  gold     fact_order_items                   rows   112650.00   112650.00   True     
+  gold     fact_order_items              sum_price 13591643.70 13591643.70   True     
+  gold     fact_order_items      sum_freight_value  2251909.54  2251909.54   True     
+  gold     fact_order_items         sum_item_total 15843553.24 15843553.24   True     
+  gold     fact_order_items count_is_revenue_order   112101.00   112101.00   True     
+  gold     fact_order_items            cells_equal  2027700.00  2027700.00   True     
+  gold security_user_region                   rows        6.00        6.00   True     
+  gold security_user_region            cells_equal       12.00       12.00   True     
+
+46 of 46 checks match
+
+             measure  fabric_direct_lake  local_import_model  match
+       Total Revenue        1.573553e+07        1.573553e+07   True
+        Total Orders        9.820700e+04        9.820700e+04   True
+    Delivered Orders        9.647000e+04        9.647000e+04   True
+  Late Delivery Rate        6.773090e-02        6.773090e-02   True
+Average Review Score        4.086386e+00        4.086386e+00   True
+
+ML dataset: 96470 rows in Fabric, 96470 locally; columns differing: none
+reports/data_quality/gx_validation_summary.json -> fabric_gx_validation_summary.json
+reports/data_quality/gx_validation_results.csv -> fabric_gx_validation_results.csv
+artifacts/metrics/model_comparison.csv -> fabric_model_comparison.csv
+artifacts/metrics/shap_importance_lightgbm.csv -> fabric_shap_importance_lightgbm.csv
+evidence/fabric_versions_nb_04_data_quality_gx.json -> fabric_versions_nb_04_data_quality_gx.json
+evidence/fabric_versions_nb_05_ml_late_delivery_mlflow.json -> fabric_versions_nb_05_ml_late_delivery_mlflow.json
+
+                     model  mean_cv_pr_auc_local  test_pr_auc_local  test_roc_auc_local  selected_local  mean_cv_pr_auc_fabric  test_pr_auc_fabric  test_roc_auc_fabric  selected_fabric
+           baseline_random                0.0823           0.045151            0.505745           False                 0.0823            0.045151             0.505745            False
+       logistic_regression                0.1234           0.102147            0.741735           False                 0.1234            0.102147             0.741735            False
+             decision_tree                0.1251           0.059392            0.589016           False                 0.1251            0.059392             0.589016            False
+gradient_boosting_lightgbm                0.1840           0.086656            0.687005            True                 0.1840            0.086656             0.687005             True
+        neural_network_mlp                0.1792           0.094475            0.727470           False                 0.1771            0.088684             0.712383            False

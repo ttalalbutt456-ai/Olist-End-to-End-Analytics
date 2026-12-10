@@ -1,0 +1,82 @@
+{
+  "expectations": [
+    {
+      "id": "d5e6452d-ffb0-469d-a936-0a210a9f7fc7",
+      "kwargs": {
+        "column": "review_id"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "983465aa-8bbc-46bf-ade9-f869c3e93a5b",
+      "kwargs": {
+        "column_list": [
+          "review_id",
+          "order_id"
+        ]
+      },
+      "meta": {},
+      "type": "expect_compound_columns_to_be_unique"
+    },
+    {
+      "id": "cf074d6f-942f-4e22-9945-005f42c02830",
+      "kwargs": {
+        "column": "review_score",
+        "value_set": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "1f092160-7e85-4c00-993b-a10d0aff8126",
+      "kwargs": {
+        "column": "review_creation_date"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "fef0372d-599c-46f0-9a32-415a51ea6360",
+      "kwargs": {
+        "column_A": "review_answer_timestamp",
+        "column_B": "review_creation_date",
+        "or_equal": true
+      },
+      "meta": {},
+      "type": "expect_column_pair_values_a_to_be_greater_than_b"
+    },
+    {
+      "id": "be84fab9-498e-4f2e-a971-23a1c0286b7b",
+      "kwargs": {
+        "column": "_ri_order_exists",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "33846e28-75ab-4145-b084-a79d21edd0da",
+      "kwargs": {
+        "column": "order_id",
+        "mostly": 0.99
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    }
+  ],
+  "id": "b3c3ee76-a756-4f83-a9ea-efb49b88fec9",
+  "meta": {
+    "great_expectations_version": "1.3.5"
+  },
+  "name": "silver_order_reviews_suite",
+  "notes": null
+}

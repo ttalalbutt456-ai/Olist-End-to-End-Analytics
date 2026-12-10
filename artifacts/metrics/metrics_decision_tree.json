@@ -1,0 +1,67 @@
+{
+  "model": "decision_tree",
+  "params": {
+    "max_depth": 10,
+    "min_samples_leaf": 200,
+    "class_weight": "balanced",
+    "search": "max_depth{4,6,8,10} x min_samples_leaf{50,200} on mean rolling-window PR-AUC",
+    "fit_seconds": 80.95
+  },
+  "threshold": 0.7112993458774429,
+  "valid": {
+    "roc_auc": 0.6475765102429505,
+    "pr_auc": 0.17234790001031963,
+    "accuracy": 0.8040541888629517,
+    "precision": 0.20891550232867598,
+    "recall": 0.412163640341282,
+    "f1": 0.277283096622268,
+    "threshold": 0.7112993458774429,
+    "tp": 1884,
+    "fp": 7134,
+    "tn": 38416,
+    "fn": 2687,
+    "recall_at_top10pct": 0.26514985779916866,
+    "precision_at_top10pct": 0.2418196328810854,
+    "prevalence": 0.09119929769956704
+  },
+  "test": {
+    "roc_auc": 0.5890159872773975,
+    "pr_auc": 0.05939175293301808,
+    "accuracy": 0.72049766718507,
+    "precision": 0.06397694524495677,
+    "recall": 0.39057002111189304,
+    "f1": 0.1099445324881141,
+    "threshold": 0.7112993458774429,
+    "tp": 555,
+    "fp": 8120,
+    "tn": 22609,
+    "fn": 866,
+    "recall_at_top10pct": 0.1442646023926812,
+    "precision_at_top10pct": 0.06376360808709176,
+    "prevalence": 0.04419906687402799
+  },
+  "cv": {
+    "windows": [
+      [
+        "2017-07-01",
+        "2017-10-01"
+      ],
+      [
+        "2017-10-01",
+        "2018-01-01"
+      ],
+      [
+        "2018-01-01",
+        "2018-04-01"
+      ]
+    ],
+    "window_pr_auc": [
+      0.0462,
+      0.113,
+      0.2161
+    ],
+    "mean_cv_pr_auc": 0.1251,
+    "configs_searched": 8
+  },
+  "mlflow_run_id": "6d9a8cfe5a5740a2b92286a95ba99023"
+}

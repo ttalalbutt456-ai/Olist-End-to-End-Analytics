@@ -1,0 +1,8 @@
+// Customer KPIs by year (distinct counts)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_date[year],
+    "Total Customers", [Total Customers], "Repeat Customers", [Repeat Customers],
+    "Repeat Customer Rate", [Repeat Customer Rate]
+)
+ORDER BY dim_date[year]

@@ -1,0 +1,11 @@
+rule,violations,pct_of_orders
+approved_before_purchase,0,0.0
+carrier_before_approval,1359,1.3666
+carrier_before_purchase,166,0.1669
+delivered_before_carrier,23,0.0231
+delivered_before_purchase,0,0.0
+estimated_before_purchase,0,0.0
+delivered_status_without_delivery_date,8,0.008
+delivered_status_without_approval,14,0.0141
+delivery_date_on_non_delivered_status,6,0.006
+canceled_but_delivered_date,6,0.006

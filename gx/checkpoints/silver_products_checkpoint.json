@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "name": "update_data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "b68e725d-6b20-4be9-ace3-6ef4e21c222f",
+  "name": "silver_products_checkpoint",
+  "result_format": {
+    "result_format": "SUMMARY"
+  },
+  "validation_definitions": [
+    {
+      "id": "0283b7ee-d7b6-420a-975f-03425b1c5c5d",
+      "name": "silver_products_vd"
+    }
+  ]
+}

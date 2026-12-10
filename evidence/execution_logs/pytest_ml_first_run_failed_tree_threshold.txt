@@ -1,0 +1,25 @@
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+  C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+  C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+  C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\.venv\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_models.py::test_models_beat_no_skill - assert 0.58896830706...
+1 failed, 15 passed, 15 warnings in 6.94s

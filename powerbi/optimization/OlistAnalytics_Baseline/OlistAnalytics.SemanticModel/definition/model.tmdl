@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["TMDL-Generator"]
+
+ref table _Measures
+ref table dim_date
+ref table dim_customer
+ref table dim_seller
+ref table dim_product
+ref table fact_orders
+ref table fact_order_items
+ref table security_user_region
+
+ref role 'Region - North'
+ref role 'Region - Northeast'
+ref role 'Region - Central-West'
+ref role 'Region - Southeast'
+ref role 'Region - South'
+ref role 'Regional Manager (dynamic)'
+
+ref expression GoldFolder

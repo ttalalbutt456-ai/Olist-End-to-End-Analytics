@@ -1,0 +1,41 @@
+{
+  "refresh_request_status": 202,
+  "refresh": {
+    "requestId": "e36f9795-1203-43a1-87ab-6eff4e84015c",
+    "id": 9284786,
+    "refreshType": "ViaEnhancedApi",
+    "startTime": "2026-12-09T20:46:27.383Z",
+    "endTime": "2026-12-09T20:46:35.617Z",
+    "status": "Completed",
+    "extendedStatus": "Completed",
+    "refreshAttempts": [
+      {
+        "attemptId": 1,
+        "startTime": "2026-12-09T20:46:28.130953Z",
+        "endTime": "2026-12-09T20:46:35.6165063Z",
+        "type": "Data",
+        "executionMetrics": []
+      }
+    ]
+  },
+  "check_query_status": 200,
+  "check_query": {
+    "results": [
+      {
+        "tables": [
+          {
+            "rows": [
+              {
+                "[Total Revenue]": 15735527.03,
+                "[Total Orders]": 98207,
+                "[Delivered Orders]": 96470,
+                "[Late Delivery Rate]": 0.06773090079817559,
+                "[Average Review Score]": 4.086386346822333
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

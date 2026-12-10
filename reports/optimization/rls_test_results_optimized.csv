@@ -1,0 +1,14 @@
+model,security_context,expected_regions,visible_regions,visible_revenue,expected_revenue,visible_orders,result
+optimized,no role (model author),"Central-West,North,Northeast,South,Southeast","Central-West,North,Northeast,South,Southeast",15735527.03,15735527.03,98207,PASS
+optimized,role: Region - North,North,North,409725.36,409725.36,1834,PASS
+optimized,role: Region - Northeast,Northeast,Northeast,1872583.31,1872583.31,9305,PASS
+optimized,role: Region - Central-West,Central-West,Central-West,1013752.38,1013752.38,5729,PASS
+optimized,role: Region - Southeast,Southeast,Southeast,10159955.08,10159955.08,67339,PASS
+optimized,role: Region - South,South,South,2279510.9,2279510.9,14000,PASS
+optimized,dynamic role expression with USERPRINCIPALNAME() = manager.north@olist-demo.example,North,North,409725.36,409725.36,1834,PASS
+optimized,dynamic role expression with USERPRINCIPALNAME() = manager.northeast@olist-demo.example,Northeast,Northeast,1872583.31,1872583.31,9305,PASS
+optimized,dynamic role expression with USERPRINCIPALNAME() = manager.centralwest@olist-demo.example,Central-West,Central-West,1013752.38,1013752.38,5729,PASS
+optimized,dynamic role expression with USERPRINCIPALNAME() = manager.southeast@olist-demo.example,Southeast,Southeast,10159955.08,10159955.08,67339,PASS
+optimized,dynamic role expression with USERPRINCIPALNAME() = manager.south@olist-demo.example,South,South,2279510.9,2279510.9,14000,PASS
+optimized,dynamic role expression with USERPRINCIPALNAME() = director.national@olist-demo.example,"Central-West,North,Northeast,South,Southeast","Central-West,North,Northeast,South,Southeast",15735527.03,15735527.03,98207,PASS
+optimized,dynamic role expression with USERPRINCIPALNAME() = unknown.person@olist-demo.example,(none),(none),0.0,0.0,0,PASS

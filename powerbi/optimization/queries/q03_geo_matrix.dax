@@ -1,0 +1,9 @@
+// Page 2 region > state matrix
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_customer[customer_region], dim_customer[customer_state],
+    "Total Revenue", [Total Revenue], "Total Orders", [Total Orders], "Average Order Value", [Average Order Value],
+    "Late Delivery Rate", [Late Delivery Rate], "Average Review Score", [Average Review Score],
+    "Total Customers", [Total Customers]
+)
+ORDER BY dim_customer[customer_region], dim_customer[customer_state]

@@ -1,0 +1,92 @@
+START packages
+FAILED packages
+Traceback (most recent call last):
+  File "/tmp/ipykernel_6180/2158686371.py", line 39, in ensure
+    m, how = importlib.import_module(module), "preinstalled in the Fabric runtime"
+             ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shap'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/ipykernel_6180/2158686371.py", line 14, in step
+    yield
+  File "/tmp/ipykernel_6180/2158686371.py", line 60, in <module>
+    ensure("shap", "shap==0.46.0", "shap>=0.46")
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ipykernel_6180/2158686371.py", line 49, in ensure
+    m = importlib.import_module(module)
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 919, in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 879, in _load_backward_compatible
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/synapse/ml/internal_utils/import_hooks/__init__.py", line 303, in load_module
+    module = self.loader.load_module(fullname)
+  File "<frozen importlib._bootstrap_external>", line 677, in _check_name_wrapper
+  File "<frozen importlib._bootstrap_external>", line 1204, in load_module
+  File "<frozen importlib._bootstrap_external>", line 1028, in load_module
+  File "<frozen importlib._bootstrap>", line 537, in _load_module_shim
+  File "<frozen importlib._bootstrap>", line 966, in _load
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/shap/__init__.py", line 45, in <module>
+    from . import plots
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 919, in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 879, in _load_backward_compatible
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/synapse/ml/internal_utils/import_hooks/__init__.py", line 303, in load_module
+    module = self.loader.load_module(fullname)
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/shap/plots/__init__.py", line 6, in <module>
+    from ._bar import bar
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 919, in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 879, in _load_backward_compatible
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/synapse/ml/internal_utils/import_hooks/__init__.py", line 303, in load_module
+    module = self.loader.load_module(fullname)
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/shap/plots/_bar.py", line 9, in <module>
+    from . import colors
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 919, in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 879, in _load_backward_compatible
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/synapse/ml/internal_utils/import_hooks/__init__.py", line 303, in load_module
+    module = self.loader.load_module(fullname)
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/shap/plots/colors/__init__.py", line 1, in <module>
+    from ._colors import (
+    ...<13 lines>...
+    )
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 919, in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 879, in _load_backward_compatible
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/synapse/ml/internal_utils/import_hooks/__init__.py", line 303, in load_module
+    module = self.loader.load_module(fullname)
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/shap/plots/colors/_colors.py", line 23, in <module>
+    blue_rgb = lch2rgb(blue_lch)
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/shap/plots/colors/_colors.py", line 13, in lch2rgb
+    return lab2rgb(lch2lab([[x]]))[0][0]
+                   ~~~~~~~^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/shap/plots/colors/_colorconv.py", line 372, in lch2lab
+    lch = _prepare_lab_array(lch)
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/shap/plots/colors/_colorconv.py", line 387, in _prepare_lab_array
+    return img_as_float(arr, force_copy=True)
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/shap/plots/colors/_colorconv.py", line 993, in img_as_float
+    return convert(image, np.floating, force_copy)
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.13/site-packages/shap/plots/colors/_colorconv.py", line 819, in convert
+    if np.issubdtype(dtype_in, np.dtype(dtype).type):
+                               ~~~~~~~~^^^^^^^
+TypeError: Converting `np.inexact` or `np.floating` to a dtype not allowed
+

@@ -1,0 +1,131 @@
+{
+  "expectations": [
+    {
+      "id": "223f7b46-294d-42e2-97d7-7aac53d42b1c",
+      "kwargs": {
+        "column": "order_id"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "1f7dab07-9951-491e-bbba-3872de8e4d2e",
+      "kwargs": {
+        "column": "order_id"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "99922748-540e-49be-aaf1-5abd726b80da",
+      "kwargs": {
+        "column": "customer_id"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "459bebd0-f71d-4549-8a14-a08b2bb4fbc2",
+      "kwargs": {
+        "column": "customer_id"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "f643047f-b0d6-44c7-ae52-7662c9778218",
+      "kwargs": {
+        "column": "order_status",
+        "value_set": [
+          "created",
+          "approved",
+          "invoiced",
+          "processing",
+          "shipped",
+          "delivered",
+          "canceled",
+          "unavailable"
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "fc99ce7d-5980-475c-bcc7-92628a84dc13",
+      "kwargs": {
+        "column": "order_purchase_timestamp"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "e54b17d0-5fb0-4534-a3b9-b3fa3a1046cb",
+      "kwargs": {
+        "column": "order_estimated_delivery_date"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f2f5ca6a-c3f0-4435-b07c-52d46c1bbe38",
+      "kwargs": {
+        "column": "_ri_customer_exists",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "1ef371b4-8679-4155-854f-043d289771d4",
+      "kwargs": {
+        "column_A": "order_approved_at",
+        "column_B": "order_purchase_timestamp",
+        "ignore_row_if": "either_value_is_missing",
+        "or_equal": true
+      },
+      "meta": {},
+      "type": "expect_column_pair_values_a_to_be_greater_than_b"
+    },
+    {
+      "id": "07f48e75-f92e-4657-8f84-888ef4883a2f",
+      "kwargs": {
+        "column_A": "order_delivered_customer_date",
+        "column_B": "order_purchase_timestamp",
+        "ignore_row_if": "either_value_is_missing",
+        "or_equal": true
+      },
+      "meta": {},
+      "type": "expect_column_pair_values_a_to_be_greater_than_b"
+    },
+    {
+      "id": "1330ce3e-1570-44fd-bb1c-9687071b6a67",
+      "kwargs": {
+        "column_A": "order_delivered_carrier_date",
+        "column_B": "order_purchase_timestamp",
+        "ignore_row_if": "either_value_is_missing",
+        "mostly": 0.999,
+        "or_equal": true
+      },
+      "meta": {},
+      "type": "expect_column_pair_values_a_to_be_greater_than_b"
+    },
+    {
+      "id": "74f35dd8-83b3-41ed-96de-934eb44fd6fe",
+      "kwargs": {
+        "column_A": "order_estimated_delivery_date",
+        "column_B": "order_purchase_timestamp",
+        "or_equal": true
+      },
+      "meta": {},
+      "type": "expect_column_pair_values_a_to_be_greater_than_b"
+    }
+  ],
+  "id": "7c19d16a-61d3-43d1-a3b8-50830cf43114",
+  "meta": {
+    "great_expectations_version": "1.3.5"
+  },
+  "name": "silver_orders_suite",
+  "notes": null
+}

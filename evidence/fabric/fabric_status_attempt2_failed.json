@@ -1,0 +1,241 @@
+{
+  "items": [
+    {
+      "type": "Report",
+      "name": "Olist Analytics Report"
+    },
+    {
+      "type": "SemanticModel",
+      "name": "OlistAnalytics"
+    },
+    {
+      "type": "SQLEndpoint",
+      "name": "lh_olist"
+    },
+    {
+      "type": "Lakehouse",
+      "name": "lh_olist"
+    },
+    {
+      "type": "Notebook",
+      "name": "nb_01_bronze_audit"
+    },
+    {
+      "type": "Notebook",
+      "name": "nb_02_silver_cleaning"
+    },
+    {
+      "type": "Notebook",
+      "name": "nb_03_gold_star_schema"
+    },
+    {
+      "type": "Notebook",
+      "name": "nb_04_data_quality_gx"
+    },
+    {
+      "type": "Notebook",
+      "name": "nb_05_ml_late_delivery_mlflow"
+    },
+    {
+      "type": "DataPipeline",
+      "name": "pl_ingest_olist_bronze"
+    }
+  ],
+  "pipeline_runs": [
+    {
+      "id": "670e17d4-3de5-46a6-b101-f6916993e09b",
+      "status": "Failed",
+      "startTimeUtc": "2026-12-08T20:20:43.5558061",
+      "endTimeUtc": "2026-12-08T20:29:31.66",
+      "failureReason": {
+        "requestId": "3ee87af3-d7f0-4a88-a80d-a63529dfaa33",
+        "errorCode": "2451",
+        "message": "Operation on target Data quality validation (GX) failed: Notebook execution failed at Notebook service with http status code - '200', please check the Run logs on Notebook, additional details - '{\"errorCode\":\"200\",\"errorName\":\"ModuleNotFoundError\",\"errorValue\":\"No module named 'great_expectations'\",\"message\":\"Notebook execution is in Failed state, runId: ad8501c8-8d2c-49df-869f-d142b7920b09\"}' : ",
+        "isRetriable": false
+      }
+    },
+    {
+      "id": "3bf819ce-811f-4d06-8ec3-ddd398e34eba",
+      "status": "Failed",
+      "startTimeUtc": "2026-12-08T19:58:38.1493895",
+      "endTimeUtc": "2026-12-08T20:08:51.72",
+      "failureReason": {
+        "requestId": "3ee87af3-d7f0-4a88-a80d-a63529dfaa33",
+        "errorCode": "2451",
+        "message": "Operation on target Data quality validation (GX) failed: Notebook execution failed at Notebook service with http status code - '200', please check the Run logs on Notebook, additional details - '{\"errorCode\":\"200\",\"errorName\":\"MagicUsageError\",\"errorValue\":\"%pip magic command is disabled. Find more details in https://learn.microsoft.com/en-us/fabric/data-engineering/library-management#inline-installation\",\"message\":\"Notebook execution is in Failed state, runId: b04406e6-f11c-4b13-9453-aba206e3a869\"}' : ",
+        "isRetriable": false
+      }
+    }
+  ],
+  "latest_run_activities": [
+    {
+      "activity": "ForEach source file",
+      "type": "ForEach",
+      "status": "Succeeded",
+      "start": "2026-12-08T20:20:54.6321927Z",
+      "end": "2026-12-08T20:22:07.5207247Z",
+      "duration_ms": 72888,
+      "rows_copied": null,
+      "error": ""
+    },
+    {
+      "activity": "Copy CSV to Bronze table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "start": "2026-12-08T20:20:55.0511548Z",
+      "end": "2026-12-08T20:21:18.6418879Z",
+      "duration_ms": 23590,
+      "rows_copied": 1000163,
+      "error": ""
+    },
+    {
+      "activity": "Copy CSV to Bronze table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "start": "2026-12-08T20:20:55.0296744Z",
+      "end": "2026-12-08T20:21:17.3498907Z",
+      "duration_ms": 22320,
+      "rows_copied": 99441,
+      "error": ""
+    },
+    {
+      "activity": "Copy CSV to Bronze table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "start": "2026-12-08T20:20:55.0351708Z",
+      "end": "2026-12-08T20:21:18.8401779Z",
+      "duration_ms": 23805,
+      "rows_copied": 112650,
+      "error": ""
+    },
+    {
+      "activity": "Copy CSV to Bronze table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "start": "2026-12-08T20:20:55.0368075Z",
+      "end": "2026-12-08T20:21:18.5947182Z",
+      "duration_ms": 23557,
+      "rows_copied": 103886,
+      "error": ""
+    },
+    {
+      "activity": "Copy CSV to Bronze table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "start": "2026-12-08T20:21:18.9777442Z",
+      "end": "2026-12-08T20:21:39.3478905Z",
+      "duration_ms": 20370,
+      "rows_copied": 99224,
+      "error": ""
+    },
+    {
+      "activity": "Copy CSV to Bronze table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "start": "2026-12-08T20:21:20.0738152Z",
+      "end": "2026-12-08T20:21:42.5866135Z",
+      "duration_ms": 22512,
+      "rows_copied": 99441,
+      "error": ""
+    },
+    {
+      "activity": "Copy CSV to Bronze table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "start": "2026-12-08T20:21:20.1778693Z",
+      "end": "2026-12-08T20:21:42.6609813Z",
+      "duration_ms": 22483,
+      "rows_copied": 3095,
+      "error": ""
+    },
+    {
+      "activity": "Copy CSV to Bronze table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "start": "2026-12-08T20:21:20.4172788Z",
+      "end": "2026-12-08T20:21:39.9546635Z",
+      "duration_ms": 19537,
+      "rows_copied": 32951,
+      "error": ""
+    },
+    {
+      "activity": "Copy CSV to Bronze table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "start": "2026-12-08T20:21:40.8780165Z",
+      "end": "2026-12-08T20:22:05.990028Z",
+      "duration_ms": 25112,
+      "rows_copied": 71,
+      "error": ""
+    },
+    {
+      "activity": "Bronze audit and ingestion log",
+      "type": "TridentNotebook",
+      "status": "Succeeded",
+      "start": "2026-12-08T20:22:07.9939657Z",
+      "end": "2026-12-08T20:23:34.8990445Z",
+      "duration_ms": 86905,
+      "rows_copied": null,
+      "error": ""
+    },
+    {
+      "activity": "Silver cleaning",
+      "type": "TridentNotebook",
+      "status": "Succeeded",
+      "start": "2026-12-08T20:23:36.3747782Z",
+      "end": "2026-12-08T20:26:12.9750491Z",
+      "duration_ms": 156600,
+      "rows_copied": null,
+      "error": ""
+    },
+    {
+      "activity": "Gold star schema",
+      "type": "TridentNotebook",
+      "status": "Succeeded",
+      "start": "2026-12-08T20:26:14.5781035Z",
+      "end": "2026-12-08T20:28:21.4035932Z",
+      "duration_ms": 126825,
+      "rows_copied": null,
+      "error": ""
+    },
+    {
+      "activity": "Data quality validation (GX)",
+      "type": "TridentNotebook",
+      "status": "Failed",
+      "start": "2026-12-08T20:28:22.8588846Z",
+      "end": "2026-12-08T20:29:29.4549166Z",
+      "duration_ms": 66596,
+      "rows_copied": null,
+      "error": "Notebook execution failed at Notebook service with http status code - '200', please check the Run logs on Notebook, additional details - '{\"errorCode\":\"200\",\"errorName\":\"ModuleNotFoundError\",\"errorValue\":\"No module named 'great_expectations'\",\"message\":\"Notebook execution is in Failed state, runId: "
+    }
+  ],
+  "lakehouse_tables": [
+    "bronze_geolocation",
+    "bronze_customers",
+    "bronze_order_items",
+    "bronze_order_payments",
+    "bronze_sellers",
+    "bronze_products",
+    "bronze_order_reviews",
+    "bronze_orders",
+    "bronze_category_translation",
+    "bronze_ingestion_log",
+    "silver_customers",
+    "silver_sellers",
+    "silver_geolocation",
+    "silver_zip_centroids",
+    "silver_orders",
+    "silver_order_items",
+    "silver_order_payments",
+    "silver_order_reviews",
+    "silver_category_translation",
+    "silver_products",
+    "dim_date",
+    "dim_customer",
+    "dim_seller",
+    "dim_product",
+    "fact_orders",
+    "fact_order_items",
+    "security_user_region"
+  ]
+}

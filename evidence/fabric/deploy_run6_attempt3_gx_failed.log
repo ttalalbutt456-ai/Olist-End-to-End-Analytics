@@ -1,0 +1,99 @@
+workspace 14ef9de9-aab0-42fc-b6b6-4ae3f884fd40 lakehouse 70be3bc7-0fd3-4463-8e17-b4d834a72c75
+already in OneLake olist_customers_dataset.csv
+already in OneLake olist_geolocation_dataset.csv
+already in OneLake olist_order_items_dataset.csv
+already in OneLake olist_order_payments_dataset.csv
+already in OneLake olist_order_reviews_dataset.csv
+already in OneLake olist_orders_dataset.csv
+already in OneLake olist_products_dataset.csv
+already in OneLake olist_sellers_dataset.csv
+already in OneLake product_category_name_translation.csv
+notebooks {'nb_01_bronze_audit': 'd4d4a43f-324e-45eb-b8f2-61d4b221c6db', 'nb_02_silver_cleaning': 'f005d715-aff3-4aac-9100-d5d55fc8e48e', 'nb_03_gold_star_schema': '339ee3ec-f879-447a-9ede-9c6c2ddcb916', 'nb_04_data_quality_gx': '3909baec-d574-42e8-8674-f6bbdddba104', 'nb_05_ml_late_delivery_mlflow': '053dbd9d-130a-40bd-8457-fe142dddf00b'}
+  job Pipeline NotStarted
+  job Pipeline NotStarted
+  job Pipeline NotStarted
+  job Pipeline NotStarted
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline Failed
+pipeline run Failed
+SQL endpoint metadata sync Succeeded
+  model refresh Completed
+{
+  "workspace_name": "Olist Analytics",
+  "workspace_id": "14ef9de9-aab0-42fc-b6b6-4ae3f884fd40",
+  "lakehouse_id": "70be3bc7-0fd3-4463-8e17-b4d834a72c75",
+  "notebooks": {
+    "nb_01_bronze_audit": "d4d4a43f-324e-45eb-b8f2-61d4b221c6db",
+    "nb_02_silver_cleaning": "f005d715-aff3-4aac-9100-d5d55fc8e48e",
+    "nb_03_gold_star_schema": "339ee3ec-f879-447a-9ede-9c6c2ddcb916",
+    "nb_04_data_quality_gx": "3909baec-d574-42e8-8674-f6bbdddba104",
+    "nb_05_ml_late_delivery_mlflow": "053dbd9d-130a-40bd-8457-fe142dddf00b"
+  },
+  "pipeline_id": "e29f6bfe-9a82-4c07-bcbb-cb51b176bba0",
+  "pipeline_run": {
+    "id": "0a7c7999-e52e-45f6-832b-231a7d7a180e",
+    "itemId": "e29f6bfe-9a82-4c07-bcbb-cb51b176bba0",
+    "jobType": "Pipeline",
+    "invokeType": "Manual",
+    "status": "Failed",
+    "failureReason": {
+      "requestId": "ae64ba82-f116-4512-aec2-0712a245024b",
+      "errorCode": "2451",
+      "message": "Operation on target Data quality validation (GX) failed: Notebook execution failed at Notebook service with http status code - '200', please check the Run logs on Notebook, additional details - '{\"errorCode\":\"200\",\"errorName\":\"RuntimeError\",\"errorValue\":\"pip install great_expectations==1.3.5 failed:  0.7.2, 0.7.3, 0.7.4, 0.7.5, 0.7.6, 0.7.7, 0.7.8, 0.7.9, 0.7.10, 0.7.11, 0.8.0a1, 0.8.0a2, 0.8.0a3, 0.8.0a4, 0.8.0, 0.8.1, 0.8.2, 0.8.2.post0, 0.8.3, 0.8.4, 0.8.4.post0, 0.8.5, 0.8.6, 0.8.7, 0.8.8, 0.9.0b0, 0.9.0b1, 0.9.0b2, 0.9.0, 0.9.1, 0.9.2, 0.9.3, 0.9.4, 0.9.5, 0.9.6, 0.9.7, 0.9.8, 0.9.9, 0.9.10, 0.9.11, 0.10.0, 0.10.1, 0.10.2, 0.10.3, 0.10.4, 0.10.5, 0.10.6, 0.10.7, 0.10.8, 0.10.9, 0.10.10, 0.10.11, 0.10.12, 0.11.0b0, 0.11.0, 0.11.1, 0.11.2, 0.11.3, 0.11.4, 0.11.5, 0.11.6, 0.11.7, 0.11.8, 0.11.9, 0.12.0, 0.12.1, 0.12.2, 0.12.3, 0.12.4, 0.12.5, 0.12.6, 0.12.7, 0.12.8, 0.12.9, 0.12.10, 0.13.0, 0.13.1, 0.13.2, 0.13.3, 0.13.4, 0.13.5, 0.13.6, 0.13.7, 0.13.8, 0.13.9, 0.13.10, 0.13.11, 0.13.12, 0.13.13, 0.13.14, 0",
+      "isRetriable": false
+    },
+    "rootActivityId": "baaf5d93-35f1-4e30-892e-154e60a98f80",
+    "startTimeUtc": "2026-12-09T20:14:29.5327176",
+    "endTimeUtc": "2026-12-09T20:23:19.05"
+  },
+  "semantic_model_id": "4ceade6a-d5c5-42f3-b74e-8520742dec16",
+  "report_id": "6d96d332-2bd8-4070-9c12-cd6fb98d92f0",
+  "sql_endpoint_sync": "Succeeded",
+  "model_check": {
+    "refresh_request_status": 202,
+    "refresh": {
+      "requestId": "b65c2e3f-9d23-4161-8836-02d4f1f58f46",
+      "id": 9284388,
+      "refreshType": "ViaEnhancedApi",
+      "startTime": "2026-12-09T20:25:11.543Z",
+      "endTime": "2026-12-09T20:25:25.303Z",
+      "status": "Completed",
+      "extendedStatus": "Completed",
+      "refreshAttempts": [
+        {
+          "attemptId": 1,
+          "startTime": "2026-12-09T20:25:12.27845Z",
+          "endTime": "2026-12-09T20:25:25.3036071Z",
+          "type": "Data",
+          "executionMetrics": []
+        }
+      ]
+    },
+    "check_query_status": 200
+  }
+}
+exit=0

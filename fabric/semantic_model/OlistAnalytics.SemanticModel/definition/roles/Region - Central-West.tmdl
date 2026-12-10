@@ -1,0 +1,8 @@
+role 'Region - Central-West'
+	modelPermission: read
+
+	tablePermission dim_customer = dim_customer[customer_region] = "Central-West"
+
+	tablePermission security_user_region = FALSE()
+
+	annotation PBI_Id = 03c15680894b5e429225cfbbb017067e

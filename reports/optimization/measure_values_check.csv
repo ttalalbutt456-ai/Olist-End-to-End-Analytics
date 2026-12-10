@@ -1,0 +1,49 @@
+measure,value_baseline,error_baseline,value_optimized,error_optimized,equal,python_reference,matches_python
+Total Revenue,15735527.030000046,,15735527.03,,True,15735527.03,True
+Product Revenue (GMV),13494400.739999777,,13494400.74,,True,13494400.74,True
+Freight Revenue,2241126.29,,2241126.29,,True,2241126.29,True
+Total Payments,15739137.009999922,,15739137.01,,True,15739137.01,True
+Average Order Value,160.22816123086994,,160.2282,,True,160.23,True
+Revenue PY,7142223.070000002,,7142223.07,,True,,
+Revenue YoY %,1.2031693599847255,,1.2031693599847195,,True,,
+Revenue PM,15735527.030000027,,15735527.03,,True,,
+Revenue MoM %,1.1837195828775198e-15,,0.0,,True,,
+Revenue YTD,8593303.959999995,,8593303.96,,True,,
+Revenue % of Total,1.0,,1.0,,True,,
+Total Orders,98207.0,,98207.0,,True,98207.0,True
+All Orders,99441.0,,99441.0,,True,99441.0,True
+Canceled Orders,1234.0,,1234.0,,True,,
+Cancellation Rate,0.0124093683691837,,0.0124093683691837,,True,,
+Items Sold,112101.0,,112101.0,,True,,
+Items per Order,1.1414766768152984,,1.1414766768152984,,True,,
+Total Customers,94990.0,,94990.0,,True,94990.0,True
+Repeat Customers,2888.0,,2888.0,,True,,
+Repeat Customer Rate,0.0304032003368775,,0.0304032003368775,,True,0.0304,True
+Active Sellers,3053.0,,3053.0,,True,3053.0,True
+Revenue per Seller,5154.119564362937,,5154.1196,,True,,
+Delivered Orders,96470.0,,96470.0,,True,96470.0,True
+Late Orders,6534.0,,6534.0,,True,,
+Late Delivery Rate,0.0677309007981755,,0.0677309007981755,,True,0.0677,True
+On-Time Delivery Rate,0.9322690992018244,,0.9322690992018244,,True,,
+Avg Delivery Days,12.55820130610554,,12.5582,,True,12.56,True
+Avg Promised Days,23.736365191251164,,23.7361,,True,23.74,True
+Avg Days Late,10.620140801958984,,10.620140801958984,,True,,
+Avg Approval Hours,10.419073035122572,,10.4191,,True,,
+Average Review Score,4.086386346822333,,4.086386346822333,,True,4.086,True
+Reviewed Orders,98673.0,,98673.0,,True,,
+Negative Review Rate,0.1468892199487195,,0.1468892199487195,,True,,
+Avg Review - Late,2.270490518727472,,2.270490518727472,,True,2.2705,True
+Avg Review - On Time,4.290386055923885,,4.290386055923885,,True,4.2904,True
+Review Gap (On Time - Late),2.0198955371964127,,2.0198955371964127,,True,,
+Negative Review Rate - Late,0.6241968343519825,,0.6241968343519825,,True,0.6242,True
+Negative Review Rate - On Time,0.0926735462808716,,0.0926735462808716,,True,0.0927,True
+Seller Delivered Orders,96470.0,,96470.0,,True,,
+Seller Late Rate,0.0677309007981755,,0.0677309007981755,,True,,
+Seller Avg Review,4.104660069242318,,4.104660069242318,,True,,
+Seller Late Rate (30+ orders),0.0677309007981755,,0.0677309007981755,,True,,
+Seller Avg Review (30+ orders),4.104660069242318,,4.104660069242318,,True,,
+Seller Revenue (30+ orders),15735527.030000046,,15735527.03,,True,,
+Orders with Date Issues,189.0,,189.0,,True,,
+Delivered Status Without Date,8.0,,8.0,,True,,
+Orders Without Review,768.0,,768.0,,True,,
+Items Without Category,1589.0,,1589.0,,True,,

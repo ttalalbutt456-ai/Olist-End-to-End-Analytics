@@ -1,0 +1,146 @@
+{
+  "audit": [
+    {
+      "column": "order_delivered_customer_date",
+      "reason": "Actual delivery timestamp - it defines the target itself.",
+      "action": "removed"
+    },
+    {
+      "column": "delivery_days / delay_days",
+      "reason": "Derived from the actual delivery date (target leakage).",
+      "action": "removed"
+    },
+    {
+      "column": "order_delivered_carrier_date",
+      "reason": "Carrier hand-over happens days after approval; unknown at prediction time.",
+      "action": "removed"
+    },
+    {
+      "column": "carrier_handover_days",
+      "reason": "Derived from carrier hand-over date (future information).",
+      "action": "removed"
+    },
+    {
+      "column": "order_status",
+      "reason": "Final status ('delivered', 'canceled') is only known at the end of the order lifecycle.",
+      "action": "removed"
+    },
+    {
+      "column": "review_score / review_comment_* / review dates",
+      "reason": "Written after delivery; also reflects lateness (reverse causality).",
+      "action": "removed"
+    },
+    {
+      "column": "payment_value (sum)",
+      "reason": "Known at checkout but redundant with order_value (price+freight); dropped to avoid duplication.",
+      "action": "removed (redundant)"
+    },
+    {
+      "column": "seller / lane historical late rate computed on the full dataset",
+      "reason": "Would include future orders' outcomes (temporal leakage).",
+      "action": "replaced by point-in-time version using only deliveries completed before the order's purchase"
+    },
+    {
+      "column": "random train/test split",
+      "reason": "Would let the model learn from orders placed after the test orders.",
+      "action": "replaced by a chronological split (train < valid < test)"
+    },
+    {
+      "column": "customer_unique_id / order_id / seller_id as raw IDs",
+      "reason": "High-cardinality identifiers -> memorisation, not generalisation.",
+      "action": "removed"
+    },
+    {
+      "column": "past orders' delivery / hand-over times",
+      "reason": "Outcomes of OTHER orders are legitimate history only once those orders have finished.",
+      "action": "used only through point-in-time aggregates (lane mean delivery days, seller mean hand-over days, platform late rate of the last 14 days) over orders delivered strictly before the purchase timestamp"
+    },
+    {
+      "column": "shipping_limit_date",
+      "reason": "Seller hand-over deadline set by the platform when the order is confirmed; ASSUMED known at approval (Olist documents it as the seller's deadline, not an observed event).",
+      "action": "kept as handling_window_days (assumption)"
+    },
+    {
+      "column": "labels of training orders purchased just before a validation window or the test period",
+      "reason": "Their delivery outcome is only observed a few weeks later, inside the next window; no FEATURE uses an outcome before it is observed, but the training LABEL of those last orders would not yet be known in production. A production retrain needs a label-maturity gap (train only on orders whose promised date has passed).",
+      "action": "accepted and disclosed (affects only the last ~3-4 weeks before each cut-off)"
+    }
+  ],
+  "programmatic_checks": {
+    "forbidden_features_used": [],
+    "train_max_purchase": "2017-12-31 23:29:31",
+    "valid_min_purchase": "2018-01-01 02:48:41",
+    "valid_max_purchase": "2018-03-31 23:54:10",
+    "test_min_purchase": "2018-04-01 00:11:32",
+    "chronological_ok": true,
+    "order_overlap_train_test": 0,
+    "max_single_feature_auc": {
+      "feature": "orders_last_7d",
+      "single_feature_auc": 0.6484
+    },
+    "single_feature_auc_top10": [
+      {
+        "feature": "orders_last_7d",
+        "single_feature_auc": 0.6484
+      },
+      {
+        "feature": "purchase_month",
+        "single_feature_auc": 0.6174
+      },
+      {
+        "feature": "cstate_prior_late_rate",
+        "single_feature_auc": 0.6171
+      },
+      {
+        "feature": "lane_prior_mean_delivery_days",
+        "single_feature_auc": 0.6008
+      },
+      {
+        "feature": "lane_prior_late_rate",
+        "single_feature_auc": 0.596
+      },
+      {
+        "feature": "customer_lng",
+        "single_feature_auc": 0.5931
+      },
+      {
+        "feature": "platform_deliveries_14d",
+        "single_feature_auc": 0.5902
+      },
+      {
+        "feature": "freight_value",
+        "single_feature_auc": 0.5778
+      },
+      {
+        "feature": "distance_km",
+        "single_feature_auc": 0.5693
+      },
+      {
+        "feature": "promise_margin_days",
+        "single_feature_auc": 0.5637
+      }
+    ],
+    "suspicious_features_auc_gt_0.9": [],
+    "cv_windows": [
+      [
+        "2017-07-01",
+        "2017-10-01"
+      ],
+      [
+        "2017-10-01",
+        "2018-01-01"
+      ],
+      [
+        "2018-01-01",
+        "2018-04-01"
+      ]
+    ],
+    "cv_folds_chronological": true,
+    "dev_max_purchase_before_test": true
+  },
+  "leaky_model_demo": {
+    "leaky_test_roc_auc": 0.9917,
+    "leaky_test_pr_auc": 0.9418,
+    "note": "Uses actual delivery/carrier dates - unavailable at prediction time. Shown only to justify their removal."
+  }
+}

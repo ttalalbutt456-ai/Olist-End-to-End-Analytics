@@ -1,0 +1,20 @@
+object,category,rule,severity
+Calculated Table '_Measures',Performance,Reduce usage of calculated tables,2
+Table Permission security_user_region,Performance,Check if dynamic row level security (RLS) is necessary,1
+Column '_Measures'[Anchor],Maintenance,Remove unnecessary columns,2
+Role Region - North,Maintenance,Remove roles with no members,1
+Role Region - Northeast,Maintenance,Remove roles with no members,1
+Role Region - Central-West,Maintenance,Remove roles with no members,1
+Role Region - Southeast,Maintenance,Remove roles with no members,1
+Role Region - South,Maintenance,Remove roles with no members,1
+Role Regional Manager (dynamic),Maintenance,Remove roles with no members,1
+Table (DQ over AS) 'security_user_region',Maintenance,Ensure tables have relationships,1
+Calculated Table '_Measures',Maintenance,Ensure tables have relationships,1
+Column 'dim_date'[date],Formatting,"Provide format string for ""Date"" columns",1
+Table (DQ over AS) 'dim_date',Formatting,First letter of objects must be capitalized,1
+Table (DQ over AS) 'dim_customer',Formatting,First letter of objects must be capitalized,1
+Table (DQ over AS) 'dim_seller',Formatting,First letter of objects must be capitalized,1
+Table (DQ over AS) 'dim_product',Formatting,First letter of objects must be capitalized,1
+Table (DQ over AS) 'fact_orders',Formatting,First letter of objects must be capitalized,1
+Table (DQ over AS) 'fact_order_items',Formatting,First letter of objects must be capitalized,1
+Table (DQ over AS) 'security_user_region',Formatting,First letter of objects must be capitalized,1

@@ -1,0 +1,22 @@
+2026-12-07 01:05:28,115 | INFO | stats | Stats: Late orders have a mean review score of 2.27 vs 4.29 for on-time orders (difference -2.02 points, 95% CI [-2.0592, -1.9806]). Mann-Whitney U p < 1e-300 (below double precision); Cliff's delta=-0.638. 62.4% of late orders receive a 1-2 star review vs 9.3% of on-time orders (risk ratio 6.74). After adjusting for order value, freight share, basket complexity, region, payment type and month the adjusted odds ratio is 17.38 (95% CI 16.38-18.45), so the association persists. This is an observational association, not proof of causation.
+stats_s 98.7
+{"late_negative": 3983, "late_not_negative": 2398, "on_time_negative": 8289, "on_time_not_negative": 81154}
+2026-12-07 01:05:46,625 | INFO | features | ML dataset: 96470 rows, 39 features, late rate 0.0677
+dataset_s 18.0 (96470, 42) 0.0677
+2026-12-07 01:05:47,917 | INFO | ml | Split: {'train': {'rows': 43693, 'late_rate': 0.0562, 'from': '2016-09-15 12:16:38', 'to': '2017-12-31 23:29:31'}, 'valid': {'rows': 20627, 'late_rate': 0.1288, 'from': '2018-01-01 02:48:41', 'to': '2018-03-31 23:54:10'}, 'test': {'rows': 32150, 'late_rate': 0.0442, 'from': '2018-04-01 00:11:32', 'to': '2018-08-29 15:00:37'}}
+{"train": {"rows": 43693, "late_rate": 0.0562, "from": "2016-09-15 12:16:38", "to": "2017-12-31 23:29:31"}, "valid": {"rows": 20627, "late_rate": 0.1288, "from": "2018-01-01 02:48:41", "to": "2018-03-31 23:54:10"}, "test": {"rows": 32150, "late_rate": 0.0442, "from": "2018-04-01 00:11:32", "to": "2018-08-29 15:00:37"}}
+{"feature": "orders_last_7d", "single_feature_auc": 0.6483} []
+2026/12/07 01:05:50 INFO mlflow.tracking.fluent: Experiment with name 'olist-late-delivery-prediction' does not exist. Creating a new experiment.
+2026-12-07 01:05:51,654 | INFO | ml | baseline_random: valid PR-AUC 0.1273 | test PR-AUC 0.0456 ROC-AUC 0.5152
+2026/12/07 01:06:08 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+2026-12-07 01:06:08,251 | INFO | ml | logistic_regression: valid PR-AUC 0.2349 | test PR-AUC 0.0858 ROC-AUC 0.6886
+2026/12/07 01:06:45 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+2026-12-07 01:06:45,629 | INFO | ml | decision_tree: valid PR-AUC 0.1922 | test PR-AUC 0.0559 ROC-AUC 0.5679
+2026/12/07 01:08:09 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+baselines_s 57.7
+baseline_random valid PR 0.1273 test PR 0.0456 test ROC 0.5152
+logistic_regression valid PR 0.2349 test PR 0.0858 test ROC 0.6886
+decision_tree valid PR 0.1922 test PR 0.0559 test ROC 0.5679
+2026-12-07 01:08:09,947 | INFO | ml | gradient_boosting_lightgbm: valid PR-AUC 0.3073 | test PR-AUC 0.0844 ROC-AUC 0.6698
+gbm_s 84.3
+gradient_boosting_lightgbm 63 50 98 valid PR 0.3073 test PR 0.0844 test ROC 0.6698

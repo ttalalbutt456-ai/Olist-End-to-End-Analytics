@@ -1,0 +1,35 @@
+/// Maps user principal names to the region they may see (dynamic RLS). Hidden.
+table security_user_region
+	lineageTag: 798594c4-9a89-554a-8dc2-2c176b37f132
+	isHidden
+
+	column user_principal_name
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 512b5ccd-4bb7-5d1e-ab47-ea5d701fd548
+		summarizeBy: none
+		sourceColumn: user_principal_name
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 9d4b8b91-bda2-55b9-9b30-1a47f388c2c6
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	partition security_user_region = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(GoldFolder & "security_user_region.parquet")),
+				    Selected = Table.SelectColumns(Source, {"user_principal_name", "region"})
+				in
+				    Selected
+
+	annotation PBI_ResultType = Table

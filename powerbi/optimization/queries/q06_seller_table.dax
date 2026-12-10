@@ -1,0 +1,8 @@
+// Page 2/3 seller performance table
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_seller[seller_id], dim_seller[seller_state],
+    "Total Revenue", [Total Revenue], "Seller Delivered Orders", [Seller Delivered Orders],
+    "Seller Late Rate", [Seller Late Rate], "Seller Avg Review", [Seller Avg Review]
+)
+ORDER BY dim_seller[seller_id]

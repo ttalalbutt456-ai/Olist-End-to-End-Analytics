@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "85008fe8-de26-43ac-9bb1-bc212fc5becc",
+      "name": "silver_geolocation"
+    },
+    "batch_definition": {
+      "id": "e6c00a09-a8cd-493c-852b-fbac7468b27e",
+      "name": "silver_geolocation_whole"
+    },
+    "datasource": {
+      "id": "e6c16be5-ce7d-4db1-815a-5b7b3812056e",
+      "name": "olist_silver"
+    }
+  },
+  "id": "3eff3e07-f12c-48de-ac19-8c2e4be825cf",
+  "name": "silver_geolocation_vd",
+  "suite": {
+    "id": "5f995c2c-864f-4e1f-837d-73497a8ae939",
+    "name": "silver_geolocation_suite"
+  }
+}

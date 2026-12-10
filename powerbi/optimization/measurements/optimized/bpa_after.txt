@@ -1,0 +1,25 @@
+
+Tabular Editor 2.29.0 (build 2.29.9750.30716)
+--------------------------------
+Loading model...
+Running Best Practice Analyzer...
+=================================
+Table Permission security_user_region violates rule "[Performance] Check if dynamic row level security (RLS) is necessary"
+Column '_Measures'[Anchor] violates rule "[Maintenance] Remove unnecessary columns"
+Role Region - North violates rule "[Maintenance] Remove roles with no members"
+Role Region - Northeast violates rule "[Maintenance] Remove roles with no members"
+Role Region - Central-West violates rule "[Maintenance] Remove roles with no members"
+Role Region - Southeast violates rule "[Maintenance] Remove roles with no members"
+Role Region - South violates rule "[Maintenance] Remove roles with no members"
+Role Regional Manager (dynamic) violates rule "[Maintenance] Remove roles with no members"
+Table (Import) '_Measures' violates rule "[Maintenance] Ensure tables have relationships"
+Table (Import) 'security_user_region' violates rule "[Maintenance] Ensure tables have relationships"
+Column 'dim_date'[date] violates rule "[Formatting] Provide format string for "Date" columns"
+Table (Import) 'dim_date' violates rule "[Formatting] First letter of objects must be capitalized"
+Table (Import) 'dim_customer' violates rule "[Formatting] First letter of objects must be capitalized"
+Table (Import) 'dim_seller' violates rule "[Formatting] First letter of objects must be capitalized"
+Table (Import) 'dim_product' violates rule "[Formatting] First letter of objects must be capitalized"
+Table (Import) 'fact_orders' violates rule "[Formatting] First letter of objects must be capitalized"
+Table (Import) 'fact_order_items' violates rule "[Formatting] First letter of objects must be capitalized"
+Table (Import) 'security_user_region' violates rule "[Formatting] First letter of objects must be capitalized"
+=================================

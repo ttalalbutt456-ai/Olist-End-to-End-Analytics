@@ -1,0 +1,207 @@
+table _Measures
+	lineageTag: 54cb6002-197b-54ff-8f38-cf4491aecedb
+
+	measure 'Total Revenue' = SUMX ( FILTER ( fact_order_items, fact_order_items[is_revenue_order] = TRUE () ), fact_order_items[price] + fact_order_items[freight_value] )
+		formatString: \R$ #,0;-\R$ #,0;\R$ #,0
+		lineageTag: 213598b1-ecc1-51a4-b3cb-b15368a638e4
+
+	measure 'Product Revenue (GMV)' = SUMX ( FILTER ( fact_order_items, fact_order_items[is_revenue_order] = TRUE () ), fact_order_items[price] )
+		formatString: \R$ #,0;-\R$ #,0;\R$ #,0
+		lineageTag: c4aaf67b-ef10-5948-81f8-383cf494edad
+
+	measure 'Freight Revenue' = SUMX ( FILTER ( fact_order_items, fact_order_items[is_revenue_order] = TRUE () ), fact_order_items[freight_value] )
+		formatString: \R$ #,0;-\R$ #,0;\R$ #,0
+		lineageTag: aef710bc-f246-56b3-b386-1e3e11faf101
+
+	measure 'Total Payments' = SUMX ( FILTER ( fact_orders, fact_orders[is_revenue_order] = TRUE () ), fact_orders[payment_value] )
+		formatString: \R$ #,0;-\R$ #,0;\R$ #,0
+		lineageTag: f3bebe1d-323c-5acc-8e1c-ded9476372ab
+
+	measure 'Average Order Value' = [Total Revenue] / [Total Orders]
+		formatString: \R$ #,0.00;-\R$ #,0.00;\R$ #,0.00
+		lineageTag: 78a6aa9e-a3cb-5db5-b8ec-62b3e159655b
+
+	measure 'Revenue PY' = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ), ALL ( dim_date ) )
+		formatString: \R$ #,0;-\R$ #,0;\R$ #,0
+		lineageTag: 3cb5b5b2-9489-5e15-b96a-b48ecca77f32
+
+	measure 'Revenue YoY %' = IF ( [Revenue PY] <> 0, ( [Total Revenue] - [Revenue PY] ) / [Revenue PY] )
+		formatString: 0.0%
+		lineageTag: af384c9a-773a-5ab0-8935-ddd2650e3e3d
+
+	measure 'Revenue PM' = CALCULATE ( [Total Revenue], DATEADD ( dim_date[date], -1, MONTH ), ALL ( dim_date ) )
+		formatString: \R$ #,0;-\R$ #,0;\R$ #,0
+		lineageTag: 31fefa61-91ed-55a0-9a8d-6c8c9fb1b2dd
+
+	measure 'Revenue MoM %' = IF ( [Revenue PM] <> 0, ( [Total Revenue] - [Revenue PM] ) / [Revenue PM] )
+		formatString: 0.0%
+		lineageTag: 1de57f45-2bc8-586c-8a7a-1d78c0ca0830
+
+	measure 'Revenue YTD' = CALCULATE ( [Total Revenue], DATESYTD ( dim_date[date] ), ALL ( dim_date ) )
+		formatString: \R$ #,0;-\R$ #,0;\R$ #,0
+		lineageTag: d24473b3-d382-5ed7-9e8c-60d709dc3e0a
+
+	measure 'Revenue % of Total' = [Total Revenue] / CALCULATE ( [Total Revenue], ALLSELECTED () )
+		formatString: 0.0%
+		lineageTag: d7291557-d6a7-5cef-a566-3a340eb5df4b
+
+	measure 'Total Orders' = COUNTROWS ( FILTER ( fact_orders, fact_orders[is_revenue_order] = TRUE () ) )
+		formatString: #,0
+		lineageTag: 675fe4a4-34fa-5eee-9260-18fb89c0fc6a
+
+	measure 'All Orders' = COUNTROWS ( fact_orders )
+		formatString: #,0
+		lineageTag: 67c6209a-2c24-5846-83f9-72eb452f701e
+
+	measure 'Canceled Orders' = COUNTROWS ( FILTER ( fact_orders, fact_orders[is_revenue_order] = FALSE () ) )
+		formatString: #,0
+		lineageTag: 29e6083d-aea7-549c-9c5f-a8f7be807358
+
+	measure 'Cancellation Rate' = [Canceled Orders] / [All Orders]
+		lineageTag: 72acc9c8-b0b2-55a0-a4d2-f41453cef05d
+
+	measure 'Items Sold' = COUNTROWS ( FILTER ( fact_order_items, fact_order_items[is_revenue_order] = TRUE () ) )
+		formatString: #,0
+		lineageTag: 034bf0ca-54d3-58a9-b6aa-c9618f95782b
+
+	measure 'Items per Order' = [Items Sold] / [Total Orders]
+		lineageTag: ac1dadd6-2c84-5b8f-bdc9-c7a27718d0da
+
+	measure 'Total Customers' = CALCULATE ( DISTINCTCOUNT ( dim_customer[customer_unique_id] ), FILTER ( fact_orders, fact_orders[is_revenue_order] = TRUE () ) )
+		formatString: #,0
+		lineageTag: 908bb8f6-0d61-57de-9632-80c969051f96
+
+	measure 'Repeat Customers' = COUNTROWS ( FILTER ( VALUES ( dim_customer[customer_unique_id] ), CALCULATE ( COUNTROWS ( FILTER ( fact_orders, fact_orders[is_revenue_order] = TRUE () ) ) ) > 1 ) )
+		formatString: #,0
+		lineageTag: cf81a5d5-25af-5d53-901d-3fde775a1d4f
+
+	measure 'Repeat Customer Rate' = [Repeat Customers] / [Total Customers]
+		lineageTag: 47509f6d-298c-5825-810f-6bdd960c126b
+
+	measure 'Active Sellers' = CALCULATE ( DISTINCTCOUNT ( fact_order_items[seller_key] ), FILTER ( fact_order_items, fact_order_items[is_revenue_order] = TRUE () ) )
+		formatString: #,0
+		lineageTag: 6bc1b22c-d086-53b7-8c65-dcf74763ad49
+
+	measure 'Revenue per Seller' = [Total Revenue] / [Active Sellers]
+		lineageTag: 9d7cfce9-012a-582e-afc6-1abdab3267b6
+
+	measure 'Delivered Orders' = COUNTROWS ( FILTER ( fact_orders, fact_orders[is_delivered] = TRUE () ) )
+		formatString: #,0
+		lineageTag: 6a48db01-ca30-5a37-807a-92885c258fd5
+
+	measure 'Late Orders' = COUNTROWS ( FILTER ( fact_orders, fact_orders[is_late] = TRUE () ) )
+		formatString: #,0
+		lineageTag: 8acda411-ed6d-5e2d-a4ea-5de9e6d0a08e
+
+	measure 'Late Delivery Rate' = [Late Orders] / [Delivered Orders]
+		formatString: 0.0%
+		lineageTag: 8686c1e6-f669-5769-ae3d-b8975d7d9b5c
+
+	measure 'On-Time Delivery Rate' = 1 - [Late Orders] / [Delivered Orders]
+		formatString: 0.0%
+		lineageTag: caef89aa-2645-5856-b383-8c513153c2b9
+
+	measure 'Avg Delivery Days' = AVERAGEX ( FILTER ( fact_orders, fact_orders[is_delivered] = TRUE () ), fact_orders[delivery_days] )
+		formatString: #,0.0
+		lineageTag: dc3a08a6-1e8f-5269-bf92-9e800ec2a668
+
+	measure 'Avg Promised Days' = AVERAGEX ( FILTER ( fact_orders, fact_orders[is_delivered] = TRUE () ), fact_orders[estimated_delivery_days] )
+		formatString: #,0.0
+		lineageTag: 057fa4e2-6d2b-581c-97a6-2f6d2282b309
+
+	measure 'Avg Days Late' = AVERAGEX ( FILTER ( fact_orders, fact_orders[is_late] = TRUE () ), fact_orders[delay_days] )
+		formatString: #,0.0
+		lineageTag: 4371cdf8-1384-5ab6-ac73-d42b1694e948
+
+	measure 'Avg Approval Hours' = AVERAGE ( fact_orders[approval_hours] )
+		lineageTag: 3281c865-82ac-5d90-ab33-8d58487da860
+
+	measure 'Average Review Score' = AVERAGE ( fact_orders[review_score] )
+		formatString: 0.00
+		lineageTag: 1110ba9a-c87f-57f5-9c06-cc5eb9c8a818
+
+	measure 'Reviewed Orders' = COUNTROWS ( FILTER ( fact_orders, fact_orders[has_review] = TRUE () ) )
+		formatString: #,0
+		lineageTag: 4d5b4c4e-7127-57fc-83be-e81256f9ecf7
+
+	measure 'Negative Review Rate' = COUNTROWS ( FILTER ( fact_orders, fact_orders[is_negative_review] = TRUE () ) ) / [Reviewed Orders]
+		formatString: 0.0%
+		lineageTag: a1d8e3ff-ff22-5185-a6f7-30c8a974365b
+
+	measure 'Avg Review - Late' = CALCULATE ( [Average Review Score], FILTER ( fact_orders, fact_orders[is_late] = TRUE () ) )
+		formatString: 0.00
+		lineageTag: 539d8397-c9a2-5f31-bccc-e8258b9e2b76
+
+	measure 'Avg Review - On Time' = CALCULATE ( [Average Review Score], FILTER ( fact_orders, fact_orders[is_delivered] = TRUE () && fact_orders[is_late] = FALSE () ) )
+		formatString: 0.00
+		lineageTag: 297539e3-de54-5227-a480-996d4798239d
+
+	measure 'Review Gap (On Time - Late)' = [Avg Review - On Time] - [Avg Review - Late]
+		formatString: 0.00
+		lineageTag: 5a349c6c-81c6-561f-a086-d08ce90f18c0
+
+	measure 'Negative Review Rate - Late' = CALCULATE ( [Negative Review Rate], FILTER ( fact_orders, fact_orders[is_late] = TRUE () ) )
+		formatString: 0.0%
+		lineageTag: c97373a0-6db3-5aff-a0ff-02ccb0498781
+
+	measure 'Negative Review Rate - On Time' = CALCULATE ( [Negative Review Rate], FILTER ( fact_orders, fact_orders[is_delivered] = TRUE () && fact_orders[is_late] = FALSE () ) )
+		formatString: 0.0%
+		lineageTag: e91ec1ee-1e7c-5b6b-bd5a-996a9337366a
+
+	measure 'Seller Delivered Orders' = CALCULATE ( DISTINCTCOUNT ( fact_order_items[order_key] ), FILTER ( fact_order_items, fact_order_items[is_delivered] = TRUE () ) )
+		formatString: #,0
+		lineageTag: 607876ce-510b-5efe-b22a-d5fb6c89bc6a
+
+	measure 'Seller Late Rate' = CALCULATE ( DISTINCTCOUNT ( fact_order_items[order_key] ), FILTER ( fact_order_items, fact_order_items[is_late] = TRUE () ) ) / [Seller Delivered Orders]
+		formatString: 0.0%
+		lineageTag: 5d20cae2-7aac-51c1-85d2-287d3e908cd8
+
+	measure 'Seller Avg Review' = AVERAGEX ( SUMMARIZE ( fact_order_items, fact_order_items[order_key], fact_order_items[review_score] ), fact_order_items[review_score] )
+		lineageTag: 94dbce94-48b3-5621-833c-ac18d7aaf9e3
+
+	measure 'Seller Late Rate (30+ orders)' = IF ( [Seller Delivered Orders] >= 30, [Seller Late Rate] )
+		formatString: 0.0%
+		lineageTag: ba6a48fe-28a0-55c4-adb0-5c27e7dd8390
+
+	measure 'Seller Avg Review (30+ orders)' = IF ( [Seller Delivered Orders] >= 30, [Seller Avg Review] )
+		formatString: 0.00
+		lineageTag: 64ec25d7-4682-5c6d-a903-9f9b13cc59b2
+
+	measure 'Seller Revenue (30+ orders)' = IF ( [Seller Delivered Orders] >= 30, [Total Revenue] )
+		formatString: \R$ #,0;-\R$ #,0;\R$ #,0
+		lineageTag: 335eab9d-7655-517e-839b-85dcbe59663b
+
+	measure 'Orders with Date Issues' = COUNTROWS ( FILTER ( fact_orders, fact_orders[dq_date_sequence_issue] = TRUE () ) )
+		formatString: #,0
+		lineageTag: decea76d-13b0-5c69-82b4-42b18185b1e8
+
+	measure 'Delivered Status Without Date' = COUNTROWS ( FILTER ( fact_orders, fact_orders[order_status] = "delivered" && fact_orders[is_delivered] = FALSE () ) )
+		formatString: #,0
+		lineageTag: 7f720cbe-b56d-5e56-bc55-f472e54f5ce6
+
+	measure 'Orders Without Review' = COUNTROWS ( FILTER ( fact_orders, fact_orders[has_review] = FALSE () ) )
+		formatString: #,0
+		lineageTag: 71bdfa52-7cad-58a7-9aaa-23828136e106
+
+	measure 'Items Without Category' = CALCULATE ( [Items Sold], FILTER ( dim_product, dim_product[product_category] = "unknown" ) )
+		formatString: #,0
+		lineageTag: dc0129d0-5b43-567e-8b1e-ac31bb51cbfe
+
+	column Anchor
+		dataType: string
+		isHidden
+		lineageTag: 5ad46cb0-39a4-5beb-8fa6-b586054cd2b3
+		summarizeBy: none
+		sourceColumn: Anchor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Anchor = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

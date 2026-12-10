@@ -1,0 +1,106 @@
+re-tagged 12 stage-3 runs as superseded (features depended on row order)
+2026-12-10 03:13:21,454 | INFO | features | ML dataset: 96470 rows, 44 features, late rate 0.0677
+dataset: (96470, 47) late rate 0.0677
+split_info: {
+ "development_fit_data": {
+  "rows": 64320,
+  "late_rate": 0.0795,
+  "from": "2016-09-15 12:16:38",
+  "to": "2018-03-31 23:54:10"
+ },
+ "test": {
+  "rows": 32150,
+  "late_rate": 0.0442,
+  "from": "2018-04-01 00:11:32",
+  "to": "2018-08-29 15:00:37"
+ },
+ "cv_window_2017-07_to_2017-10": {
+  "rows": 12215,
+  "late_rate": 0.0337,
+  "from": "2017-07-01 00:04:15",
+  "to": "2017-09-30 23:59:15"
+ },
+ "cv_window_2017-10_to_2018-01": {
+  "rows": 17279,
+  "late_rate": 0.0869,
+  "from": "2017-10-01 00:03:33",
+  "to": "2017-12-31 23:29:31"
+ },
+ "cv_window_2018-01_to_2018-04": {
+  "rows": 20627,
+  "late_rate": 0.1288,
+  "from": "2018-01-01 02:48:41",
+  "to": "2018-03-31 23:54:10"
+ },
+ "protocol": "rolling-origin CV on 3 quarterly windows (fit on all earlier orders) for hyper-parameters and threshold; refit on all orders before 2018-04-01; test = Apr-Aug 2018"
+}
+checks: {'forbidden_features_used': [], 'chronological_ok': True, 'cv_folds_chronological': True, 'dev_max_purchase_before_test': True, 'order_overlap_train_test': 0}
+2026-12-10 03:13:32,228 | INFO | ml | baseline_random: best mean CV PR-AUC 0.0823 with {'strategy': 'uniform random'} (windows [0.0338, 0.0823, 0.1307])
+2026-12-10 03:13:33,938 | INFO | ml | baseline_random: CV PR-AUC 0.0823 | test PR-AUC 0.0452 ROC-AUC 0.5057
+2026-12-10 03:14:02,885 | INFO | ml | logistic_regression: best mean CV PR-AUC 0.1234 with {'C': 0.05} (windows [0.0576, 0.1011, 0.2115])
+2026-12-10 03:14:24,686 | INFO | ml | logistic_regression: CV PR-AUC 0.1234 | test PR-AUC 0.1021 ROC-AUC 0.7417
+2026-12-10 03:15:30,950 | INFO | ml | decision_tree: best mean CV PR-AUC 0.1251 with {'max_depth': 10, 'min_samples_leaf': 200} (windows [0.0462, 0.113, 0.2161])
+2026-12-10 03:15:47,912 | INFO | ml | decision_tree: CV PR-AUC 0.1251 | test PR-AUC 0.0594 ROC-AUC 0.5890
+baseline_random: params={'strategy': 'uniform random scores (no-skill reference)'}
+   CV windows PR-AUC [0.0338, 0.0823, 0.1307] mean 0.0823 | OOF PR-AUC 0.0901 | test PR-AUC 0.0452 ROC 0.5057 | thr 0.025
+logistic_regression: params={'C': 0.05, 'class_weight': 'balanced', 'scaling': 'StandardScaler', 'encoding': 'OneHot(min_frequency=30)', 'fit_seconds': 34.14}
+   CV windows PR-AUC [0.0576, 0.1011, 0.2115] mean 0.1234 | OOF PR-AUC 0.1512 | test PR-AUC 0.1021 ROC 0.7417 | thr 0.494
+decision_tree: params={'max_depth': 10, 'min_samples_leaf': 200, 'class_weight': 'balanced', 'fit_seconds': 73.25}
+   CV windows PR-AUC [0.0462, 0.113, 0.2161] mean 0.1251 | OOF PR-AUC 0.1723 | test PR-AUC 0.0594 ROC 0.5890 | thr 0.711
+   [train_baselines 136s]
+2026-12-10 03:18:25,240 | INFO | ml | gradient_boosting_lightgbm: best mean CV PR-AUC 0.1840 with {'num_leaves': 31, 'learning_rate': 0.03, 'min_child_samples': 50, 'colsample_bytree': 0.8, 'subsample': 0.8, 'subsample_freq': 1, 'reg_lambda': 1.0, 'n_estimators': 200} (windows [0.081, 0.1525, 0.3184])
+2026-12-10 03:18:43,974 | INFO | ml | gradient_boosting_lightgbm: CV PR-AUC 0.1840 | test PR-AUC 0.0867 ROC-AUC 0.6870
+gradient_boosting_lightgbm: params={'num_leaves': 31, 'learning_rate': 0.03, 'min_child_samples': 50, 'colsample_bytree': 0.8, 'subsample': 0.8, 'subsample_freq': 1, 'reg_lambda': 1.0, 'n_estimators': 200, 'categoricals': 'LightGBM native', 'fit_seconds': 163.27}
+   CV windows PR-AUC [0.081, 0.1525, 0.3184] mean 0.1840 | OOF PR-AUC 0.2489 | test PR-AUC 0.0867 ROC 0.6870 | thr 0.116
+   [train_gbm 176s]
+2026-12-10 03:22:12,842 | INFO | ml | neural_network_mlp: best mean CV PR-AUC 0.1792 with {'hidden': (64, 32), 'dropout': 0.3, 'epochs': 3} (windows [0.0703, 0.1402, 0.327])
+2026-12-10 03:22:39,300 | INFO | ml | neural_network_mlp: CV PR-AUC 0.1792 | test PR-AUC 0.0945 ROC-AUC 0.7275
+INFO:ml:neural_network_mlp: CV PR-AUC 0.1792 | test PR-AUC 0.0945 ROC-AUC 0.7275
+neural_network_mlp: params={'framework': 'PyTorch', 'hidden': (64, 32), 'dropout': 0.3, 'lr': 0.001, 'weight_decay': 0.0001, 'batch_size': 512, 'epochs': 3, 'loss': 'BCEWithLogits(pos_weight=neg/pos)', 'optimizer': 'AdamW', 'batchnorm': True, 'input_dim': 152, 'fit_seconds': 219.1}
+   CV windows PR-AUC [0.0703, 0.1402, 0.327] mean 0.1792 | OOF PR-AUC 0.2090 | test PR-AUC 0.0945 ROC 0.7275 | thr 0.564
+   [train_nn 235s]
+                        model  mean_cv_pr_auc          cv_window_pr_auc  valid_pr_auc  valid_roc_auc  test_pr_auc  test_roc_auc  test_precision  test_recall   test_f1  test_accuracy  test_recall_at_top10pct  test_precision_at_top10pct  threshold  selected    test_pr_auc_ci   test_roc_auc_ci pr_auc_diff_vs_logreg_ci  test_pr_auc_lift
+0             baseline_random          0.0823  [0.0338, 0.0823, 0.1307]      0.090143       0.496552     0.045151      0.505745        0.044466     0.980999  0.085075       0.067403                 0.104152                    0.046034   0.024880     False  [0.0422, 0.0484]  [0.4911, 0.5223]       [-0.0668, -0.0493]          1.021541
+1         logistic_regression          0.1234  [0.0576, 0.1011, 0.2115]      0.151234       0.614040     0.102147      0.741735        0.067419     0.895144  0.125394       0.448087                 0.249824                    0.110420   0.493981     False  [0.0933, 0.1132]  [0.7303, 0.7526]               [0.0, 0.0]          2.311067
+2               decision_tree          0.1251   [0.0462, 0.113, 0.2161]      0.172348       0.647577     0.059392      0.589016        0.063977     0.390570  0.109945       0.720498                 0.144265                    0.063764   0.711299     False  [0.0551, 0.0642]  [0.5719, 0.6045]       [-0.0513, -0.0371]          1.343733
+3  gradient_boosting_lightgbm          0.1840   [0.081, 0.1525, 0.3184]      0.248882       0.729987     0.086656      0.687005        0.070968     0.635468  0.127678       0.616205                 0.231527                    0.102333   0.116477      True  [0.0795, 0.0954]  [0.6737, 0.6994]        [-0.022, -0.0089]          1.960584
+4          neural_network_mlp          0.1792   [0.0703, 0.1402, 0.327]      0.208991       0.688355     0.094475      0.727470        0.065432     0.895144  0.121950       0.430264                 0.230120                    0.101711   0.564199     False  [0.0873, 0.1035]  [0.7162, 0.7389]       [-0.0124, -0.0035]          2.137481
+selected: gradient_boosting_lightgbm
+leaky demo: {'leaky_test_roc_auc': 0.9917, 'leaky_test_pr_auc': 0.9418, 'note': 'Uses actual delivery/carrier dates - unavailable at prediction time. Shown only to justify their removal.'}
+SHAP additivity max err: 1.021405182655144e-14 | mlp framework/method: pytorch | GradientExplainer (expected gradients) on the logit output
+LGBM top10: ['orders_last_7d', 'promise_margin_days', 'lane_prior_mean_delivery_days', 'customer_state', 'seller_prior_mean_handover_days', 'cstate_prior_late_rate', 'platform_late_rate_14d', 'estimated_delivery_days', 'distance_km', 'main_category']
+MLP top10: ['promise_margin_days', 'lane_prior_mean_delivery_days', 'customer_state', 'platform_late_rate_14d', 'lane_prior_deliveries', 'same_state', 'estimated_delivery_days', 'orders_last_7d', 'seller_prior_mean_handover_days', 'seller_state']
+agreement: {'top10_overlap': 7, 'shared': ['customer_state', 'estimated_delivery_days', 'lane_prior_mean_delivery_days', 'orders_last_7d', 'platform_late_rate_14d', 'promise_margin_days', 'seller_prior_mean_handover_days']} [shap 129s]
+high_risk 0.7923 actual_late= 0 ['orders_last_7d', 'customer_state', 'lane_prior_mean_delivery_days', 'promise_margin_days', 'platform_deliveries_14d']
+low_risk 0.0092 actual_late= 0 ['seller_count', 'promise_margin_days', 'customer_state', 'orders_last_7d', 'lane_prior_mean_delivery_days']
+tagged 6 new runs as stage4_final_order_invariant_features
+MLflow runs in experiment: 26
+           tags.mlflow.runName                                          tags.protocol_stage                       start_time  metrics.cv_mean_pr_auc  metrics.test_pr_auc  metrics.test_roc_auc
+0     model_comparison_summary                        stage4_final_order_invariant_features 2026-12-09 22:24:42.362000+00:00                     NaN                  NaN                   NaN
+1           neural_network_mlp                        stage4_final_order_invariant_features 2026-12-09 22:22:23.784000+00:00                0.179153             0.094475              0.727470
+2   gradient_boosting_lightgbm                        stage4_final_order_invariant_features 2026-12-09 22:18:32.730000+00:00                0.183984             0.086656              0.687005
+3                decision_tree                        stage4_final_order_invariant_features 2026-12-09 22:15:38.655000+00:00                0.125116             0.059392              0.589016
+4          logistic_regression                        stage4_final_order_invariant_features 2026-12-09 22:14:09.059000+00:00                0.123386             0.102147              0.741735
+5              baseline_random                        stage4_final_order_invariant_features 2026-12-09 22:13:33.647000+00:00                0.082269             0.045151              0.505745
+6     model_comparison_summary               stage3_superseded_row_order_dependent_features 2026-12-06 21:07:02.831000+00:00                     NaN                  NaN                   NaN
+7           neural_network_mlp               stage3_superseded_row_order_dependent_features 2026-12-06 21:05:43.740000+00:00                0.178807             0.088276              0.709901
+8   gradient_boosting_lightgbm               stage3_superseded_row_order_dependent_features 2026-12-06 21:01:35.623000+00:00                0.184738             0.083186              0.681948
+9                decision_tree               stage3_superseded_row_order_dependent_features 2026-12-06 20:57:38.496000+00:00                0.125115             0.059369              0.588968
+10         logistic_regression               stage3_superseded_row_order_dependent_features 2026-12-06 20:56:21.357000+00:00                0.123406             0.102040              0.741670
+11             baseline_random               stage3_superseded_row_order_dependent_features 2026-12-06 20:55:57.349000+00:00                0.082406             0.045104              0.505715
+12    model_comparison_summary               stage3_superseded_row_order_dependent_features 2026-12-06 20:27:29.478000+00:00                     NaN                  NaN                   NaN
+13          neural_network_mlp               stage3_superseded_row_order_dependent_features 2026-12-06 20:26:08.370000+00:00                0.178807             0.088276              0.709901
+14  gradient_boosting_lightgbm               stage3_superseded_row_order_dependent_features 2026-12-06 20:24:21.920000+00:00                0.184738             0.083186              0.681948
+15               decision_tree               stage3_superseded_row_order_dependent_features 2026-12-06 20:21:31.114000+00:00                0.125115             0.059369              0.588968
+16         logistic_regression               stage3_superseded_row_order_dependent_features 2026-12-06 20:20:11.812000+00:00                0.123406             0.102040              0.741670
+17             baseline_random               stage3_superseded_row_order_dependent_features 2026-12-06 20:19:44.990000+00:00                0.082406             0.045104              0.505715
+18  gradient_boosting_lightgbm  stage2_superseded_single_quarter_validation_plus_5_features 2026-12-06 20:15:02.886000+00:00                     NaN             0.071614              0.647128
+19               decision_tree  stage2_superseded_single_quarter_validation_plus_5_features 2026-12-06 20:13:23.882000+00:00                     NaN             0.046408              0.504645
+20         logistic_regression  stage2_superseded_single_quarter_validation_plus_5_features 2026-12-06 20:12:37.326000+00:00                     NaN             0.084829              0.659890
+21             baseline_random  stage2_superseded_single_quarter_validation_plus_5_features 2026-12-06 20:12:31.757000+00:00                     NaN             0.045627              0.515181
+22  gradient_boosting_lightgbm                  stage1_superseded_single_quarter_validation 2026-12-06 20:08:01.873000+00:00                     NaN             0.084355              0.669750
+23               decision_tree                  stage1_superseded_single_quarter_validation 2026-12-06 20:06:37.855000+00:00                     NaN             0.055901              0.567946
+24         logistic_regression                  stage1_superseded_single_quarter_validation 2026-12-06 20:05:55.736000+00:00                     NaN             0.085760              0.688577
+25             baseline_random                  stage1_superseded_single_quarter_validation 2026-12-06 20:05:51.427000+00:00                     NaN             0.045627              0.515181
+total 832s
+exit=0

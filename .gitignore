@@ -1,0 +1,40 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data (re-created by download_data.py + run_pipeline.py; Kaggle licence CC BY-NC-SA 4.0)
+data/raw/
+data/bronze/
+data/silver/
+data/gold/
+data/ml/
+data/incoming/
+data/_test_sandbox/
+
+# Large/binary run outputs (metrics, plots and reports ARE committed)
+artifacts/experiment_tracking/
+artifacts/models/*.pt
+artifacts/metrics/preds_*.parquet
+gx/uncommitted/
+
+# Power BI local caches
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+*.abf
+
+# Intermediate HTML used to print the memo/appendix PDFs
+documentation/_build/
+
+# Office lock files / OS
+~$*
+Thumbs.db
+.DS_Store
+
+# Secrets - never commit
+.env
+*.pfx
+*.pem
+fabric/deploy/deployment.json

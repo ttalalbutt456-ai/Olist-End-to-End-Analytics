@@ -1,0 +1,24 @@
+2026-12-07 00:48:30,875 | INFO | gold | Building Gold star schema
+2026-12-07 00:48:41,234 | INFO | gold | gold_dim_date: 1096 rows x 15 cols
+2026-12-07 00:48:41,783 | INFO | gold | gold_dim_customer: 99442 rows x 10 cols
+2026-12-07 00:48:41,821 | INFO | gold | gold_dim_seller: 3096 rows x 8 cols
+2026-12-07 00:48:42,019 | INFO | gold | gold_dim_product: 32952 rows x 13 cols
+2026-12-07 00:48:42,998 | INFO | gold | gold_fact_orders: 99441 rows x 35 cols
+2026-12-07 00:48:43,511 | INFO | gold | gold_fact_order_items: 112650 rows x 18 cols
+2026-12-07 00:48:43,526 | INFO | gold | gold_security_user_region: 6 rows x 2 cols
+2026-12-07 00:53:47,303 | INFO | gold | Building Gold star schema
+2026-12-07 00:54:04,677 | INFO | gold | gold_dim_date: 1096 rows x 15 cols
+2026-12-07 00:54:05,644 | INFO | gold | gold_dim_customer: 99442 rows x 10 cols
+2026-12-07 00:54:05,708 | INFO | gold | gold_dim_seller: 3096 rows x 8 cols
+2026-12-07 00:54:06,018 | INFO | gold | gold_dim_product: 32952 rows x 13 cols
+2026-12-07 00:54:07,274 | INFO | gold | gold_fact_orders: 99441 rows x 35 cols
+2026-12-07 00:54:08,094 | INFO | gold | gold_fact_order_items: 112650 rows x 18 cols
+2026-12-07 00:54:08,118 | INFO | gold | gold_security_user_region: 6 rows x 2 cols
+2026-12-07 01:52:27,822 | INFO | gold | Building Gold star schema
+2026-12-07 01:52:44,411 | INFO | gold | gold_dim_date: 1096 rows x 15 cols
+2026-12-07 01:52:45,437 | INFO | gold | gold_dim_customer: 99442 rows x 10 cols
+2026-12-07 01:52:45,550 | INFO | gold | gold_dim_seller: 3096 rows x 8 cols
+2026-12-07 01:52:45,830 | INFO | gold | gold_dim_product: 32952 rows x 13 cols
+2026-12-07 01:52:46,959 | INFO | gold | gold_fact_orders: 99441 rows x 35 cols
+2026-12-07 01:52:47,721 | INFO | gold | gold_fact_order_items: 112650 rows x 18 cols
+2026-12-07 01:52:47,747 | INFO | gold | gold_security_user_region: 6 rows x 2 cols

@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "449558a2-cfb0-4d66-8daf-822f521e8e47",
+      "name": "gold_fact_order_items"
+    },
+    "batch_definition": {
+      "id": "37af2d56-57d8-4cee-912f-e7b449036dcd",
+      "name": "gold_fact_order_items_whole"
+    },
+    "datasource": {
+      "id": "c410ceac-8d02-439f-9179-b4413dd1962a",
+      "name": "olist_gold"
+    }
+  },
+  "id": "cf83fa04-9542-48b2-a274-1f308611446c",
+  "name": "gold_fact_order_items_vd",
+  "suite": {
+    "id": "cf4931ba-d936-4bc0-bc19-379d27c0bcff",
+    "name": "gold_fact_order_items_suite"
+  }
+}

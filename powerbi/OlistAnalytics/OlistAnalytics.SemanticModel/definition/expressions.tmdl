@@ -1,0 +1,5 @@
+expression GoldFolder = "C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\data\gold\powerbi\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b2a76c26-306d-53fc-aa19-cd58087782d5
+
+	annotation PBI_ResultType = Text
+

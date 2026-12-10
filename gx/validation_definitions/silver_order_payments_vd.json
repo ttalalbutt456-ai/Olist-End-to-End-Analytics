@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "43bc34b6-8a1a-4715-9fdf-7103f5e3612f",
+      "name": "silver_order_payments"
+    },
+    "batch_definition": {
+      "id": "36d55f23-77d6-439d-84b2-444cc1891e3c",
+      "name": "silver_order_payments_whole"
+    },
+    "datasource": {
+      "id": "e6c16be5-ce7d-4db1-815a-5b7b3812056e",
+      "name": "olist_silver"
+    }
+  },
+  "id": "4d82217a-76ae-4637-9a50-4a91ed8f993d",
+  "name": "silver_order_payments_vd",
+  "suite": {
+    "id": "1e18c9e9-045f-4366-9961-d9f4cb4e71ed",
+    "name": "silver_order_payments_suite"
+  }
+}

@@ -1,0 +1,28 @@
+table security_user_region
+	lineageTag: 798594c4-9a89-554a-8dc2-2c176b37f132
+
+	column user_principal_name
+		dataType: string
+		lineageTag: 512b5ccd-4bb7-5d1e-ab47-ea5d701fd548
+		summarizeBy: none
+		sourceColumn: user_principal_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 9d4b8b91-bda2-55b9-9b30-1a47f388c2c6
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition security_user_region = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(GoldFolder & "security_user_region.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,49 @@
+{
+  "refresh_request_status": 202,
+  "refresh": {
+    "requestId": "a85286bf-6caa-4f28-9b5f-748393f10164",
+    "id": 9249572,
+    "refreshType": "ViaEnhancedApi",
+    "startTime": "2026-12-08T20:10:02.473Z",
+    "endTime": "2026-12-08T20:10:24.147Z",
+    "serviceExceptionJson": "{\"errorCode\":\"ModelRefresh_ShortMessage_ProcessingError\",\"errorDescription\":\"We cannot access the source Delta table '<oii>dim_date<\\/oii>' referenced by table '<oii>dim_date<\\/oii>'. Either the source Delta table does not exist, or you don't have access permissions. Consider removing the table from the model. Please refer to https:\\/\\/go.microsoft.com\\/fwlink\\/?linkid=2248855 for more information.\"}",
+    "status": "Failed",
+    "extendedStatus": "Failed",
+    "refreshAttempts": [
+      {
+        "attemptId": 1,
+        "startTime": "2026-12-08T20:10:03.7227215Z",
+        "endTime": "2026-12-08T20:10:24.1463119Z",
+        "type": "Data",
+        "serviceExceptionJson": "{\"errorCode\":\"ModelRefresh_ShortMessage_ProcessingError\",\"errorDescription\":\"Retry attempts for failures while executing the refresh exceeded the retry limit set on the request.\\n0xC14700C7: We cannot access the source Delta table '<oii>dim_date<\\/oii>' referenced by table '<oii>dim_date<\\/oii>'. Either the source Delta table does not exist, or you don't have access permissions. Consider removing the table from the model. Please refer to https:\\/\\/go.microsoft.com\\/fwlink\\/?linkid=2248855 for more information.\\n0xC14700F0: {\\\"RootActivityId\\\":\\\"AD0CE3A5-C517-4A61-8701-D6CDD2E21FEC\\\"}\"}",
+        "executionMetrics": []
+      }
+    ]
+  },
+  "check_query_status": 400,
+  "check_query": {
+    "error": {
+      "code": "DatasetExecuteQueriesError",
+      "pbi.error": {
+        "code": "DatasetExecuteQueriesError",
+        "parameters": {},
+        "details": [
+          {
+            "code": "DetailsMessage",
+            "detail": {
+              "type": 1,
+              "value": "Invalid object name 'fact_order_items'.. The exception was raised by the IDbCommand interface."
+            }
+          },
+          {
+            "code": "AnalysisServicesErrorCode",
+            "detail": {
+              "type": 1,
+              "value": "3239182364"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

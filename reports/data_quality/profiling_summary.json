@@ -1,0 +1,146 @@
+{
+  "tables": {
+    "customers": {
+      "rows": 99441,
+      "columns": 5
+    },
+    "geolocation": {
+      "rows": 1000163,
+      "columns": 5
+    },
+    "order_items": {
+      "rows": 112650,
+      "columns": 7
+    },
+    "order_payments": {
+      "rows": 103886,
+      "columns": 5
+    },
+    "order_reviews": {
+      "rows": 99224,
+      "columns": 7
+    },
+    "orders": {
+      "rows": 99441,
+      "columns": 8
+    },
+    "products": {
+      "rows": 32951,
+      "columns": 9
+    },
+    "sellers": {
+      "rows": 3095,
+      "columns": 4
+    },
+    "category_translation": {
+      "rows": 71,
+      "columns": 2
+    }
+  },
+  "duplicates": [
+    {
+      "table": "customers",
+      "rows": 99441,
+      "exact_duplicate_rows": 0,
+      "key": "customer_id",
+      "duplicate_keys": 0.0
+    },
+    {
+      "table": "geolocation",
+      "rows": 1000163,
+      "exact_duplicate_rows": 261831,
+      "key": null,
+      "duplicate_keys": null
+    },
+    {
+      "table": "order_items",
+      "rows": 112650,
+      "exact_duplicate_rows": 0,
+      "key": "order_id+order_item_id",
+      "duplicate_keys": 0.0
+    },
+    {
+      "table": "order_payments",
+      "rows": 103886,
+      "exact_duplicate_rows": 0,
+      "key": "order_id+payment_sequential",
+      "duplicate_keys": 0.0
+    },
+    {
+      "table": "order_reviews",
+      "rows": 99224,
+      "exact_duplicate_rows": 0,
+      "key": "review_id+order_id",
+      "duplicate_keys": 0.0
+    },
+    {
+      "table": "orders",
+      "rows": 99441,
+      "exact_duplicate_rows": 0,
+      "key": "order_id",
+      "duplicate_keys": 0.0
+    },
+    {
+      "table": "products",
+      "rows": 32951,
+      "exact_duplicate_rows": 0,
+      "key": "product_id",
+      "duplicate_keys": 0.0
+    },
+    {
+      "table": "sellers",
+      "rows": 3095,
+      "exact_duplicate_rows": 0,
+      "key": "seller_id",
+      "duplicate_keys": 0.0
+    },
+    {
+      "table": "category_translation",
+      "rows": 71,
+      "exact_duplicate_rows": 0,
+      "key": "product_category_name",
+      "duplicate_keys": 0.0
+    }
+  ],
+  "order_status": [
+    {
+      "order_status": "delivered",
+      "orders": 96478
+    },
+    {
+      "order_status": "shipped",
+      "orders": 1107
+    },
+    {
+      "order_status": "canceled",
+      "orders": 625
+    },
+    {
+      "order_status": "unavailable",
+      "orders": 609
+    },
+    {
+      "order_status": "invoiced",
+      "orders": 314
+    },
+    {
+      "order_status": "processing",
+      "orders": 301
+    },
+    {
+      "order_status": "created",
+      "orders": 5
+    },
+    {
+      "order_status": "approved",
+      "orders": 2
+    }
+  ],
+  "payments_vs_items": {
+    "orders_compared": 98665,
+    "orders_abs_diff_gt_1BRL": 249,
+    "share_within_1BRL_pct": 99.748,
+    "items_total_sum": 15843409.78,
+    "payments_total_sum": 15846280.17
+  }
+}

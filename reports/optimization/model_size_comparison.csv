@@ -1,0 +1,3 @@
+model,columns,data_bytes,dictionary_bytes,hierarchy_bytes,relationship_bytes,user_hierarchy_bytes,total_bytes,total_mb
+baseline,105,8898064,89082352,10368456,602240,0,108951112,103.9
+optimized,58,3621896,19173860,74832,602240,70368,23543196,22.45

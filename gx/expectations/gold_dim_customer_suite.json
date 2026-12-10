@@ -1,0 +1,58 @@
+{
+  "expectations": [
+    {
+      "id": "ed7784d3-11d6-4afc-84dd-f94ccff8f307",
+      "kwargs": {
+        "column": "customer_key"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "79a57a34-bf5c-470c-86cf-2c9338b5d408",
+      "kwargs": {
+        "column": "customer_id"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "68030a92-cd41-4e77-b061-35e95d64903f",
+      "kwargs": {
+        "column": "customer_region"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "34b53c4d-621d-463a-92b5-51e26bd28abd",
+      "kwargs": {
+        "column": "customer_region",
+        "value_set": [
+          "North",
+          "Northeast",
+          "Central-West",
+          "Southeast",
+          "South",
+          "Unknown"
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "ce85b955-5050-487b-b9c3-bc0201327608",
+      "kwargs": {
+        "value": 99442
+      },
+      "meta": {},
+      "type": "expect_table_row_count_to_equal"
+    }
+  ],
+  "id": "f4c30685-6f2c-466b-9da2-e18da01b5784",
+  "meta": {
+    "great_expectations_version": "1.3.5"
+  },
+  "name": "gold_dim_customer_suite",
+  "notes": null
+}

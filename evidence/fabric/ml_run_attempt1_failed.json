@@ -1,0 +1,16 @@
+{
+  "id": "a20d8d5f-612e-4531-bc2c-1dde5362e556",
+  "itemId": "053dbd9d-130a-40bd-8457-fe142dddf00b",
+  "jobType": "RunNotebook",
+  "invokeType": "Manual",
+  "status": "Failed",
+  "failureReason": {
+    "requestId": "a621b4e5-4e29-4fe1-bf0b-3eea67811f19",
+    "errorCode": "System_Cancelled_Session_Statements_Failed",
+    "message": "System cancelled the Spark session due to statement execution failures",
+    "isRetriable": false
+  },
+  "rootActivityId": "ae21ad05-fa70-47ec-8536-e85079a88256",
+  "startTimeUtc": "2026-12-09T20:44:15.5741018",
+  "endTimeUtc": "2026-12-09T20:44:58.2672578"
+}

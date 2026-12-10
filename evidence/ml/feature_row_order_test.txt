@@ -1,0 +1,15 @@
+BEFORE THE FIX - ML dataset rebuilt from the local Silver tables (2026-12-10), rows matched by order_id; values compared with
+rtol/atol 1e-9.  Same check as tests/test_feature_row_order.py (seed 1), plus a second shuffle (seed 2).
+Number of orders whose value differs, per column (96,470 orders; orders and labels identical in every run):
+
+stored order vs saved dataset (data/ml/late_delivery_dataset.parquet): identical
+shuffled (seed 1) vs stored order: {'distance_km': 8, 'seller_lat': 8, 'seller_lng': 8, 'same_state': 2, 'seller_prior_deliveries': 947, 'seller_prior_late_rate': 947, 'lane_prior_deliveries': 28592, 'lane_prior_late_rate': 28592, 'orders_last_7d': 572, 'seller_orders_last_30d': 121, 'lane_prior_mean_delivery_days': 28592, 'promise_margin_days': 28592, 'seller_prior_mean_handover_days': 1046, 'seller_state': 3, 'main_category': 26}
+shuffled (seed 2) vs stored order: {'distance_km': 8, 'seller_lat': 8, 'seller_lng': 8, 'same_state': 4, 'seller_prior_deliveries': 2466, 'seller_prior_late_rate': 2466, 'lane_prior_deliveries': 23460, 'lane_prior_late_rate': 23460, 'orders_last_7d': 545, 'seller_orders_last_30d': 127, 'lane_prior_mean_delivery_days': 23631, 'promise_margin_days': 23631, 'seller_prior_mean_handover_days': 2466, 'seller_state': 5, 'main_category': 34}
+
+AFTER THE FIX (2026-12-10; tie-breaks: main item = highest price then lowest order_item_id, main payment type = highest
+value then lowest payment_sequential, rolling order counts count tied timestamps symmetrically, dataset sorted by
+purchase_ts then order_id).  Same script, same seeds:
+
+stored order vs the dataset the earlier models were trained on: {'orders_last_7d': 543, 'seller_orders_last_30d': 115}
+shuffled (seed 1) vs stored order: {}
+shuffled (seed 2) vs stored order: {}

@@ -1,0 +1,139 @@
+/// Calendar, one row per day. Role-playing: purchase date (active) and delivery date (inactive).
+table dim_date
+	lineageTag: e212c06f-008d-5ea9-8e04-ceeeb134309d
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 2cf7c865-f43c-5c8d-bbb1-51dcbef7e5a7
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	/// Calendar date.
+	column date
+		dataType: dateTime
+		formatString: Short Date
+		isKey
+		lineageTag: 88f86586-c853-549b-b775-4e1ac0b5be36
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+	/// Calendar year.
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: c93559ac-4600-580d-aae6-d28022ea52f9
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	/// Quarter, e.g. Q1.
+	column quarter_label
+		dataType: string
+		lineageTag: c119e829-64ed-5cc0-aab0-4133869b6694
+		summarizeBy: none
+		sourceColumn: quarter_label
+
+		annotation SummarizationSetBy = User
+
+	column month
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: d87d8098-979f-5cb0-8a8d-24f03c53decb
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+	/// Month name (sorted by month number).
+	column month_name
+		dataType: string
+		lineageTag: d02c3c16-5b86-5adc-b863-da12ec560e76
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+		annotation SummarizationSetBy = User
+
+	/// Three-letter month (sorted by month number).
+	column month_short
+		dataType: string
+		lineageTag: 15adc5b3-fd18-576b-a24d-eaaf93ce992f
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month
+
+		annotation SummarizationSetBy = User
+
+	/// Year and month, e.g. 2018-03 (sorted by year_month_key).
+	column year_month
+		dataType: string
+		lineageTag: 0ae425f8-980d-5ecc-88a7-d8ee9d5124f9
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: year_month_key
+
+		annotation SummarizationSetBy = User
+
+	column year_month_key
+		dataType: int64
+		isHidden
+		lineageTag: 9991487f-e3d6-59db-872f-27a89327d7c0
+		summarizeBy: none
+		sourceColumn: year_month_key
+
+		annotation SummarizationSetBy = User
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: e34a546f-e0b0-5c6d-b8b5-b13846982493
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = User
+
+	/// Weekday name (sorted Monday to Sunday).
+	column day_name
+		dataType: string
+		lineageTag: 2ac55072-2c15-511a-9e87-222ab423f502
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+		annotation SummarizationSetBy = User
+
+	hierarchy Calendar
+		lineageTag: a97ad144-cb32-57a1-92b5-a68adcb0c7c9
+
+		level Year
+			lineageTag: a4f96a72-aa27-5a47-aa85-ea6afb4a4182
+			column: year
+
+		level Quarter
+			lineageTag: d5af0fce-96b5-5c6f-a37e-c8635793c114
+			column: quarter_label
+
+		level Month
+			lineageTag: 8235f626-c914-5e88-84f9-6f3c98c848e0
+			column: month_name
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(GoldFolder & "dim_date.parquet")),
+				    Selected = Table.SelectColumns(Source, {"date_key", "date", "year", "quarter_label", "month", "month_name", "month_short", "year_month", "year_month_key", "day_of_week", "day_name"})
+				in
+				    Selected
+
+	annotation PBI_ResultType = Table

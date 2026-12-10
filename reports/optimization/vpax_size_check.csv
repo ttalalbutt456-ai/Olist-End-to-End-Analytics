@@ -1,0 +1,3 @@
+model,vpax_total_bytes,dmv_total_bytes,difference_pct
+baseline,108950072,108951112,-0.001
+optimized,23544636,23543196,0.006

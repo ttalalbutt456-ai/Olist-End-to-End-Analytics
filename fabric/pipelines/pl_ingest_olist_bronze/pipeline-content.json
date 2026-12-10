@@ -1,0 +1,280 @@
+{
+  "properties": {
+    "description": "Metadata-driven ingestion of the 9 Olist CSV files from Lakehouse Files/landing/olist into Bronze Delta tables, then Silver/Gold notebooks and validation. Parameter 'batchFolder' allows late data drops to be loaded from a different landing folder.",
+    "parameters": {
+      "batchFolder": {
+        "type": "string",
+        "defaultValue": "landing/olist/initial_load"
+      },
+      "batchId": {
+        "type": "string",
+        "defaultValue": "initial_load"
+      },
+      "loadMode": {
+        "type": "string",
+        "defaultValue": "Overwrite"
+      },
+      "sourceFiles": {
+        "type": "array",
+        "defaultValue": [
+          {
+            "file": "olist_customers_dataset.csv",
+            "table": "bronze_customers"
+          },
+          {
+            "file": "olist_geolocation_dataset.csv",
+            "table": "bronze_geolocation"
+          },
+          {
+            "file": "olist_order_items_dataset.csv",
+            "table": "bronze_order_items"
+          },
+          {
+            "file": "olist_order_payments_dataset.csv",
+            "table": "bronze_order_payments"
+          },
+          {
+            "file": "olist_order_reviews_dataset.csv",
+            "table": "bronze_order_reviews"
+          },
+          {
+            "file": "olist_orders_dataset.csv",
+            "table": "bronze_orders"
+          },
+          {
+            "file": "olist_products_dataset.csv",
+            "table": "bronze_products"
+          },
+          {
+            "file": "olist_sellers_dataset.csv",
+            "table": "bronze_sellers"
+          },
+          {
+            "file": "product_category_name_translation.csv",
+            "table": "bronze_category_translation"
+          }
+        ]
+      }
+    },
+    "activities": [
+      {
+        "name": "ForEach source file",
+        "type": "ForEach",
+        "typeProperties": {
+          "items": {
+            "value": "@pipeline().parameters.sourceFiles",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 4,
+          "activities": [
+            {
+              "name": "Copy CSV to Bronze table",
+              "type": "Copy",
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 30
+              },
+              "typeProperties": {
+                "source": {
+                  "type": "DelimitedTextSource",
+                  "storeSettings": {
+                    "type": "LakehouseReadSettings",
+                    "recursive": false
+                  },
+                  "formatSettings": {
+                    "type": "DelimitedTextReadSettings"
+                  },
+                  "datasetSettings": {
+                    "type": "DelimitedText",
+                    "typeProperties": {
+                      "location": {
+                        "type": "LakehouseLocation",
+                        "folderPath": {
+                          "value": "@pipeline().parameters.batchFolder",
+                          "type": "Expression"
+                        },
+                        "fileName": {
+                          "value": "@item().file",
+                          "type": "Expression"
+                        }
+                      },
+                      "columnDelimiter": ",",
+                      "escapeChar": "\"",
+                      "quoteChar": "\"",
+                      "firstRowAsHeader": true,
+                      "encodingName": "UTF-8"
+                    },
+                    "schema": [],
+                    "linkedService": {
+                      "name": "lh_olist",
+                      "properties": {
+                        "type": "Lakehouse",
+                        "typeProperties": {
+                          "workspaceId": "{{WORKSPACE_ID}}",
+                          "artifactId": "{{LAKEHOUSE_ID}}",
+                          "rootFolder": "Files"
+                        },
+                        "annotations": []
+                      }
+                    },
+                    "annotations": []
+                  },
+                  "additionalColumns": [
+                    {
+                      "name": "_batch_id",
+                      "value": {
+                        "value": "@pipeline().parameters.batchId",
+                        "type": "Expression"
+                      }
+                    },
+                    {
+                      "name": "_source_file",
+                      "value": "$$FILEPATH"
+                    },
+                    {
+                      "name": "_ingested_at",
+                      "value": {
+                        "value": "@utcnow()",
+                        "type": "Expression"
+                      }
+                    }
+                  ]
+                },
+                "sink": {
+                  "type": "LakehouseTableSink",
+                  "tableActionOption": {
+                    "value": "@pipeline().parameters.loadMode",
+                    "type": "Expression"
+                  },
+                  "datasetSettings": {
+                    "type": "LakehouseTable",
+                    "typeProperties": {
+                      "table": {
+                        "value": "@item().table",
+                        "type": "Expression"
+                      }
+                    },
+                    "schema": [],
+                    "linkedService": {
+                      "name": "lh_olist",
+                      "properties": {
+                        "type": "Lakehouse",
+                        "typeProperties": {
+                          "workspaceId": "{{WORKSPACE_ID}}",
+                          "artifactId": "{{LAKEHOUSE_ID}}",
+                          "rootFolder": "Tables"
+                        },
+                        "annotations": []
+                      }
+                    },
+                    "annotations": []
+                  }
+                },
+                "enableStaging": false,
+                "translator": {
+                  "type": "TabularTranslator",
+                  "typeConversion": false
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bronze audit and ingestion log",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "ForEach source file",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "notebookId": "{{NB_BRONZE_AUDIT_ID}}",
+          "workspaceId": "{{WORKSPACE_ID}}",
+          "parameters": {
+            "batch_id": {
+              "value": {
+                "value": "@pipeline().parameters.batchId",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "batch_folder": {
+              "value": {
+                "value": "@pipeline().parameters.batchFolder",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "pipeline_run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Silver cleaning",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Bronze audit and ingestion log",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "notebookId": "{{NB_SILVER_ID}}",
+          "workspaceId": "{{WORKSPACE_ID}}"
+        }
+      },
+      {
+        "name": "Gold star schema",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Silver cleaning",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "notebookId": "{{NB_GOLD_ID}}",
+          "workspaceId": "{{WORKSPACE_ID}}"
+        }
+      },
+      {
+        "name": "Data quality validation (GX)",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Gold star schema",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "notebookId": "{{NB_QUALITY_ID}}",
+          "workspaceId": "{{WORKSPACE_ID}}",
+          "parameters": {
+            "_inlineInstallationEnabled": {
+              "value": true,
+              "type": "bool"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

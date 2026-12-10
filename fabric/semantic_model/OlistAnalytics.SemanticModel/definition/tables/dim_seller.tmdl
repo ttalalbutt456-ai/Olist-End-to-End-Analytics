@@ -1,0 +1,61 @@
+/// Seller, one row per seller, with location.
+table dim_seller
+	lineageTag: 9ea17274-1f10-5689-b769-471e5d9e0fb4
+
+	column seller_key
+		dataType: int64
+		isKey
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 2db0a836-0c86-5ca8-8b11-7afedd2018f2
+		summarizeBy: none
+		sourceColumn: seller_key
+
+		annotation SummarizationSetBy = User
+
+	/// Olist seller identifier (anonymised hash).
+	column seller_id
+		dataType: string
+		lineageTag: 8c690702-2039-55ef-a0d6-7e7b6db903cd
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = User
+
+	/// Seller city (standardised).
+	column seller_city
+		dataType: string
+		dataCategory: City
+		lineageTag: 71fa2324-1a60-5d81-a5f4-29ca8e56ff2c
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = User
+
+	/// Seller state (two-letter UF).
+	column seller_state
+		dataType: string
+		dataCategory: StateOrProvince
+		lineageTag: 27aafc6f-6412-560e-a44f-6466c4d67b07
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = User
+
+	/// Seller macro-region.
+	column seller_region
+		dataType: string
+		lineageTag: 04d506de-65d1-581a-bf96-2add1cc0962a
+		summarizeBy: none
+		sourceColumn: seller_region
+
+		annotation SummarizationSetBy = User
+
+	partition dim_seller = entity
+		mode: directLake
+		source
+			entityName: dim_seller
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table

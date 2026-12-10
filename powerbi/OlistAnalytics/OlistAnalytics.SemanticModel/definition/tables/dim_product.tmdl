@@ -1,0 +1,43 @@
+/// Product, one row per product, with English category and weight band.
+table dim_product
+	lineageTag: d5cbdee6-220d-5047-b4bd-eec7ea50a591
+
+	column product_key
+		dataType: int64
+		isKey
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 700ea89a-eea6-5909-89e7-2484cd38b7e0
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = User
+
+	/// Product category in English; 'unknown' when the source has none.
+	column product_category
+		dataType: string
+		lineageTag: a6e3b6a5-2724-50ec-976d-1b94e3563207
+		summarizeBy: none
+		sourceColumn: product_category
+
+		annotation SummarizationSetBy = User
+
+	/// Product weight band.
+	column weight_band
+		dataType: string
+		lineageTag: 0fae3bc7-938e-5fc0-88cc-9b81fa3fea95
+		summarizeBy: none
+		sourceColumn: weight_band
+
+		annotation SummarizationSetBy = User
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(GoldFolder & "dim_product.parquet")),
+				    Selected = Table.SelectColumns(Source, {"product_key", "product_category", "weight_band"})
+				in
+				    Selected
+
+	annotation PBI_ResultType = Table

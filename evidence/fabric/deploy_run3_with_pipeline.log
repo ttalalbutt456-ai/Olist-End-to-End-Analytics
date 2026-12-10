@@ -1,0 +1,105 @@
+workspace 14ef9de9-aab0-42fc-b6b6-4ae3f884fd40 lakehouse 70be3bc7-0fd3-4463-8e17-b4d834a72c75
+already in OneLake olist_customers_dataset.csv
+already in OneLake olist_geolocation_dataset.csv
+already in OneLake olist_order_items_dataset.csv
+already in OneLake olist_order_payments_dataset.csv
+already in OneLake olist_order_reviews_dataset.csv
+already in OneLake olist_orders_dataset.csv
+already in OneLake olist_products_dataset.csv
+already in OneLake olist_sellers_dataset.csv
+already in OneLake product_category_name_translation.csv
+notebooks {'nb_01_bronze_audit': 'd4d4a43f-324e-45eb-b8f2-61d4b221c6db', 'nb_02_silver_cleaning': 'f005d715-aff3-4aac-9100-d5d55fc8e48e', 'nb_03_gold_star_schema': '339ee3ec-f879-447a-9ede-9c6c2ddcb916', 'nb_04_data_quality_gx': '3909baec-d574-42e8-8674-f6bbdddba104', 'nb_05_ml_late_delivery_mlflow': '053dbd9d-130a-40bd-8457-fe142dddf00b'}
+  job Pipeline NotStarted
+  job Pipeline NotStarted
+  job Pipeline NotStarted
+  job Pipeline NotStarted
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline Failed
+pipeline run Failed
+{
+  "workspace_name": "Olist Analytics",
+  "workspace_id": "14ef9de9-aab0-42fc-b6b6-4ae3f884fd40",
+  "lakehouse_id": "70be3bc7-0fd3-4463-8e17-b4d834a72c75",
+  "notebooks": {
+    "nb_01_bronze_audit": "d4d4a43f-324e-45eb-b8f2-61d4b221c6db",
+    "nb_02_silver_cleaning": "f005d715-aff3-4aac-9100-d5d55fc8e48e",
+    "nb_03_gold_star_schema": "339ee3ec-f879-447a-9ede-9c6c2ddcb916",
+    "nb_04_data_quality_gx": "3909baec-d574-42e8-8674-f6bbdddba104",
+    "nb_05_ml_late_delivery_mlflow": "053dbd9d-130a-40bd-8457-fe142dddf00b"
+  },
+  "pipeline_id": "e29f6bfe-9a82-4c07-bcbb-cb51b176bba0",
+  "pipeline_run": {
+    "id": "3bf819ce-811f-4d06-8ec3-ddd398e34eba",
+    "itemId": "e29f6bfe-9a82-4c07-bcbb-cb51b176bba0",
+    "jobType": "Pipeline",
+    "invokeType": "Manual",
+    "status": "Failed",
+    "failureReason": {
+      "requestId": "342b4775-522e-4e6b-8f5c-190896852e3e",
+      "errorCode": "2451",
+      "message": "Operation on target Data quality validation (GX) failed: Notebook execution failed at Notebook service with http status code - '200', please check the Run logs on Notebook, additional details - '{\"errorCode\":\"200\",\"errorName\":\"MagicUsageError\",\"errorValue\":\"%pip magic command is disabled. Find more details in https://learn.microsoft.com/en-us/fabric/data-engineering/library-management#inline-installation\",\"message\":\"Notebook execution is in Failed state, runId: b04406e6-f11c-4b13-9453-aba206e3a869\"}' : ",
+      "isRetriable": false
+    },
+    "rootActivityId": "717c4724-2e55-439a-b8ee-528cfc370584",
+    "startTimeUtc": "2026-12-08T19:58:38.1493895",
+    "endTimeUtc": "2026-12-08T20:08:51.72"
+  },
+  "semantic_model_id": "4ceade6a-d5c5-42f3-b74e-8520742dec16",
+  "report_id": "6d96d332-2bd8-4070-9c12-cd6fb98d92f0",
+  "model_check": {
+    "refresh_request_status": 202,
+    "refresh": {
+      "requestId": "a85286bf-6caa-4f28-9b5f-748393f10164",
+      "id": 9249572,
+      "refreshType": "ViaEnhancedApi",
+      "startTime": "2026-12-08T20:10:02.473Z",
+      "endTime": "2026-12-08T20:10:24.147Z",
+      "serviceExceptionJson": "{\"errorCode\":\"ModelRefresh_ShortMessage_ProcessingError\",\"errorDescription\":\"We cannot access the source Delta table '<oii>dim_date<\\/oii>' referenced by table '<oii>dim_date<\\/oii>'. Either the source Delta table does not exist, or you don't have access permissions. Consider removing the table from the model. Please refer to https:\\/\\/go.microsoft.com\\/fwlink\\/?linkid=2248855 for more information.\"}",
+      "status": "Failed",
+      "extendedStatus": "Failed",
+      "refreshAttempts": [
+        {
+          "attemptId": 1,
+          "startTime": "2026-12-08T20:10:03.7227215Z",
+          "endTime": "2026-12-08T20:10:24.1463119Z",
+          "type": "Data",
+          "serviceExceptionJson": "{\"errorCode\":\"ModelRefresh_ShortMessage_ProcessingError\",\"errorDescription\":\"Retry attempts for failures while executing the refresh exceeded the retry limit set on the request.\\n0xC14700C7: We cannot access the source Delta table '<oii>dim_date<\\/oii>' referenced by table '<oii>dim_date<\\/oii>'. Either the source Delta table does not exist, or you don't have access permissions. Consider removing the table from the model. Please refer to https:\\/\\/go.microsoft.com\\/fwlink\\/?linkid=2248855 for more information.\\n0xC14700F0: {\\\"RootActivityId\\\":\\\"AD0CE3A5-C517-4A61-8701-D6CDD2E21FEC\\\"}\"}",
+          "executionMetrics": []
+        }
+      ]
+    },
+    "check_query_status": 400
+  }
+}
+exit=0

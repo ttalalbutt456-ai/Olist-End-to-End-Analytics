@@ -1,0 +1,7 @@
+// Page 1 KPI cards
+EVALUATE
+ROW (
+    "Total Revenue", [Total Revenue], "Total Orders", [Total Orders], "Total Customers", [Total Customers],
+    "Average Order Value", [Average Order Value], "Average Review Score", [Average Review Score],
+    "On-Time Delivery Rate", [On-Time Delivery Rate], "Late Delivery Rate", [Late Delivery Rate]
+)

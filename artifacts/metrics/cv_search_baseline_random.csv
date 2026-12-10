@@ -1,0 +1,2 @@
+strategy,window1_pr_auc,window2_pr_auc,window3_pr_auc,mean_cv_pr_auc
+uniform random,0.0338,0.0823,0.1307,0.0823

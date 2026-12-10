@@ -1,0 +1,11 @@
+2026-12-07 00:46:47,783 | INFO | ingestion | Ingestion batch=initial_load mode=overwrite source=C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\data\raw\csv
+2026-12-07 00:46:49,040 | INFO | ingestion | customers: olist_customers_dataset.csv rows=99441 cols=5 status=SUCCEEDED
+2026-12-07 00:46:56,683 | INFO | ingestion | geolocation: olist_geolocation_dataset.csv rows=1000163 cols=5 status=SUCCEEDED
+2026-12-07 00:46:58,029 | INFO | ingestion | order_items: olist_order_items_dataset.csv rows=112650 cols=7 status=SUCCEEDED
+2026-12-07 00:46:58,754 | INFO | ingestion | order_payments: olist_order_payments_dataset.csv rows=103886 cols=5 status=SUCCEEDED
+2026-12-07 00:47:01,038 | INFO | ingestion | order_reviews: olist_order_reviews_dataset.csv rows=99224 cols=7 status=SUCCEEDED
+2026-12-07 00:47:02,834 | INFO | ingestion | orders: olist_orders_dataset.csv rows=99441 cols=8 status=SUCCEEDED
+2026-12-07 00:47:03,201 | INFO | ingestion | products: olist_products_dataset.csv rows=32951 cols=9 status=SUCCEEDED
+2026-12-07 00:47:03,256 | INFO | ingestion | sellers: olist_sellers_dataset.csv rows=3095 cols=4 status=SUCCEEDED
+2026-12-07 00:47:03,258 | ERROR | ingestion | category_translation: Missing contract columns: ['product_category_name']
+2026-12-07 00:47:03,284 | ERROR | pipeline | Ingestion failures - stopping: ['bronze_category_translation']

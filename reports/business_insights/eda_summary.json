@@ -1,0 +1,225 @@
+{
+  "kpis": {
+    "orders_total": 99441,
+    "orders_revenue": 98207,
+    "gmv_price_brl": 13494400.74,
+    "freight_brl": 2241126.29,
+    "gross_revenue_incl_freight_brl": 15735527.03,
+    "payments_brl": 15739137.01,
+    "unique_customers": 94990,
+    "active_sellers": 3053,
+    "aov_brl": 160.23,
+    "avg_review_score": 4.086,
+    "delivered_orders": 96470,
+    "late_rate": 0.0677,
+    "median_delivery_days": 10.22,
+    "mean_delivery_days": 12.56,
+    "mean_estimated_days": 23.74,
+    "period_start": "2016-09-04 21:15:19",
+    "period_end": "2018-10-17 17:30:18"
+  },
+  "revenue_2017": 7090569.24,
+  "revenue_jan_aug_2017": 3574992.04,
+  "revenue_jan_aug_2018": 8593137.5,
+  "yoy_growth_jan_aug": 1.4037,
+  "peak_month": {
+    "month": "2017-11-01",
+    "revenue": 1172191.68
+  },
+  "busiest_weekday": "Mon",
+  "weekend_share_orders": 0.2298,
+  "region": [
+    {
+      "customer_region": "North",
+      "orders": 1796,
+      "late_rate": 0.0857,
+      "avg_delivery_days": 22.5923,
+      "avg_review": 4.0315,
+      "revenue": 409725.36
+    },
+    {
+      "customer_region": "Northeast",
+      "orders": 9044,
+      "late_rate": 0.1272,
+      "avg_delivery_days": 20.005,
+      "avg_review": 3.9703,
+      "revenue": 1872583.31
+    },
+    {
+      "customer_region": "Central-West",
+      "orders": 5624,
+      "late_rate": 0.0653,
+      "avg_delivery_days": 15.0178,
+      "avg_review": 4.1285,
+      "revenue": 1013752.38
+    },
+    {
+      "customer_region": "Southeast",
+      "orders": 66193,
+      "late_rate": 0.0612,
+      "avg_delivery_days": 10.7519,
+      "avg_review": 4.1795,
+      "revenue": 10159955.08
+    },
+    {
+      "customer_region": "South",
+      "orders": 13813,
+      "late_rate": 0.059,
+      "avg_delivery_days": 14.0324,
+      "avg_review": 4.1913,
+      "revenue": 2279510.9
+    }
+  ],
+  "worst_states_late_rate": [
+    {
+      "customer_state": "AL",
+      "orders": 397,
+      "late_rate": 0.2141,
+      "avg_delivery_days": 24.544
+    },
+    {
+      "customer_state": "MA",
+      "orders": 717,
+      "late_rate": 0.1743,
+      "avg_delivery_days": 21.5731
+    },
+    {
+      "customer_state": "SE",
+      "orders": 335,
+      "late_rate": 0.1522,
+      "avg_delivery_days": 21.5197
+    },
+    {
+      "customer_state": "PI",
+      "orders": 476,
+      "late_rate": 0.1387,
+      "avg_delivery_days": 19.4571
+    },
+    {
+      "customer_state": "CE",
+      "orders": 1279,
+      "late_rate": 0.1376,
+      "avg_delivery_days": 21.2666
+    }
+  ],
+  "review_share_by_late": {
+    "False": {
+      "1": 0.0662,
+      "2": 0.0265,
+      "3": 0.0807,
+      "4": 0.2039,
+      "5": 0.6227
+    },
+    "True": {
+      "1": 0.5377,
+      "2": 0.0865,
+      "3": 0.1088,
+      "4": 0.1017,
+      "5": 0.1653
+    }
+  },
+  "repeat_customer_rate": 0.0304,
+  "orders_per_customer": 1.0339,
+  "payment_mix": {
+    "credit_card": 0.7547,
+    "boleto": 0.199,
+    "voucher": 0.0309,
+    "debit_card": 0.0154
+  },
+  "avg_installments_credit_card": 3.55,
+  "sellers_for_80pct_revenue": 558,
+  "sellers_total": 3053,
+  "top10pct_sellers_revenue_share": 0.6661,
+  "sellers_30plus_orders": 627,
+  "sellers_30plus_late_rate_gt_20pct": 9,
+  "corr_seller_late_rate_vs_avg_review": -0.4728,
+  "top_categories": [
+    {
+      "product_category": "health_beauty",
+      "revenue": 1437665.78,
+      "items": 9634,
+      "late_rate": 0.0751,
+      "avg_review": 4.2293
+    },
+    {
+      "product_category": "watches_gifts",
+      "revenue": 1298292.47,
+      "items": 5970,
+      "late_rate": 0.0739,
+      "avg_review": 4.1209
+    },
+    {
+      "product_category": "bed_bath_table",
+      "revenue": 1240386.13,
+      "items": 11097,
+      "late_rate": 0.0743,
+      "avg_review": 3.9989
+    },
+    {
+      "product_category": "sports_leisure",
+      "revenue": 1147244.63,
+      "items": 8590,
+      "late_rate": 0.0657,
+      "avg_review": 4.2274
+    },
+    {
+      "product_category": "computers_accessories",
+      "revenue": 1050941.58,
+      "items": 7781,
+      "late_rate": 0.0639,
+      "avg_review": 4.0816
+    }
+  ],
+  "top5_category_revenue_share": 0.3924,
+  "review_score_share": {
+    "1": 0.1152,
+    "2": 0.0317,
+    "3": 0.0824,
+    "4": 0.1929,
+    "5": 0.5777
+  },
+  "delay_buckets": [
+    {
+      "delay_bucket": "8+ days early",
+      "orders": 70929,
+      "avg_review": 4.3168,
+      "negative_share": 0.0897
+    },
+    {
+      "delay_bucket": "1-7 days early",
+      "orders": 17234,
+      "avg_review": 4.2006,
+      "negative_share": 0.1024
+    },
+    {
+      "delay_bucket": "on the day",
+      "orders": 1280,
+      "avg_review": 4.0336,
+      "negative_share": 0.1242
+    },
+    {
+      "delay_bucket": "1-3 late",
+      "orders": 1852,
+      "avg_review": 3.291,
+      "negative_share": 0.3213
+    },
+    {
+      "delay_bucket": "4-7 late",
+      "orders": 1748,
+      "avg_review": 2.103,
+      "negative_share": 0.6768
+    },
+    {
+      "delay_bucket": "8-14 late",
+      "orders": 1446,
+      "avg_review": 1.6708,
+      "negative_share": 0.8015
+    },
+    {
+      "delay_bucket": "15+ late",
+      "orders": 1335,
+      "avg_review": 1.7236,
+      "negative_share": 0.7835
+    }
+  ]
+}

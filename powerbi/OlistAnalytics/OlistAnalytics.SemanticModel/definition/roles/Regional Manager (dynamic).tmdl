@@ -1,0 +1,15 @@
+role 'Regional Manager (dynamic)'
+	modelPermission: read
+
+	tablePermission dim_customer =
+			VAR _regions =
+			    CALCULATETABLE (
+			        VALUES ( security_user_region[region] ),
+			        security_user_region[user_principal_name] = USERPRINCIPALNAME ()
+			    )
+			RETURN
+			    "ALL" IN _regions || dim_customer[customer_region] IN _regions
+
+	tablePermission security_user_region = security_user_region[user_principal_name] = USERPRINCIPALNAME()
+
+	annotation PBI_Id = ff5ddb3680f4524094c9e02f727f621b

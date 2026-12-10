@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "name": "update_data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "df98a28d-2a1b-430f-aaf9-51828bc1f781",
+  "name": "silver_order_reviews_checkpoint",
+  "result_format": {
+    "result_format": "SUMMARY"
+  },
+  "validation_definitions": [
+    {
+      "id": "2d4ac2da-fd7e-4853-9eeb-3518216eae03",
+      "name": "silver_order_reviews_vd"
+    }
+  ]
+}

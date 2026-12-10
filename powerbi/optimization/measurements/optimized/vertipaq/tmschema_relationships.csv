@@ -1,0 +1,8 @@
+ID,ModelID,Name,IsActive,Type,CrossFilteringBehavior,JoinOnDateBehavior,RelyOnReferentialIntegrity,FromTableID,FromColumnID,FromCardinality,ToTableID,ToColumnID,ToCardinality,State,RelationshipStorageID,RelationshipStorage2ID,ModifiedTime,RefreshedTime,SecurityFilteringBehavior
+"34","1","9bb4e910-d9ae-51f3-ac18-f2e0e9a5351e","True","1","1","1","False","25","72","2","16","60","1","1","620","","12/8/2026 7:19:21 PM","12/8/2026 7:21:03 PM","1"
+"35","1","3f12cd64-da19-5915-b3e0-bd5ef210fe18","True","1","1","1","False","25","75","2","13","49","1","1","622","","12/8/2026 7:19:21 PM","12/8/2026 7:21:03 PM","1"
+"36","1","9ca3d74f-a445-5eaf-a8a5-5a1fb624a9ad","False","1","1","1","False","25","76","2","13","49","1","1","624","","12/8/2026 7:19:21 PM","12/8/2026 7:21:03 PM","1"
+"37","1","02b0c5de-cc26-5fc3-928a-b2ad52a3de00","True","1","1","1","False","28","93","2","16","60","1","1","626","","12/8/2026 7:19:21 PM","12/8/2026 7:21:01 PM","1"
+"38","1","ee6c7ebc-3ca6-5fc7-87d2-48b1bf6e4a31","True","1","1","1","False","28","94","2","19","64","1","1","628","","12/8/2026 7:19:21 PM","12/8/2026 7:21:01 PM","1"
+"39","1","ce1d30f3-fcfb-5875-a5e0-5a956cf80bca","True","1","1","1","False","28","95","2","22","69","1","1","630","","12/8/2026 7:19:21 PM","12/8/2026 7:21:01 PM","1"
+"40","1","acd6d999-ed24-5081-8a41-ad039040ca3e","True","1","1","1","False","28","96","2","13","49","1","1","632","","12/8/2026 7:19:21 PM","12/8/2026 7:21:01 PM","1"

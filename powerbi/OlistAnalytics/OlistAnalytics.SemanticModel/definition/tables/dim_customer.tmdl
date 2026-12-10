@@ -1,0 +1,69 @@
+/// Customer (one row per customer_id) with city, state and region; RLS filters this table.
+table dim_customer
+	lineageTag: 8c465e3b-8a82-5999-8e67-c3d4680998e2
+
+	column customer_key
+		dataType: int64
+		isKey
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 14325e29-d5a2-5402-b4e2-f2dd4bbf427e
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = User
+
+	/// Customer city (standardised: lower case, no accents).
+	column customer_city
+		dataType: string
+		dataCategory: City
+		lineageTag: 65fb2482-f710-53e1-9439-1145752d5d36
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = User
+
+	/// Customer state (two-letter Brazilian UF).
+	column customer_state
+		dataType: string
+		dataCategory: StateOrProvince
+		lineageTag: 3fbb1129-8d4b-5d34-a958-bd542ae200ce
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = User
+
+	/// Customer macro-region (IBGE): North, Northeast, Central-West, Southeast, South.
+	column customer_region
+		dataType: string
+		lineageTag: 047ae6ed-6a88-5c84-8619-5507e1a4dc2e
+		summarizeBy: none
+		sourceColumn: customer_region
+
+		annotation SummarizationSetBy = User
+
+	hierarchy Geography
+		lineageTag: d8eefa73-87f1-571b-98ab-3bc647608596
+
+		level Region
+			lineageTag: f84535f6-f238-551d-b1f8-ca6a7699d4c7
+			column: customer_region
+
+		level State
+			lineageTag: dd94faa0-85fb-5bb6-ad52-64f666b61576
+			column: customer_state
+
+		level City
+			lineageTag: 8a560317-c5a5-5c78-ab9e-23039db43911
+			column: customer_city
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(GoldFolder & "dim_customer.parquet")),
+				    Selected = Table.SelectColumns(Source, {"customer_key", "customer_city", "customer_state", "customer_region"})
+				in
+				    Selected
+
+	annotation PBI_ResultType = Table

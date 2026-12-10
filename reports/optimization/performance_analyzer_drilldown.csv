@@ -1,0 +1,21 @@
+model,visual,total_ms,dax_query_ms,visual_display_ms,other_ms
+baseline,Text box,514,0,423,91
+baseline,Slicer,552,0,366,186
+baseline,Slicer,545,0,362,183
+baseline,Slicer,541,0,361,180
+baseline,Slicer,539,0,359,180
+baseline,Revenue by Year > Quarter > Month (drill enabled),1013,35,76,902
+baseline,Revenue by product category,1098,106,66,926
+baseline,Customer segment: payment method,850,26,50,774
+baseline,Seller performance (sorted by revenue),70581,69529,235,817
+baseline,Region > State > City (expand rows to drill down),1137,208,122,807
+optimized,Text box,389,0,313,76
+optimized,Slicer,411,0,261,150
+optimized,Slicer,404,0,260,144
+optimized,Slicer,401,0,259,142
+optimized,Slicer,398,0,257,141
+optimized,Revenue by Year > Quarter > Month (drill enabled),897,26,149,722
+optimized,Revenue by product category,891,37,141,713
+optimized,Customer segment: payment method,708,25,47,636
+optimized,Seller performance (sorted by revenue),1058,190,196,672
+optimized,Region > State > City (expand rows to drill down),933,51,303,579

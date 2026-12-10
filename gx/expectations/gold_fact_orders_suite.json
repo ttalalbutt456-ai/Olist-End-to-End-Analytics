@@ -1,0 +1,116 @@
+{
+  "expectations": [
+    {
+      "id": "9e044621-77cb-4d6c-a9e3-488fc053400a",
+      "kwargs": {
+        "column": "order_key"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "fa499428-0045-4ca9-92d7-c798e2cfbe42",
+      "kwargs": {
+        "column": "order_id"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "d130ac75-8a77-44ab-bb70-28c828f40cf0",
+      "kwargs": {
+        "value": 99441
+      },
+      "meta": {},
+      "type": "expect_table_row_count_to_equal"
+    },
+    {
+      "id": "41d746e4-7075-4710-b5ab-370880ab6119",
+      "kwargs": {
+        "column": "_fk_customer_in_dim",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "9b79694c-6bc2-4f7a-9c7e-a243e0e3a79e",
+      "kwargs": {
+        "column": "_fk_purchase_date_in_dim",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "a4daa028-8731-4935-8225-1d039899c087",
+      "kwargs": {
+        "column": "_fk_delivered_date_in_dim",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "d7cee55e-fe01-4c57-a87c-fdf74b17a03e",
+      "kwargs": {
+        "column": "_late_implies_delivered",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "a77a8036-a08c-4cd7-950b-bb9f095c6463",
+      "kwargs": {
+        "column": "customer_key",
+        "min_value": 1.0
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "a9dae3e8-30be-4bca-af50-7a95e9022db3",
+      "kwargs": {
+        "column": "review_score",
+        "max_value": 5.0,
+        "min_value": 1.0
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "f4616b71-32d4-418d-ba66-407aacf348ea",
+      "kwargs": {
+        "column": "payment_value",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "500042bd-3698-4794-8667-3411048d067b",
+      "kwargs": {
+        "column": "delivery_days",
+        "max_value": 365.0,
+        "min_value": 0.0
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "e15bcc76-dc49-4bc7-922f-bcd2a2b8aea8",
+  "meta": {
+    "great_expectations_version": "1.3.5"
+  },
+  "name": "gold_fact_orders_suite",
+  "notes": null
+}

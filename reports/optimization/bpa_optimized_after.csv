@@ -1,0 +1,19 @@
+object,category,rule,severity
+Table Permission security_user_region,Performance,Check if dynamic row level security (RLS) is necessary,1
+Column '_Measures'[Anchor],Maintenance,Remove unnecessary columns,2
+Role Region - North,Maintenance,Remove roles with no members,1
+Role Region - Northeast,Maintenance,Remove roles with no members,1
+Role Region - Central-West,Maintenance,Remove roles with no members,1
+Role Region - Southeast,Maintenance,Remove roles with no members,1
+Role Region - South,Maintenance,Remove roles with no members,1
+Role Regional Manager (dynamic),Maintenance,Remove roles with no members,1
+Table (Import) '_Measures',Maintenance,Ensure tables have relationships,1
+Table (Import) 'security_user_region',Maintenance,Ensure tables have relationships,1
+Column 'dim_date'[date],Formatting,"Provide format string for ""Date"" columns",1
+Table (Import) 'dim_date',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'dim_customer',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'dim_seller',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'dim_product',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'fact_orders',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'fact_order_items',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'security_user_region',Formatting,First letter of objects must be capitalized,1

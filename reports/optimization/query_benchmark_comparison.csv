@@ -1,0 +1,17 @@
+query,cache,baseline,optimized,change_pct,same_row_count
+q01_exec_kpis,cold,91.0,62.0,-31.9,True
+q01_exec_kpis,warm,43.0,15.0,-65.1,True
+q02_monthly_trend,cold,63.0,53.0,-15.9,True
+q02_monthly_trend,warm,19.0,17.0,-10.5,True
+q03_geo_matrix,cold,465.0,149.0,-68.0,True
+q03_geo_matrix,warm,169.0,19.0,-88.8,True
+q04_city_drill,cold,124.0,200.0,61.3,True
+q04_city_drill,warm,63.0,133.0,111.1,True
+q05_category,cold,1064.0,76.0,-92.9,True
+q05_category,warm,117.0,14.0,-88.0,True
+q06_seller_table,cold,35180.0,241.0,-99.3,True
+q06_seller_table,warm,32993.0,119.0,-99.6,True
+q07_customers_by_year,cold,211.0,145.0,-31.3,True
+q07_customers_by_year,warm,92.0,75.0,-18.5,True
+q08_diagnostics,cold,37.0,44.0,18.9,True
+q08_diagnostics,warm,9.0,13.0,44.4,True

@@ -1,0 +1,42 @@
+{
+  "expectations": [
+    {
+      "id": "0a370624-4016-4b20-b83c-1c0fdd2808d1",
+      "kwargs": {
+        "column": "product_key"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "906930c9-81ca-4aae-a2d9-310b6cd0449b",
+      "kwargs": {
+        "column": "product_id"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "38e6264f-a7d9-42ca-a6af-1d16c24aba6c",
+      "kwargs": {
+        "column": "product_category"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "100cddfc-e1b7-4bbb-ab75-0f56dbb67221",
+      "kwargs": {
+        "value": 32952
+      },
+      "meta": {},
+      "type": "expect_table_row_count_to_equal"
+    }
+  ],
+  "id": "269a10ea-1909-43bb-8826-05fccc7116cb",
+  "meta": {
+    "great_expectations_version": "1.3.5"
+  },
+  "name": "gold_dim_product_suite",
+  "notes": null
+}

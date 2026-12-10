@@ -1,0 +1,238 @@
+{
+  "lightgbm_top15": [
+    {
+      "feature": "orders_last_7d",
+      "mean_abs_shap": 0.44472
+    },
+    {
+      "feature": "promise_margin_days",
+      "mean_abs_shap": 0.38228
+    },
+    {
+      "feature": "lane_prior_mean_delivery_days",
+      "mean_abs_shap": 0.30584
+    },
+    {
+      "feature": "customer_state",
+      "mean_abs_shap": 0.21562
+    },
+    {
+      "feature": "seller_prior_mean_handover_days",
+      "mean_abs_shap": 0.18036
+    },
+    {
+      "feature": "cstate_prior_late_rate",
+      "mean_abs_shap": 0.14388
+    },
+    {
+      "feature": "platform_late_rate_14d",
+      "mean_abs_shap": 0.12118
+    },
+    {
+      "feature": "estimated_delivery_days",
+      "mean_abs_shap": 0.09656
+    },
+    {
+      "feature": "distance_km",
+      "mean_abs_shap": 0.08849
+    },
+    {
+      "feature": "main_category",
+      "mean_abs_shap": 0.08785
+    },
+    {
+      "feature": "seller_lat",
+      "mean_abs_shap": 0.082
+    },
+    {
+      "feature": "platform_deliveries_14d",
+      "mean_abs_shap": 0.07814
+    },
+    {
+      "feature": "lane_prior_deliveries",
+      "mean_abs_shap": 0.07742
+    },
+    {
+      "feature": "freight_value",
+      "mean_abs_shap": 0.07725
+    },
+    {
+      "feature": "approval_hours",
+      "mean_abs_shap": 0.07119
+    }
+  ],
+  "individual": {
+    "high_risk": {
+      "probability": 0.7923,
+      "order_id": "34e2ac82143f77aa3935cc47dbfae4d5",
+      "actual_late": 0,
+      "top_contributions": [
+        {
+          "feature": "orders_last_7d",
+          "shap": 1.0065,
+          "value": "1983.0"
+        },
+        {
+          "feature": "customer_state",
+          "shap": 0.5448,
+          "value": "RJ"
+        },
+        {
+          "feature": "lane_prior_mean_delivery_days",
+          "shap": 0.5418,
+          "value": "17.37623081566828"
+        },
+        {
+          "feature": "promise_margin_days",
+          "shap": 0.5246,
+          "value": "1.8024265917391276"
+        },
+        {
+          "feature": "platform_deliveries_14d",
+          "shap": 0.361,
+          "value": "4000"
+        },
+        {
+          "feature": "cstate_prior_late_rate",
+          "shap": 0.312,
+          "value": "0.1389327082568502"
+        },
+        {
+          "feature": "platform_late_rate_14d",
+          "shap": 0.24,
+          "value": "0.05624951082652164"
+        },
+        {
+          "feature": "estimated_delivery_days",
+          "shap": 0.112,
+          "value": "19.178657407407407"
+        }
+      ]
+    },
+    "low_risk": {
+      "probability": 0.0092,
+      "order_id": "04a2b4ee7fcf9fa8bf25b8d5bc770152",
+      "actual_late": 0,
+      "top_contributions": [
+        {
+          "feature": "seller_count",
+          "shap": -0.5264,
+          "value": "2"
+        },
+        {
+          "feature": "promise_margin_days",
+          "shap": -0.3959,
+          "value": "27.624628190837747"
+        },
+        {
+          "feature": "customer_state",
+          "shap": -0.1677,
+          "value": "SP"
+        },
+        {
+          "feature": "orders_last_7d",
+          "shap": -0.1617,
+          "value": "1207.0"
+        },
+        {
+          "feature": "lane_prior_mean_delivery_days",
+          "shap": -0.1348,
+          "value": "8.427350975828922"
+        },
+        {
+          "feature": "seller_prior_mean_handover_days",
+          "shap": -0.1049,
+          "value": "2.197317688532964"
+        },
+        {
+          "feature": "estimated_delivery_days",
+          "shap": -0.1018,
+          "value": "36.05197916666667"
+        },
+        {
+          "feature": "cstate_prior_late_rate",
+          "shap": 0.09,
+          "value": "0.04269546752557693"
+        }
+      ]
+    }
+  },
+  "additivity_max_abs_error": 1.021405182655144e-14,
+  "mlp_method": "GradientExplainer (expected gradients) on the logit output",
+  "mlp_framework": "pytorch",
+  "mlp_top15": [
+    {
+      "feature": "promise_margin_days",
+      "mean_abs_shap": 0.36301
+    },
+    {
+      "feature": "lane_prior_mean_delivery_days",
+      "mean_abs_shap": 0.27496
+    },
+    {
+      "feature": "customer_state",
+      "mean_abs_shap": 0.25882
+    },
+    {
+      "feature": "platform_late_rate_14d",
+      "mean_abs_shap": 0.25139
+    },
+    {
+      "feature": "lane_prior_deliveries",
+      "mean_abs_shap": 0.24917
+    },
+    {
+      "feature": "same_state",
+      "mean_abs_shap": 0.23904
+    },
+    {
+      "feature": "estimated_delivery_days",
+      "mean_abs_shap": 0.22615
+    },
+    {
+      "feature": "orders_last_7d",
+      "mean_abs_shap": 0.16365
+    },
+    {
+      "feature": "seller_prior_mean_handover_days",
+      "mean_abs_shap": 0.14747
+    },
+    {
+      "feature": "seller_state",
+      "mean_abs_shap": 0.14485
+    },
+    {
+      "feature": "main_category",
+      "mean_abs_shap": 0.13975
+    },
+    {
+      "feature": "platform_deliveries_14d",
+      "mean_abs_shap": 0.13967
+    },
+    {
+      "feature": "distance_km",
+      "mean_abs_shap": 0.12906
+    },
+    {
+      "feature": "approval_hours",
+      "mean_abs_shap": 0.09113
+    },
+    {
+      "feature": "seller_prior_late_rate",
+      "mean_abs_shap": 0.0895
+    }
+  ],
+  "top10_agreement_lgbm_vs_mlp": {
+    "top10_overlap": 7,
+    "shared": [
+      "customer_state",
+      "estimated_delivery_days",
+      "lane_prior_mean_delivery_days",
+      "orders_last_7d",
+      "platform_late_rate_14d",
+      "promise_margin_days",
+      "seller_prior_mean_handover_days"
+    ]
+  },
+  "sample_size": 3000
+}

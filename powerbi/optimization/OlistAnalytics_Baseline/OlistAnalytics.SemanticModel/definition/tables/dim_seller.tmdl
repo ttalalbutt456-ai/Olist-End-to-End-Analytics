@@ -1,0 +1,78 @@
+table dim_seller
+	lineageTag: 9ea17274-1f10-5689-b769-471e5d9e0fb4
+
+	column seller_key
+		dataType: int64
+		lineageTag: 2db0a836-0c86-5ca8-8b11-7afedd2018f2
+		summarizeBy: none
+		sourceColumn: seller_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 8c690702-2039-55ef-a0d6-7e7b6db903cd
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_zip_code_prefix
+		dataType: string
+		lineageTag: 181ca1b4-2c7d-5538-9e44-5ec8b2ac5d20
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: 71fa2324-1a60-5d81-a5f4-29ca8e56ff2c
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: 27aafc6f-6412-560e-a44f-6466c4d67b07
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_region
+		dataType: string
+		lineageTag: 04d506de-65d1-581a-bf96-2add1cc0962a
+		summarizeBy: none
+		sourceColumn: seller_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_lat
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 083ea8e2-4766-5d9e-b49f-bc7e37481476
+		summarizeBy: sum
+		sourceColumn: seller_lat
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_lng
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e23a8455-c0b9-5819-b865-ebc4fac78d6b
+		summarizeBy: sum
+		sourceColumn: seller_lng
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_seller = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(GoldFolder & "dim_seller.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

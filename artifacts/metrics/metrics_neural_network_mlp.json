@@ -1,0 +1,78 @@
+{
+  "model": "neural_network_mlp",
+  "params": {
+    "framework": "PyTorch",
+    "hidden": [
+      64,
+      32
+    ],
+    "dropout": 0.3,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 512,
+    "epochs": 3,
+    "search": "hidden{(128,64),(64,32)} with dropout{0.2,0.3} x epochs{3,5,8,12,20,30} on mean rolling-window PR-AUC",
+    "loss": "BCEWithLogits(pos_weight=neg/pos)",
+    "optimizer": "AdamW",
+    "batchnorm": true,
+    "input_dim": 152,
+    "fit_seconds": 214.12
+  },
+  "threshold": 0.5641991496086121,
+  "valid": {
+    "roc_auc": 0.688355244404602,
+    "pr_auc": 0.20899052023541909,
+    "accuracy": 0.8395881965643144,
+    "precision": 0.24873243517311314,
+    "recall": 0.37562896521548894,
+    "f1": 0.2992853407704375,
+    "threshold": 0.5641991496086121,
+    "tp": 1717,
+    "fp": 5186,
+    "tn": 40364,
+    "fn": 2854,
+    "recall_at_top10pct": 0.3005906803762853,
+    "precision_at_top10pct": 0.27414205905826017,
+    "prevalence": 0.09119929769956704
+  },
+  "test": {
+    "roc_auc": 0.7274704392389953,
+    "pr_auc": 0.09447465499567684,
+    "accuracy": 0.43026438569206843,
+    "precision": 0.0654320987654321,
+    "recall": 0.8951442646023927,
+    "f1": 0.12195005033315756,
+    "threshold": 0.5641991496086121,
+    "tp": 1272,
+    "fp": 18168,
+    "tn": 12561,
+    "fn": 149,
+    "recall_at_top10pct": 0.23011963406052077,
+    "precision_at_top10pct": 0.10171073094867807,
+    "prevalence": 0.04419906687402799
+  },
+  "cv": {
+    "windows": [
+      [
+        "2017-07-01",
+        "2017-10-01"
+      ],
+      [
+        "2017-10-01",
+        "2018-01-01"
+      ],
+      [
+        "2018-01-01",
+        "2018-04-01"
+      ]
+    ],
+    "window_pr_auc": [
+      0.0703,
+      0.1402,
+      0.327
+    ],
+    "mean_cv_pr_auc": 0.1792,
+    "configs_searched": 12
+  },
+  "mlflow_run_id": "d6ad80949c66458da8eeb3d70bcf850d"
+}

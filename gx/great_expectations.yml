@@ -1,0 +1,170 @@
+config_version: 4.0
+config_variables_file_path: uncommitted/config_variables.yml
+plugins_directory: plugins/
+stores:
+  expectations_store:
+    class_name: ExpectationsStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: expectations/
+  validation_results_store:
+    class_name: ValidationResultsStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: uncommitted/validations/
+  checkpoint_store:
+    class_name: CheckpointStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      suppress_store_backend_id: true
+      base_directory: checkpoints/
+  validation_definition_store:
+    class_name: ValidationDefinitionStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: validation_definitions/
+expectations_store_name: expectations_store
+validation_results_store_name: validation_results_store
+checkpoint_store_name: checkpoint_store
+data_docs_sites:
+  local_site:
+    class_name: SiteBuilder
+    show_how_to_buttons: true
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: uncommitted/data_docs/local_site/
+    site_index_builder:
+      class_name: DefaultSiteIndexBuilder
+fluent_datasources:
+  olist_silver:
+    type: pandas
+    id: e6c16be5-ce7d-4db1-815a-5b7b3812056e
+    assets:
+      silver_customers:
+        type: dataframe
+        id: a5d8be55-7134-4970-a3a3-c518ccc6d8d1
+        batch_metadata: {}
+        batch_definitions:
+          silver_customers_whole:
+            id: 862e8e8a-8315-44a8-983c-9afa0253d09c
+            partitioner:
+      silver_sellers:
+        type: dataframe
+        id: 00b3f330-968d-412d-9181-d93092896d12
+        batch_metadata: {}
+        batch_definitions:
+          silver_sellers_whole:
+            id: 4cbc64fe-ffac-4ba0-8ffa-d6ac4a4b91a0
+            partitioner:
+      silver_orders:
+        type: dataframe
+        id: bd251736-7d66-4534-aa31-f476a87e1be9
+        batch_metadata: {}
+        batch_definitions:
+          silver_orders_whole:
+            id: 47a5a7e0-2b82-4283-afc1-46d1d77940fc
+            partitioner:
+      silver_order_items:
+        type: dataframe
+        id: 0a1af41e-1633-45cd-b382-d69d393d1c73
+        batch_metadata: {}
+        batch_definitions:
+          silver_order_items_whole:
+            id: d4e4bcfc-37ea-4a63-a408-eae8982450b2
+            partitioner:
+      silver_order_payments:
+        type: dataframe
+        id: 43bc34b6-8a1a-4715-9fdf-7103f5e3612f
+        batch_metadata: {}
+        batch_definitions:
+          silver_order_payments_whole:
+            id: 36d55f23-77d6-439d-84b2-444cc1891e3c
+            partitioner:
+      silver_order_reviews:
+        type: dataframe
+        id: d4e4eda7-c0b9-4732-bd85-f7254fb0599f
+        batch_metadata: {}
+        batch_definitions:
+          silver_order_reviews_whole:
+            id: a27c48a5-3620-443f-8191-69d315d5c002
+            partitioner:
+      silver_products:
+        type: dataframe
+        id: 5a198a56-eb3d-4844-8e5c-9a234901a71b
+        batch_metadata: {}
+        batch_definitions:
+          silver_products_whole:
+            id: ca8d7d59-38b0-453f-b6ea-b80b8ace5ce0
+            partitioner:
+      silver_geolocation:
+        type: dataframe
+        id: 85008fe8-de26-43ac-9bb1-bc212fc5becc
+        batch_metadata: {}
+        batch_definitions:
+          silver_geolocation_whole:
+            id: e6c00a09-a8cd-493c-852b-fbac7468b27e
+            partitioner:
+      silver_category_translation:
+        type: dataframe
+        id: 0f40bcf4-1472-45c6-8c51-086ff1c6acf4
+        batch_metadata: {}
+        batch_definitions:
+          silver_category_translation_whole:
+            id: 9e91fbc6-61b3-4947-a44c-d893fad7c952
+            partitioner:
+  olist_gold:
+    type: pandas
+    id: c410ceac-8d02-439f-9179-b4413dd1962a
+    assets:
+      gold_dim_date:
+        type: dataframe
+        id: 49839ae1-b686-43f5-b8df-7f7e50ae00a6
+        batch_metadata: {}
+        batch_definitions:
+          gold_dim_date_whole:
+            id: 5330b26d-8532-4300-b118-06bf806ae37b
+            partitioner:
+      gold_dim_customer:
+        type: dataframe
+        id: 46f92123-e671-442c-9050-b88c69cf86a5
+        batch_metadata: {}
+        batch_definitions:
+          gold_dim_customer_whole:
+            id: f7f6b11e-f113-483a-9f79-938b8e345718
+            partitioner:
+      gold_dim_seller:
+        type: dataframe
+        id: 5d11447c-5774-42ff-b743-7f72ce7330b5
+        batch_metadata: {}
+        batch_definitions:
+          gold_dim_seller_whole:
+            id: e789dc8a-2a69-460c-bc66-f21bdafaab60
+            partitioner:
+      gold_dim_product:
+        type: dataframe
+        id: f592e3e3-a73e-4b3f-935b-ed38b95bf879
+        batch_metadata: {}
+        batch_definitions:
+          gold_dim_product_whole:
+            id: ef42bbc5-3bbf-4fe8-86e9-b56a2356222d
+            partitioner:
+      gold_fact_orders:
+        type: dataframe
+        id: 040c3260-927f-4abc-8e46-bac964b18ad9
+        batch_metadata: {}
+        batch_definitions:
+          gold_fact_orders_whole:
+            id: 673f195e-e4a3-4c82-a90e-a18a7d90f477
+            partitioner:
+      gold_fact_order_items:
+        type: dataframe
+        id: 449558a2-cfb0-4d66-8daf-822f521e8e47
+        batch_metadata: {}
+        batch_definitions:
+          gold_fact_order_items_whole:
+            id: 37af2d56-57d8-4cee-912f-e7b449036dcd
+            partitioner:
+analytics_enabled: false
+data_context_id: e157a75a-71f5-4c69-92c8-affe8639f4a1
+progress_bars:
+  globally: false

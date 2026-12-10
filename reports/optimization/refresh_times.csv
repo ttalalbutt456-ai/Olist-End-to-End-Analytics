@@ -1,0 +1,11 @@
+model,run,ms,state
+baseline,refresh_run1,15881,first refresh after opening the file
+baseline,refresh_run2,9541,repeat refresh
+baseline,refresh_run3,7706,repeat refresh
+baseline,refresh_run4,8221,repeat refresh
+baseline,refresh_run5,9568,repeat refresh
+optimized,refresh_run1,16417,first refresh after opening the file
+optimized,refresh_run2,8450,repeat refresh
+optimized,refresh_run3,8609,repeat refresh
+optimized,refresh_run4,8224,repeat refresh
+optimized,refresh_run5,10279,repeat refresh

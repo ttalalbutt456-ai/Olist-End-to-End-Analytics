@@ -1,0 +1,12 @@
+START packages
+DONE packages
+START import olist
+DONE import olist
+START build dataset
+DONE build dataset
+START train models
+DONE train models
+START shap
+DONE shap
+START register model
+DONE register model

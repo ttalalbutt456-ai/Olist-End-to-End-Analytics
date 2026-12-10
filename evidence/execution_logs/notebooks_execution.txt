@@ -1,0 +1,19 @@
+  self._get_loop()
+{'notebook': '01_data_ingestion', 'status': 'executed', 'seconds': 23.6}
+  self._get_loop()
+{'notebook': '02_data_profiling', 'status': 'executed', 'seconds': 33.2}
+  self._get_loop()
+{'notebook': '03_data_cleaning', 'status': 'executed', 'seconds': 45.6}
+  self._get_loop()
+{'notebook': '04_data_quality', 'status': 'executed', 'seconds': 75.0}
+  self._get_loop()
+{'notebook': '05_star_schema', 'status': 'executed', 'seconds': 27.9}
+{'notebook': '06_exploratory_analysis', 'status': 'executed', 'seconds': 16.5}
+{'notebook': '07_statistical_testing', 'status': 'executed', 'seconds': 97.4}
+{'notebook': '08_feature_engineering', 'status': 'executed', 'seconds': 22.1}
+{'notebook': '09_baseline_models', 'status': 'executed', 'seconds': 128.7}
+{'notebook': '10_gradient_boosting', 'status': 'executed', 'seconds': 238.1}
+{'notebook': '11_neural_network', 'status': 'executed', 'seconds': 241.7}
+{'notebook': '12_model_evaluation', 'status': 'executed', 'seconds': 66.3}
+{'notebook': '13_shap_explainability', 'status': 'executed', 'seconds': 51.8}
+done

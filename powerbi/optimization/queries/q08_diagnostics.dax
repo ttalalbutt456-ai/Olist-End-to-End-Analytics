@@ -1,0 +1,8 @@
+// Page 3 diagnostics by delivery outcome
+EVALUATE
+SUMMARIZECOLUMNS (
+    fact_orders[delivery_bucket],
+    "Delivered Orders", [Delivered Orders], "Negative Review Rate", [Negative Review Rate],
+    "Average Review Score", [Average Review Score], "Avg Days Late", [Avg Days Late]
+)
+ORDER BY fact_orders[delivery_bucket]

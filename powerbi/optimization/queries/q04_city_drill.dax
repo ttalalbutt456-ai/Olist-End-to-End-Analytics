@@ -1,0 +1,7 @@
+// Page 2 matrix drilled to city level (high-cardinality grouping)
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_customer[customer_city],
+    "Total Revenue", [Total Revenue], "Total Orders", [Total Orders], "Late Delivery Rate", [Late Delivery Rate]
+)
+ORDER BY dim_customer[customer_city]

@@ -1,0 +1,10 @@
+table,rows,exact_duplicate_rows,key,duplicate_keys
+customers,99441,0,customer_id,0.0
+geolocation,1000163,261831,,
+order_items,112650,0,order_id+order_item_id,0.0
+order_payments,103886,0,order_id+payment_sequential,0.0
+order_reviews,99224,0,review_id+order_id,0.0
+orders,99441,0,order_id,0.0
+products,32951,0,product_id,0.0
+sellers,3095,0,seller_id,0.0
+category_translation,71,0,product_category_name,0.0

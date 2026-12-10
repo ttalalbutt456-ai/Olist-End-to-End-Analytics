@@ -1,0 +1,16 @@
+{
+  "id": "3bf819ce-811f-4d06-8ec3-ddd398e34eba",
+  "itemId": "e29f6bfe-9a82-4c07-bcbb-cb51b176bba0",
+  "jobType": "Pipeline",
+  "invokeType": "Manual",
+  "status": "Failed",
+  "failureReason": {
+    "requestId": "342b4775-522e-4e6b-8f5c-190896852e3e",
+    "errorCode": "2451",
+    "message": "Operation on target Data quality validation (GX) failed: Notebook execution failed at Notebook service with http status code - '200', please check the Run logs on Notebook, additional details - '{\"errorCode\":\"200\",\"errorName\":\"MagicUsageError\",\"errorValue\":\"%pip magic command is disabled. Find more details in https://learn.microsoft.com/en-us/fabric/data-engineering/library-management#inline-installation\",\"message\":\"Notebook execution is in Failed state, runId: b04406e6-f11c-4b13-9453-aba206e3a869\"}' : ",
+    "isRetriable": false
+  },
+  "rootActivityId": "717c4724-2e55-439a-b8ee-528cfc370584",
+  "startTimeUtc": "2026-12-08T19:58:38.1493895",
+  "endTimeUtc": "2026-12-08T20:08:51.72"
+}

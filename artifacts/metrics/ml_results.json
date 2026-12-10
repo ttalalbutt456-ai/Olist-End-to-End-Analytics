@@ -1,0 +1,611 @@
+{
+  "split": {
+    "development_fit_data": {
+      "rows": 64320,
+      "late_rate": 0.0795,
+      "from": "2016-09-15 12:16:38",
+      "to": "2018-03-31 23:54:10"
+    },
+    "test": {
+      "rows": 32150,
+      "late_rate": 0.0442,
+      "from": "2018-04-01 00:11:32",
+      "to": "2018-08-29 15:00:37"
+    },
+    "cv_window_2017-07_to_2017-10": {
+      "rows": 12215,
+      "late_rate": 0.0337,
+      "from": "2017-07-01 00:04:15",
+      "to": "2017-09-30 23:59:15"
+    },
+    "cv_window_2017-10_to_2018-01": {
+      "rows": 17279,
+      "late_rate": 0.0869,
+      "from": "2017-10-01 00:03:33",
+      "to": "2017-12-31 23:29:31"
+    },
+    "cv_window_2018-01_to_2018-04": {
+      "rows": 20627,
+      "late_rate": 0.1288,
+      "from": "2018-01-01 02:48:41",
+      "to": "2018-03-31 23:54:10"
+    },
+    "protocol": "rolling-origin CV on 3 quarterly windows (fit on all earlier orders) for hyper-parameters and threshold; refit on all orders before 2018-04-01; test = Apr-Aug 2018"
+  },
+  "leakage_checks": {
+    "forbidden_features_used": [],
+    "train_max_purchase": "2017-12-31 23:29:31",
+    "valid_min_purchase": "2018-01-01 02:48:41",
+    "valid_max_purchase": "2018-03-31 23:54:10",
+    "test_min_purchase": "2018-04-01 00:11:32",
+    "chronological_ok": true,
+    "order_overlap_train_test": 0,
+    "max_single_feature_auc": {
+      "feature": "orders_last_7d",
+      "single_feature_auc": 0.6484
+    },
+    "single_feature_auc_top10": [
+      {
+        "feature": "orders_last_7d",
+        "single_feature_auc": 0.6484
+      },
+      {
+        "feature": "purchase_month",
+        "single_feature_auc": 0.6174
+      },
+      {
+        "feature": "cstate_prior_late_rate",
+        "single_feature_auc": 0.6171
+      },
+      {
+        "feature": "lane_prior_mean_delivery_days",
+        "single_feature_auc": 0.6008
+      },
+      {
+        "feature": "lane_prior_late_rate",
+        "single_feature_auc": 0.596
+      },
+      {
+        "feature": "customer_lng",
+        "single_feature_auc": 0.5931
+      },
+      {
+        "feature": "platform_deliveries_14d",
+        "single_feature_auc": 0.5902
+      },
+      {
+        "feature": "freight_value",
+        "single_feature_auc": 0.5778
+      },
+      {
+        "feature": "distance_km",
+        "single_feature_auc": 0.5693
+      },
+      {
+        "feature": "promise_margin_days",
+        "single_feature_auc": 0.5637
+      }
+    ],
+    "suspicious_features_auc_gt_0.9": [],
+    "cv_windows": [
+      [
+        "2017-07-01",
+        "2017-10-01"
+      ],
+      [
+        "2017-10-01",
+        "2018-01-01"
+      ],
+      [
+        "2018-01-01",
+        "2018-04-01"
+      ]
+    ],
+    "cv_folds_chronological": true,
+    "dev_max_purchase_before_test": true
+  },
+  "leaky_model_demo": {
+    "leaky_test_roc_auc": 0.9917,
+    "leaky_test_pr_auc": 0.9418,
+    "note": "Uses actual delivery/carrier dates - unavailable at prediction time. Shown only to justify their removal."
+  },
+  "results": {
+    "baseline_random": {
+      "model": "baseline_random",
+      "params": {
+        "strategy": "uniform random scores (no-skill reference)"
+      },
+      "threshold": 0.024879898751434593,
+      "valid": {
+        "roc_auc": 0.4965520614978071,
+        "pr_auc": 0.09014296947868856,
+        "accuracy": 0.11264739330819418,
+        "precision": 0.09164961113385182,
+        "recall": 0.9796543425946183,
+        "f1": 0.16761804944695027,
+        "threshold": 0.024879898751434593,
+        "tp": 4478,
+        "fp": 44382,
+        "tn": 1168,
+        "fn": 93,
+        "recall_at_top10pct": 0.09472763071537957,
+        "precision_at_top10pct": 0.0863926576217079,
+        "prevalence": 0.09119929769956704
+      },
+      "test": {
+        "roc_auc": 0.5057446989137453,
+        "pr_auc": 0.045151176478984,
+        "accuracy": 0.06740279937791602,
+        "precision": 0.044465709728867625,
+        "recall": 0.9809992962702322,
+        "f1": 0.08507521894357817,
+        "threshold": 0.024879898751434593,
+        "tp": 1394,
+        "fp": 29956,
+        "tn": 773,
+        "fn": 27,
+        "recall_at_top10pct": 0.10415200562983815,
+        "precision_at_top10pct": 0.046034214618973564,
+        "prevalence": 0.04419906687402799
+      },
+      "cv": {
+        "windows": [
+          [
+            "2017-07-01",
+            "2017-10-01"
+          ],
+          [
+            "2017-10-01",
+            "2018-01-01"
+          ],
+          [
+            "2018-01-01",
+            "2018-04-01"
+          ]
+        ],
+        "window_pr_auc": [
+          0.0338,
+          0.0823,
+          0.1307
+        ],
+        "mean_cv_pr_auc": 0.0823,
+        "configs_searched": 1
+      },
+      "mlflow_run_id": "855990febfca439d90f965d2add0677c"
+    },
+    "logistic_regression": {
+      "model": "logistic_regression",
+      "params": {
+        "C": 0.05,
+        "class_weight": "balanced",
+        "scaling": "StandardScaler",
+        "encoding": "OneHot(min_frequency=30)",
+        "search": "C{0.05,0.5,5} on mean rolling-window PR-AUC",
+        "fit_seconds": 35.89
+      },
+      "threshold": 0.4939811911456401,
+      "valid": {
+        "roc_auc": 0.6140402446483474,
+        "pr_auc": 0.15123374957051108,
+        "accuracy": 0.7281578579836795,
+        "precision": 0.15112515413070285,
+        "recall": 0.4290089695908991,
+        "f1": 0.22351399099561178,
+        "threshold": 0.4939811911456401,
+        "tp": 1961,
+        "fp": 11015,
+        "tn": 34535,
+        "fn": 2610,
+        "recall_at_top10pct": 0.20345657405381753,
+        "precision_at_top10pct": 0.18555466879489227,
+        "prevalence": 0.09119929769956704
+      },
+      "test": {
+        "roc_auc": 0.7417351829318382,
+        "pr_auc": 0.10214698408836959,
+        "accuracy": 0.44808709175738726,
+        "precision": 0.06741930354587375,
+        "recall": 0.8951442646023927,
+        "f1": 0.1253943217665615,
+        "threshold": 0.4939811911456401,
+        "tp": 1272,
+        "fp": 17595,
+        "tn": 13134,
+        "fn": 149,
+        "recall_at_top10pct": 0.2498240675580577,
+        "precision_at_top10pct": 0.1104199066874028,
+        "prevalence": 0.04419906687402799
+      },
+      "cv": {
+        "windows": [
+          [
+            "2017-07-01",
+            "2017-10-01"
+          ],
+          [
+            "2017-10-01",
+            "2018-01-01"
+          ],
+          [
+            "2018-01-01",
+            "2018-04-01"
+          ]
+        ],
+        "window_pr_auc": [
+          0.0576,
+          0.1011,
+          0.2115
+        ],
+        "mean_cv_pr_auc": 0.1234,
+        "configs_searched": 3
+      },
+      "mlflow_run_id": "ea6984c747384e24977be4c75c788664"
+    },
+    "decision_tree": {
+      "model": "decision_tree",
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 200,
+        "class_weight": "balanced",
+        "search": "max_depth{4,6,8,10} x min_samples_leaf{50,200} on mean rolling-window PR-AUC",
+        "fit_seconds": 80.95
+      },
+      "threshold": 0.7112993458774429,
+      "valid": {
+        "roc_auc": 0.6475765102429505,
+        "pr_auc": 0.17234790001031963,
+        "accuracy": 0.8040541888629517,
+        "precision": 0.20891550232867598,
+        "recall": 0.412163640341282,
+        "f1": 0.277283096622268,
+        "threshold": 0.7112993458774429,
+        "tp": 1884,
+        "fp": 7134,
+        "tn": 38416,
+        "fn": 2687,
+        "recall_at_top10pct": 0.26514985779916866,
+        "precision_at_top10pct": 0.2418196328810854,
+        "prevalence": 0.09119929769956704
+      },
+      "test": {
+        "roc_auc": 0.5890159872773975,
+        "pr_auc": 0.05939175293301808,
+        "accuracy": 0.72049766718507,
+        "precision": 0.06397694524495677,
+        "recall": 0.39057002111189304,
+        "f1": 0.1099445324881141,
+        "threshold": 0.7112993458774429,
+        "tp": 555,
+        "fp": 8120,
+        "tn": 22609,
+        "fn": 866,
+        "recall_at_top10pct": 0.1442646023926812,
+        "precision_at_top10pct": 0.06376360808709176,
+        "prevalence": 0.04419906687402799
+      },
+      "cv": {
+        "windows": [
+          [
+            "2017-07-01",
+            "2017-10-01"
+          ],
+          [
+            "2017-10-01",
+            "2018-01-01"
+          ],
+          [
+            "2018-01-01",
+            "2018-04-01"
+          ]
+        ],
+        "window_pr_auc": [
+          0.0462,
+          0.113,
+          0.2161
+        ],
+        "mean_cv_pr_auc": 0.1251,
+        "configs_searched": 8
+      },
+      "mlflow_run_id": "6d9a8cfe5a5740a2b92286a95ba99023"
+    },
+    "gradient_boosting_lightgbm": {
+      "model": "gradient_boosting_lightgbm",
+      "params": {
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 50,
+        "colsample_bytree": 0.8,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "reg_lambda": 1.0,
+        "n_estimators": 200,
+        "search": "num_leaves{15,31,63} x min_child_samples{50,200} x n_estimators{100,200,400} on mean rolling-window PR-AUC",
+        "categoricals": "LightGBM native",
+        "fit_seconds": 179.46
+      },
+      "threshold": 0.11647724143973404,
+      "valid": {
+        "roc_auc": 0.7299865904003693,
+        "pr_auc": 0.2488824960109262,
+        "accuracy": 0.8401867480696714,
+        "precision": 0.25696113074204946,
+        "recall": 0.397724786698753,
+        "f1": 0.312210200927357,
+        "threshold": 0.11647724143973404,
+        "tp": 1818,
+        "fp": 5257,
+        "tn": 40293,
+        "fn": 2753,
+        "recall_at_top10pct": 0.32203019033034347,
+        "precision_at_top10pct": 0.2936951316839585,
+        "prevalence": 0.09119929769956704
+      },
+      "test": {
+        "roc_auc": 0.6870053020080265,
+        "pr_auc": 0.08665600440658412,
+        "accuracy": 0.6162052877138414,
+        "precision": 0.07096824897830871,
+        "recall": 0.6354679802955665,
+        "f1": 0.12767762460233298,
+        "threshold": 0.11647724143973404,
+        "tp": 903,
+        "fp": 11821,
+        "tn": 18908,
+        "fn": 518,
+        "recall_at_top10pct": 0.2315270935960591,
+        "precision_at_top10pct": 0.10233281493001556,
+        "prevalence": 0.04419906687402799
+      },
+      "cv": {
+        "windows": [
+          [
+            "2017-07-01",
+            "2017-10-01"
+          ],
+          [
+            "2017-10-01",
+            "2018-01-01"
+          ],
+          [
+            "2018-01-01",
+            "2018-04-01"
+          ]
+        ],
+        "window_pr_auc": [
+          0.081,
+          0.1525,
+          0.3184
+        ],
+        "mean_cv_pr_auc": 0.184,
+        "configs_searched": 18
+      },
+      "mlflow_run_id": "ff2020b8ac40401e8ccc12d7eabc5b73"
+    },
+    "neural_network_mlp": {
+      "model": "neural_network_mlp",
+      "params": {
+        "framework": "PyTorch",
+        "hidden": [
+          64,
+          32
+        ],
+        "dropout": 0.3,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 512,
+        "epochs": 3,
+        "search": "hidden{(128,64),(64,32)} with dropout{0.2,0.3} x epochs{3,5,8,12,20,30} on mean rolling-window PR-AUC",
+        "loss": "BCEWithLogits(pos_weight=neg/pos)",
+        "optimizer": "AdamW",
+        "batchnorm": true,
+        "input_dim": 152,
+        "fit_seconds": 214.12
+      },
+      "threshold": 0.5641991496086121,
+      "valid": {
+        "roc_auc": 0.688355244404602,
+        "pr_auc": 0.20899052023541909,
+        "accuracy": 0.8395881965643144,
+        "precision": 0.24873243517311314,
+        "recall": 0.37562896521548894,
+        "f1": 0.2992853407704375,
+        "threshold": 0.5641991496086121,
+        "tp": 1717,
+        "fp": 5186,
+        "tn": 40364,
+        "fn": 2854,
+        "recall_at_top10pct": 0.3005906803762853,
+        "precision_at_top10pct": 0.27414205905826017,
+        "prevalence": 0.09119929769956704
+      },
+      "test": {
+        "roc_auc": 0.7274704392389953,
+        "pr_auc": 0.09447465499567684,
+        "accuracy": 0.43026438569206843,
+        "precision": 0.0654320987654321,
+        "recall": 0.8951442646023927,
+        "f1": 0.12195005033315756,
+        "threshold": 0.5641991496086121,
+        "tp": 1272,
+        "fp": 18168,
+        "tn": 12561,
+        "fn": 149,
+        "recall_at_top10pct": 0.23011963406052077,
+        "precision_at_top10pct": 0.10171073094867807,
+        "prevalence": 0.04419906687402799
+      },
+      "cv": {
+        "windows": [
+          [
+            "2017-07-01",
+            "2017-10-01"
+          ],
+          [
+            "2017-10-01",
+            "2018-01-01"
+          ],
+          [
+            "2018-01-01",
+            "2018-04-01"
+          ]
+        ],
+        "window_pr_auc": [
+          0.0703,
+          0.1402,
+          0.327
+        ],
+        "mean_cv_pr_auc": 0.1792,
+        "configs_searched": 12
+      },
+      "mlflow_run_id": "d6ad80949c66458da8eeb3d70bcf850d"
+    }
+  },
+  "selected_model": "gradient_boosting_lightgbm",
+  "features": [
+    "estimated_delivery_days",
+    "approval_hours",
+    "handling_window_days",
+    "item_count",
+    "seller_count",
+    "product_count",
+    "items_value",
+    "freight_value",
+    "freight_share",
+    "order_value",
+    "payment_installments_max",
+    "payment_methods",
+    "total_weight_g",
+    "max_weight_g",
+    "total_volume_cm3",
+    "max_length_cm",
+    "photos_qty_mean",
+    "distance_km",
+    "customer_lat",
+    "customer_lng",
+    "seller_lat",
+    "seller_lng",
+    "same_state",
+    "purchase_month",
+    "purchase_dow",
+    "purchase_hour",
+    "is_weekend",
+    "seller_prior_deliveries",
+    "seller_prior_late_rate",
+    "lane_prior_deliveries",
+    "lane_prior_late_rate",
+    "cstate_prior_late_rate",
+    "orders_last_7d",
+    "seller_orders_last_30d",
+    "lane_prior_mean_delivery_days",
+    "promise_margin_days",
+    "seller_prior_mean_handover_days",
+    "platform_late_rate_14d",
+    "platform_deliveries_14d",
+    "customer_region",
+    "customer_state",
+    "seller_state",
+    "main_category",
+    "payment_type_main"
+  ],
+  "test_bootstrap": {
+    "n_boot": 500,
+    "reference": "logistic_regression",
+    "models": {
+      "baseline_random": {
+        "test_pr_auc_95ci": [
+          0.0422,
+          0.0484
+        ],
+        "test_roc_auc_95ci": [
+          0.4911,
+          0.5223
+        ],
+        "pr_auc_minus_logistic_regression_95ci": [
+          -0.0668,
+          -0.0493
+        ],
+        "roc_auc_minus_logistic_regression_95ci": [
+          -0.2537,
+          -0.2161
+        ],
+        "p_pr_auc_better_than_logistic_regression": 0.0
+      },
+      "logistic_regression": {
+        "test_pr_auc_95ci": [
+          0.0933,
+          0.1132
+        ],
+        "test_roc_auc_95ci": [
+          0.7303,
+          0.7526
+        ],
+        "pr_auc_minus_logistic_regression_95ci": [
+          0.0,
+          0.0
+        ],
+        "roc_auc_minus_logistic_regression_95ci": [
+          0.0,
+          0.0
+        ],
+        "p_pr_auc_better_than_logistic_regression": 0.0
+      },
+      "decision_tree": {
+        "test_pr_auc_95ci": [
+          0.0551,
+          0.0642
+        ],
+        "test_roc_auc_95ci": [
+          0.5719,
+          0.6045
+        ],
+        "pr_auc_minus_logistic_regression_95ci": [
+          -0.0513,
+          -0.0371
+        ],
+        "roc_auc_minus_logistic_regression_95ci": [
+          -0.169,
+          -0.1388
+        ],
+        "p_pr_auc_better_than_logistic_regression": 0.0
+      },
+      "gradient_boosting_lightgbm": {
+        "test_pr_auc_95ci": [
+          0.0795,
+          0.0954
+        ],
+        "test_roc_auc_95ci": [
+          0.6737,
+          0.6994
+        ],
+        "pr_auc_minus_logistic_regression_95ci": [
+          -0.022,
+          -0.0089
+        ],
+        "roc_auc_minus_logistic_regression_95ci": [
+          -0.0654,
+          -0.0451
+        ],
+        "p_pr_auc_better_than_logistic_regression": 0.0
+      },
+      "neural_network_mlp": {
+        "test_pr_auc_95ci": [
+          0.0873,
+          0.1035
+        ],
+        "test_roc_auc_95ci": [
+          0.7162,
+          0.7389
+        ],
+        "pr_auc_minus_logistic_regression_95ci": [
+          -0.0124,
+          -0.0035
+        ],
+        "roc_auc_minus_logistic_regression_95ci": [
+          -0.0192,
+          -0.0098
+        ],
+        "p_pr_auc_better_than_logistic_regression": 0.0
+      }
+    }
+  }
+}

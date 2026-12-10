@@ -1,0 +1,5 @@
+model,cache,median,min,max,count
+baseline,cold,175.5,144,214,10
+baseline,warm,126.5,66,159,10
+optimized,cold,176.5,121,344,10
+optimized,warm,106.0,67,241,10

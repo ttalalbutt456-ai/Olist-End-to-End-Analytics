@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "0f40bcf4-1472-45c6-8c51-086ff1c6acf4",
+      "name": "silver_category_translation"
+    },
+    "batch_definition": {
+      "id": "9e91fbc6-61b3-4947-a44c-d893fad7c952",
+      "name": "silver_category_translation_whole"
+    },
+    "datasource": {
+      "id": "e6c16be5-ce7d-4db1-815a-5b7b3812056e",
+      "name": "olist_silver"
+    }
+  },
+  "id": "2ed98934-59df-457a-a4ac-af470e6d60c6",
+  "name": "silver_category_translation_vd",
+  "suite": {
+    "id": "fd5038d0-7968-4454-8d15-11eb432f67ee",
+    "name": "silver_category_translation_suite"
+  }
+}

@@ -1,0 +1,117 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.3, pluggy-1.7.0 -- C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics
+plugins: platformdirs-4.14.9
+collecting ... collected 73 items
+
+tests/test_cleaning.py::test_zip_prefix_padded PASSED                    [  1%]
+tests/test_cleaning.py::test_pad_zip_and_accents PASSED                  [  2%]
+tests/test_cleaning.py::test_types PASSED                                [  4%]
+tests/test_cleaning.py::test_keys_unique PASSED                          [  5%]
+tests/test_cleaning.py::test_products_renamed_and_translated PASSED      [  6%]
+tests/test_cleaning.py::test_one_latest_review_per_order PASSED          [  8%]
+tests/test_cleaning.py::test_latest_batch_wins PASSED                    [  9%]
+tests/test_cleaning.py::test_regions_assigned PASSED                     [ 10%]
+tests/test_data_quality.py::test_gx_results_exist PASSED                 [ 12%]
+tests/test_data_quality.py::test_gold_suites_all_pass PASSED             [ 13%]
+tests/test_data_quality.py::test_silver_failures_are_documented PASSED   [ 15%]
+tests/test_data_quality.py::test_summary_consistent PASSED               [ 16%]
+tests/test_fabric_definitions.py::test_pipeline_activity_graph PASSED    [ 17%]
+tests/test_fabric_definitions.py::test_pipeline_copy_adds_lineage_columns PASSED [ 19%]
+tests/test_fabric_definitions.py::test_gx_activity_allows_inline_pip PASSED [ 20%]
+tests/test_fabric_definitions.py::test_notebook_converts_to_ipynb[nb_01_bronze_audit] PASSED [ 21%]
+tests/test_fabric_definitions.py::test_notebook_converts_to_ipynb[nb_02_silver_cleaning] PASSED [ 23%]
+tests/test_fabric_definitions.py::test_notebook_converts_to_ipynb[nb_03_gold_star_schema] PASSED [ 24%]
+tests/test_fabric_definitions.py::test_notebook_converts_to_ipynb[nb_04_data_quality_gx] PASSED [ 26%]
+tests/test_fabric_definitions.py::test_notebook_converts_to_ipynb[nb_05_ml_late_delivery_mlflow] PASSED [ 27%]
+tests/test_fabric_definitions.py::test_direct_lake_partitions PASSED     [ 28%]
+tests/test_feature_row_order.py::test_orders_and_labels_do_not_depend_on_row_order PASSED [ 30%]
+tests/test_feature_row_order.py::test_features_do_not_depend_on_row_order PASSED [ 31%]
+tests/test_features.py::test_no_forbidden_features PASSED                [ 32%]
+tests/test_features.py::test_dataset_columns_and_target PASSED           [ 34%]
+tests/test_features.py::test_point_in_time_rate_uses_only_past_deliveries PASSED [ 35%]
+tests/test_features.py::test_point_in_time_mean_uses_only_finished_past_orders PASSED [ 36%]
+tests/test_features.py::test_recent_platform_late_rate_window PASSED     [ 38%]
+tests/test_features.py::test_rolling_count_excludes_self PASSED          [ 39%]
+tests/test_features.py::test_split_is_chronological PASSED               [ 41%]
+tests/test_features.py::test_estimated_days_positive PASSED              [ 42%]
+tests/test_ingestion.py::test_all_nine_source_files_present PASSED       [ 43%]
+tests/test_ingestion.py::test_bronze_row_count_matches_source[customers] PASSED [ 45%]
+tests/test_ingestion.py::test_bronze_row_count_matches_source[geolocation] PASSED [ 46%]
+tests/test_ingestion.py::test_bronze_row_count_matches_source[order_items] PASSED [ 47%]
+tests/test_ingestion.py::test_bronze_row_count_matches_source[order_payments] PASSED [ 49%]
+tests/test_ingestion.py::test_bronze_row_count_matches_source[order_reviews] PASSED [ 50%]
+tests/test_ingestion.py::test_bronze_row_count_matches_source[orders] PASSED [ 52%]
+tests/test_ingestion.py::test_bronze_row_count_matches_source[products] PASSED [ 53%]
+tests/test_ingestion.py::test_bronze_row_count_matches_source[sellers] PASSED [ 54%]
+tests/test_ingestion.py::test_bronze_row_count_matches_source[category_translation] PASSED [ 56%]
+tests/test_ingestion.py::test_bronze_keeps_raw_text_and_lineage[customers] PASSED [ 57%]
+tests/test_ingestion.py::test_bronze_keeps_raw_text_and_lineage[geolocation] PASSED [ 58%]
+tests/test_ingestion.py::test_bronze_keeps_raw_text_and_lineage[order_items] PASSED [ 60%]
+tests/test_ingestion.py::test_bronze_keeps_raw_text_and_lineage[order_payments] PASSED [ 61%]
+tests/test_ingestion.py::test_bronze_keeps_raw_text_and_lineage[order_reviews] PASSED [ 63%]
+tests/test_ingestion.py::test_bronze_keeps_raw_text_and_lineage[orders] PASSED [ 64%]
+tests/test_ingestion.py::test_bronze_keeps_raw_text_and_lineage[products] PASSED [ 65%]
+tests/test_ingestion.py::test_bronze_keeps_raw_text_and_lineage[sellers] PASSED [ 67%]
+tests/test_ingestion.py::test_bronze_keeps_raw_text_and_lineage[category_translation] PASSED [ 68%]
+tests/test_ingestion.py::test_contract_detects_drift PASSED              [ 69%]
+tests/test_ingestion.py::test_headers_match_contract PASSED              [ 71%]
+tests/test_ingestion.py::test_ingestion_log_exists PASSED                [ 72%]
+tests/test_late_data_drop.py::test_append_batch_latest_wins_and_drift PASSED [ 73%]
+tests/test_late_data_drop.py::test_batch_missing_contract_column_is_rejected PASSED [ 75%]
+tests/test_models.py::test_all_models_trained PASSED                     [ 76%]
+tests/test_models.py::test_selected_model_beats_no_skill PASSED          [ 78%]
+tests/test_models.py::test_every_model_beats_no_skill_by_bootstrap PASSED [ 79%]
+tests/test_models.py::test_every_model_roc_above_0_6 XFAIL (Known, r...) [ 80%]
+tests/test_models.py::test_selection_by_rolling_cv_pr_auc PASSED         [ 82%]
+tests/test_models.py::test_test_bootstrap_recorded PASSED                [ 83%]
+tests/test_models.py::test_leakage_checks_recorded PASSED                [ 84%]
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions PASSED  [ 86%]
+tests/test_models.py::test_shap_additivity PASSED                        [ 87%]
+tests/test_models.py::test_mlflow_runs_logged PASSED                     [ 89%]
+tests/test_transformations.py::test_fact_items_grain PASSED              [ 90%]
+tests/test_transformations.py::test_fact_orders_grain PASSED             [ 91%]
+tests/test_transformations.py::test_dimension_keys_unique PASSED         [ 93%]
+tests/test_transformations.py::test_referential_integrity PASSED         [ 94%]
+tests/test_transformations.py::test_revenue_reconciles_to_silver PASSED  [ 95%]
+tests/test_transformations.py::test_payments_reconcile PASSED            [ 97%]
+tests/test_transformations.py::test_late_flag_definition PASSED          [ 98%]
+tests/test_transformations.py::test_date_dimension_covers_facts PASSED   [100%]
+
+============================== warnings summary ===============================
+tests/test_features.py::test_recent_platform_late_rate_window
+  C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\src\olist\features.py:120: RuntimeWarning: invalid value encountered in divide
+    rate = (late + prior_strength * prior_rate) / (n + prior_strength)
+
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+  C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+  C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+  C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+tests/test_models.py::test_saved_lightgbm_reproduces_predictions
+  C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\.venv\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+XFAIL tests/test_models.py::test_every_model_roc_above_0_6 - Known, reported result: the decision tree's test ROC-AUC is 0.589 (< 0.6) on the Apr-Aug 2018 test period; the original sanity bar of 0.6 for every model is not met.
+============ 72 passed, 1 xfailed, 15 warnings in 91.07s (0:01:31) ============
+exit=0

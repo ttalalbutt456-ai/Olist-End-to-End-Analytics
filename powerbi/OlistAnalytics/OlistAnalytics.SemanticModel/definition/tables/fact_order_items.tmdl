@@ -1,0 +1,139 @@
+/// One row per order line: price, freight, product and seller.
+table fact_order_items
+	lineageTag: 03e4b1ae-3302-5f3a-8ae8-29a24d6ff8c4
+
+	column order_key
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 732921ff-7fae-516b-9e4d-347cb3dde040
+		summarizeBy: none
+		sourceColumn: order_key
+
+		annotation SummarizationSetBy = User
+
+	column customer_key
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 192b8483-dc25-5061-a6bc-8ec46b9859ca
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = User
+
+	column seller_key
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 484f6ef7-a053-5ab1-81c8-f0f01b8b852b
+		summarizeBy: none
+		sourceColumn: seller_key
+
+		annotation SummarizationSetBy = User
+
+	column product_key
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: ccbb0177-d0fd-58d2-b41b-f824d286bb2d
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = User
+
+	column purchase_date_key
+		dataType: int64
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: d66c0189-36dd-5ef4-a212-c709ad3a025a
+		summarizeBy: none
+		sourceColumn: purchase_date_key
+
+		annotation SummarizationSetBy = User
+
+	column price
+		dataType: decimal
+		formatString: \R$ #,0.00;-\R$ #,0.00;\R$ #,0.00
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: f291d708-f6ee-5fde-a7da-182ba1c4f834
+		summarizeBy: none
+		sourceColumn: price
+
+		annotation SummarizationSetBy = User
+
+	column freight_value
+		dataType: decimal
+		formatString: \R$ #,0.00;-\R$ #,0.00;\R$ #,0.00
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 8519dd07-719e-5a52-b20b-a05a13195908
+		summarizeBy: none
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = User
+
+	column item_total
+		dataType: decimal
+		formatString: \R$ #,0.00;-\R$ #,0.00;\R$ #,0.00
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: ec077959-ffad-56e0-9e4c-cd30fb6d0fa8
+		summarizeBy: none
+		sourceColumn: item_total
+
+		annotation SummarizationSetBy = User
+
+	column is_revenue_order
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: a902e8bf-5a88-58db-bfb5-9220c7006146
+		summarizeBy: none
+		sourceColumn: is_revenue_order
+
+		annotation SummarizationSetBy = User
+
+	column is_delivered
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 8416ecbd-7811-5196-9f55-9ca17096d282
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+		annotation SummarizationSetBy = User
+
+	column is_late
+		dataType: boolean
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: bb898cce-2912-5868-a8cb-3e4bd3e367e4
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = User
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: c1d9ad25-24fb-5171-999c-34aab8e89e39
+		summarizeBy: none
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = User
+
+	partition fact_order_items = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(GoldFolder & "fact_order_items.parquet")),
+				    Selected = Table.SelectColumns(Source, {"order_key", "customer_key", "seller_key", "product_key", "purchase_date_key", "price", "freight_value", "item_total", "is_revenue_order", "is_delivered", "is_late", "review_score"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"price", Currency.Type}, {"freight_value", Currency.Type}, {"item_total", Currency.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

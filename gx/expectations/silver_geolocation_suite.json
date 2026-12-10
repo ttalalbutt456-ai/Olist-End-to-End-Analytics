@@ -1,0 +1,78 @@
+{
+  "expectations": [
+    {
+      "id": "2d5b75fe-4745-450e-92cf-6fc45113afb9",
+      "kwargs": {
+        "column": "geolocation_zip_code_prefix",
+        "regex": "^\\d{5}$"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "4f5267af-ebd8-462d-ad13-20bf31908a19",
+      "kwargs": {
+        "column": "geolocation_lat",
+        "max_value": 5.5,
+        "min_value": -34.0,
+        "mostly": 0.999
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "d81fd62a-2169-40e4-b495-454e2b23e410",
+      "kwargs": {
+        "column": "geolocation_lng",
+        "max_value": -28.5,
+        "min_value": -74.5,
+        "mostly": 0.999
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "b10255e8-3e7d-4640-8ef3-2d49f6881286",
+      "kwargs": {
+        "column": "geolocation_state",
+        "value_set": [
+          "AC",
+          "AL",
+          "AM",
+          "AP",
+          "BA",
+          "CE",
+          "DF",
+          "ES",
+          "GO",
+          "MA",
+          "MG",
+          "MS",
+          "MT",
+          "PA",
+          "PB",
+          "PE",
+          "PI",
+          "PR",
+          "RJ",
+          "RN",
+          "RO",
+          "RR",
+          "RS",
+          "SC",
+          "SE",
+          "SP",
+          "TO"
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "5f995c2c-864f-4e1f-837d-73497a8ae939",
+  "meta": {
+    "great_expectations_version": "1.3.5"
+  },
+  "name": "silver_geolocation_suite",
+  "notes": null
+}

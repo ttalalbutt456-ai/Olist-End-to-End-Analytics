@@ -1,0 +1,139 @@
+{
+  "research_question": "Is late delivery associated with lower customer review scores?",
+  "H0": "The distribution of review scores is the same for late and on-time delivered orders.",
+  "H1": "Review scores of late orders are distributed differently (two-sided) from on-time orders.",
+  "alpha": 0.05,
+  "unit": "delivered order with a review (latest review per order)",
+  "n_total": 95824,
+  "n_on_time": 89443,
+  "n_late": 6381,
+  "descriptives": {
+    "on_time": {
+      "count": 89443,
+      "mean": 4.2904,
+      "median": 5.0,
+      "std": 1.1492
+    },
+    "late": {
+      "count": 6381,
+      "mean": 2.2705,
+      "median": 1.0,
+      "std": 1.5712
+    }
+  },
+  "assumptions": {
+    "variable_type": "review_score is ordinal (1-5); late is binary",
+    "normality_shapiro_sample5000": {
+      "on_time_W": 0.6476,
+      "on_time_p": 9.115336008865415e-73,
+      "late_W": 0.7414,
+      "late_p": 1.5299021642976698e-66
+    },
+    "skewness": {
+      "on_time": -1.7341,
+      "late": 0.7289
+    },
+    "levene_brown_forsythe": {
+      "W": 1341.0706,
+      "p": 1.4129328855736752e-291
+    },
+    "independence": "one row per order; latest review kept when an order had several reviews",
+    "repeat_customers_share": 0.061,
+    "conclusion": "Normality is rejected and variances differ, and the outcome is ordinal - so the non-parametric Mann-Whitney U test is the primary test; Welch's t-test is reported only as a large-sample robustness check on the mean difference."
+  },
+  "mann_whitney": {
+    "U": 103305546.0,
+    "p_value": 0.0,
+    "p_value_text": "p < 1e-300 (below double precision)",
+    "rank_biserial_r": -0.638,
+    "cliffs_delta": -0.638,
+    "cliffs_delta_95ci_bootstrap": [
+      -0.651,
+      -0.6262
+    ],
+    "interpretation_scale": "|delta| <0.147 negligible, <0.33 small, <0.474 medium, else large (Romano et al.)"
+  },
+  "welch_t": {
+    "t": -100.7908,
+    "p_value": 0.0,
+    "df": 6875.6,
+    "mean_difference_late_minus_on_time": -2.0199,
+    "mean_difference_95ci": [
+      -2.0592,
+      -1.9806
+    ],
+    "cohens_d": -1.7089
+  },
+  "chi_square": {
+    "contingency": {
+      "late_negative": 3983,
+      "late_not_negative": 2398,
+      "on_time_negative": 8289,
+      "on_time_not_negative": 81154
+    },
+    "chi2": 15068.91,
+    "dof": 1,
+    "p_value": 0.0,
+    "min_expected_count": 817.2,
+    "phi_cramers_v": 0.3966,
+    "negative_rate_late": 0.6242,
+    "negative_rate_on_time": 0.0927,
+    "risk_ratio": 6.735,
+    "risk_ratio_95ci": [
+      6.55,
+      6.927
+    ],
+    "risk_difference": 0.5315,
+    "risk_difference_95ci": [
+      0.5195,
+      0.5436
+    ],
+    "odds_ratio": 16.262,
+    "odds_ratio_95ci": [
+      15.384,
+      17.189
+    ]
+  },
+  "dose_response": {
+    "spearman_delay_vs_score_late_orders": {
+      "rho": -0.4021,
+      "p_value": 1.2055633636227853e-246,
+      "n": 6381
+    },
+    "spearman_delay_vs_score_all_delivered": {
+      "rho": -0.1764,
+      "p_value": 0.0
+    }
+  },
+  "logistic_regression": {
+    "formula": "negative ~ late + log_order_value + freight_share + multi_item + multi_seller + C(customer_region) + C(payment_fe) + C(month_fe, Treatment(reference='2018-01'))",
+    "n": 95824,
+    "adjusted_odds_ratio_late": 17.384,
+    "adjusted_or_95ci": [
+      16.384,
+      18.446
+    ],
+    "p_value_late": 0.0,
+    "pseudo_r2_mcfadden": 0.1695,
+    "note": "Robust (HC1) standard errors; month fixed effects absorb seasonality and growth.",
+    "pooled_levels": {
+      "min_orders_per_level": 200,
+      "months_pooled": [
+        "2016-09",
+        "2016-12"
+      ],
+      "orders_in_pooled_months": 2,
+      "payment_types_pooled": [
+        "unknown"
+      ]
+    },
+    "ci_finite": true
+  },
+  "ordered_logit": {
+    "coef_late": -2.6864,
+    "odds_ratio_higher_score_if_late": 0.0681,
+    "p_value_late": 0.0
+  },
+  "decision": "Reject H0",
+  "interpretation": "Late orders have a mean review score of 2.27 vs 4.29 for on-time orders (difference -2.02 points, 95% CI [-2.0592, -1.9806]). Mann-Whitney U p < 1e-300 (below double precision); Cliff's delta=-0.638. 62.4% of late orders receive a 1-2 star review vs 9.3% of on-time orders (risk ratio 6.74). After adjusting for order value, freight share, basket complexity, region, payment type and month the adjusted odds ratio is 17.38 (95% CI 16.38-18.45), so the association persists. This is an observational association, not proof of causation."
+}

@@ -1,0 +1,23 @@
+workspace 14ef9de9-aab0-42fc-b6b6-4ae3f884fd40 lakehouse 70be3bc7-0fd3-4463-8e17-b4d834a72c75
+upload olist_customers_dataset.csv
+upload olist_geolocation_dataset.csv
+upload olist_order_items_dataset.csv
+upload olist_order_payments_dataset.csv
+upload olist_order_reviews_dataset.csv
+upload olist_orders_dataset.csv
+upload olist_products_dataset.csv
+upload olist_sellers_dataset.csv
+upload product_category_name_translation.csv
+Traceback (most recent call last):
+  File "C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\fabric\deploy\deploy_fabric.py", line 197, in <module>
+    main()
+  File "C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\fabric\deploy\deploy_fabric.py", line 191, in main
+    state["report_id"] = f.item(ws, "reports", "Olist Analytics Report", {"parts": parts})
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\fabric\deploy\deploy_fabric.py", line 80, in item
+    return self.call("POST", f"/workspaces/{ws}/{kind}", body)["id"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\fabric\deploy\deploy_fabric.py", line 60, in call
+    raise RuntimeError(f"LRO failed: {p.text[:800]}")
+RuntimeError: LRO failed: {"status":"Failed","createdTimeUtc":"2026-12-08T19:49:14.173049","lastUpdatedTimeUtc":"2026-12-08T19:49:14.3264503","percentComplete":null,"error":{"errorCode":"Workload_FailedToParseFile","message":"Report Workload failed to import the report with report id 04f29036-e8a7-4ec7-a09b-d33e170e825f. Cannot read 'definition.pbir'. 'definition.pbir':\r\nRequired properties are missing from object: pbiServiceModelId, pbiModelVirtualServerName, pbiModelDatabaseName, name, connectionType. Path 'datasetReference.byConnection', line 1, position 57.\r\n","isRetriable":false},"blobInfoId":null,"resultContentType":null}
+exit=1

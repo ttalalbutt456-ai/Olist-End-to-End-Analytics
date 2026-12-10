@@ -1,0 +1,13 @@
+{
+  "batch_id": "initial_load",
+  "timings": {
+    "ingest_s": 27.9,
+    "profile_s": 29.4,
+    "silver_s": 40.4,
+    "gold_s": 20.9,
+    "validate_s": 71.4,
+    "total_s": 190.0
+  },
+  "gx_expectations": 97,
+  "gx_failed": 2
+}

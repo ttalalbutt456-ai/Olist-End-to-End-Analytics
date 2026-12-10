@@ -1,0 +1,333 @@
+object,category,rule,severity
+Column 'dim_customer'[customer_lat],Performance,Do not use floating point data types,2
+Column 'dim_customer'[customer_lng],Performance,Do not use floating point data types,2
+Column 'dim_seller'[seller_lat],Performance,Do not use floating point data types,2
+Column 'dim_seller'[seller_lng],Performance,Do not use floating point data types,2
+Column 'dim_product'[product_name_length],Performance,Do not use floating point data types,2
+Column 'dim_product'[product_description_length],Performance,Do not use floating point data types,2
+Column 'dim_product'[product_photos_qty],Performance,Do not use floating point data types,2
+Column 'dim_product'[product_weight_g],Performance,Do not use floating point data types,2
+Column 'dim_product'[product_length_cm],Performance,Do not use floating point data types,2
+Column 'dim_product'[product_height_cm],Performance,Do not use floating point data types,2
+Column 'dim_product'[product_width_cm],Performance,Do not use floating point data types,2
+Column 'dim_product'[product_volume_cm3],Performance,Do not use floating point data types,2
+Column 'fact_orders'[items_value],Performance,Do not use floating point data types,2
+Column 'fact_orders'[freight_value],Performance,Do not use floating point data types,2
+Column 'fact_orders'[payment_value],Performance,Do not use floating point data types,2
+Column 'fact_orders'[payment_installments_max],Performance,Do not use floating point data types,2
+Column 'fact_orders'[payment_methods],Performance,Do not use floating point data types,2
+Column 'fact_orders'[order_value],Performance,Do not use floating point data types,2
+Column 'fact_orders'[delivery_days],Performance,Do not use floating point data types,2
+Column 'fact_orders'[estimated_delivery_days],Performance,Do not use floating point data types,2
+Column 'fact_orders'[approval_hours],Performance,Do not use floating point data types,2
+Column 'fact_orders'[carrier_handover_days],Performance,Do not use floating point data types,2
+Column 'fact_order_items'[price],Performance,Do not use floating point data types,2
+Column 'fact_order_items'[freight_value],Performance,Do not use floating point data types,2
+Column 'fact_order_items'[item_total],Performance,Do not use floating point data types,2
+Column 'fact_order_items'[seller_customer_distance_km],Performance,Do not use floating point data types,2
+Column '_Measures'[Anchor],Performance,Set IsAvailableInMdx to false on non-attribute columns,2
+Column 'fact_order_items'[customer_region_calc],Performance,Reduce usage of calculated columns that use the RELATED function,2
+Column 'fact_order_items'[product_category_calc],Performance,Reduce usage of calculated columns that use the RELATED function,2
+Model Model,Performance,Model should have a date table,2
+Table (Import) 'dim_date',Performance,Date/calendar tables should be marked as a date table,2
+Column 'fact_orders'[customer_unique_key],Performance,Remove redundant columns in related tables,2
+Relationship 'fact_order_items'[seller_key] <--> 'dim_seller'[seller_key],Performance,Check if bi-directional and many-to-many relationships are valid,1
+Table Permission security_user_region,Performance,Check if dynamic row level security (RLS) is necessary,1
+Table Permission dim_customer,DAX Expressions,Column references should be fully qualified,3
+Table Permission dim_customer,DAX Expressions,Column references should be fully qualified,3
+Table Permission dim_customer,DAX Expressions,Column references should be fully qualified,3
+Table Permission dim_customer,DAX Expressions,Column references should be fully qualified,3
+Table Permission dim_customer,DAX Expressions,Column references should be fully qualified,3
+Table Permission security_user_region,DAX Expressions,Column references should be fully qualified,3
+Measure [Average Order Value],DAX Expressions,Use the DIVIDE function for division,2
+Measure [Revenue YoY %],DAX Expressions,Use the DIVIDE function for division,2
+Measure [Revenue MoM %],DAX Expressions,Use the DIVIDE function for division,2
+Measure [Revenue % of Total],DAX Expressions,Use the DIVIDE function for division,2
+Measure [Cancellation Rate],DAX Expressions,Use the DIVIDE function for division,2
+Measure [Items per Order],DAX Expressions,Use the DIVIDE function for division,2
+Measure [Repeat Customer Rate],DAX Expressions,Use the DIVIDE function for division,2
+Measure [Revenue per Seller],DAX Expressions,Use the DIVIDE function for division,2
+Measure [Late Delivery Rate],DAX Expressions,Use the DIVIDE function for division,2
+Measure [On-Time Delivery Rate],DAX Expressions,Use the DIVIDE function for division,2
+Measure [Negative Review Rate],DAX Expressions,Use the DIVIDE function for division,2
+Measure [Seller Late Rate],DAX Expressions,Use the DIVIDE function for division,2
+Measure [Total Customers],DAX Expressions,Filter column values with proper syntax,2
+Measure [Active Sellers],DAX Expressions,Filter column values with proper syntax,2
+Measure [Avg Review - Late],DAX Expressions,Filter column values with proper syntax,2
+Measure [Avg Review - On Time],DAX Expressions,Filter column values with proper syntax,2
+Measure [Negative Review Rate - Late],DAX Expressions,Filter column values with proper syntax,2
+Measure [Negative Review Rate - On Time],DAX Expressions,Filter column values with proper syntax,2
+Measure [Seller Delivered Orders],DAX Expressions,Filter column values with proper syntax,2
+Measure [Seller Late Rate],DAX Expressions,Filter column values with proper syntax,2
+Measure [Items Without Category],DAX Expressions,Filter column values with proper syntax,2
+Relationship 'fact_orders'[delivered_date_key] --> 'dim_date'[date_key],DAX Expressions,Inactive relationships that are never activated,2
+Column '_Measures'[Anchor],Maintenance,Remove unnecessary columns,2
+Role Region - North,Maintenance,Remove roles with no members,1
+Role Region - Northeast,Maintenance,Remove roles with no members,1
+Role Region - Central-West,Maintenance,Remove roles with no members,1
+Role Region - Southeast,Maintenance,Remove roles with no members,1
+Role Region - South,Maintenance,Remove roles with no members,1
+Role Regional Manager (dynamic),Maintenance,Remove roles with no members,1
+Table (Import) '_Measures',Maintenance,Ensure tables have relationships,1
+Table (Import) 'security_user_region',Maintenance,Ensure tables have relationships,1
+Table (Import) '_Measures',Maintenance,Visible objects with no description,1
+Table (Import) 'dim_date',Maintenance,Visible objects with no description,1
+Table (Import) 'dim_customer',Maintenance,Visible objects with no description,1
+Table (Import) 'dim_seller',Maintenance,Visible objects with no description,1
+Table (Import) 'dim_product',Maintenance,Visible objects with no description,1
+Table (Import) 'fact_orders',Maintenance,Visible objects with no description,1
+Table (Import) 'fact_order_items',Maintenance,Visible objects with no description,1
+Table (Import) 'security_user_region',Maintenance,Visible objects with no description,1
+Measure [Total Revenue],Maintenance,Visible objects with no description,1
+Measure [Product Revenue (GMV)],Maintenance,Visible objects with no description,1
+Measure [Freight Revenue],Maintenance,Visible objects with no description,1
+Measure [Total Payments],Maintenance,Visible objects with no description,1
+Measure [Average Order Value],Maintenance,Visible objects with no description,1
+Measure [Revenue PY],Maintenance,Visible objects with no description,1
+Measure [Revenue YoY %],Maintenance,Visible objects with no description,1
+Measure [Revenue PM],Maintenance,Visible objects with no description,1
+Measure [Revenue MoM %],Maintenance,Visible objects with no description,1
+Measure [Revenue YTD],Maintenance,Visible objects with no description,1
+Measure [Revenue % of Total],Maintenance,Visible objects with no description,1
+Measure [Total Orders],Maintenance,Visible objects with no description,1
+Measure [All Orders],Maintenance,Visible objects with no description,1
+Measure [Canceled Orders],Maintenance,Visible objects with no description,1
+Measure [Cancellation Rate],Maintenance,Visible objects with no description,1
+Measure [Items Sold],Maintenance,Visible objects with no description,1
+Measure [Items per Order],Maintenance,Visible objects with no description,1
+Measure [Total Customers],Maintenance,Visible objects with no description,1
+Measure [Repeat Customers],Maintenance,Visible objects with no description,1
+Measure [Repeat Customer Rate],Maintenance,Visible objects with no description,1
+Measure [Active Sellers],Maintenance,Visible objects with no description,1
+Measure [Revenue per Seller],Maintenance,Visible objects with no description,1
+Measure [Delivered Orders],Maintenance,Visible objects with no description,1
+Measure [Late Orders],Maintenance,Visible objects with no description,1
+Measure [Late Delivery Rate],Maintenance,Visible objects with no description,1
+Measure [On-Time Delivery Rate],Maintenance,Visible objects with no description,1
+Measure [Avg Delivery Days],Maintenance,Visible objects with no description,1
+Measure [Avg Promised Days],Maintenance,Visible objects with no description,1
+Measure [Avg Days Late],Maintenance,Visible objects with no description,1
+Measure [Avg Approval Hours],Maintenance,Visible objects with no description,1
+Measure [Average Review Score],Maintenance,Visible objects with no description,1
+Measure [Reviewed Orders],Maintenance,Visible objects with no description,1
+Measure [Negative Review Rate],Maintenance,Visible objects with no description,1
+Measure [Avg Review - Late],Maintenance,Visible objects with no description,1
+Measure [Avg Review - On Time],Maintenance,Visible objects with no description,1
+Measure [Review Gap (On Time - Late)],Maintenance,Visible objects with no description,1
+Measure [Negative Review Rate - Late],Maintenance,Visible objects with no description,1
+Measure [Negative Review Rate - On Time],Maintenance,Visible objects with no description,1
+Measure [Seller Delivered Orders],Maintenance,Visible objects with no description,1
+Measure [Seller Late Rate],Maintenance,Visible objects with no description,1
+Measure [Seller Avg Review],Maintenance,Visible objects with no description,1
+Measure [Seller Late Rate (30+ orders)],Maintenance,Visible objects with no description,1
+Measure [Seller Avg Review (30+ orders)],Maintenance,Visible objects with no description,1
+Measure [Seller Revenue (30+ orders)],Maintenance,Visible objects with no description,1
+Measure [Orders with Date Issues],Maintenance,Visible objects with no description,1
+Measure [Delivered Status Without Date],Maintenance,Visible objects with no description,1
+Measure [Orders Without Review],Maintenance,Visible objects with no description,1
+Measure [Items Without Category],Maintenance,Visible objects with no description,1
+Column 'dim_date'[date_key],Maintenance,Visible objects with no description,1
+Column 'dim_date'[date],Maintenance,Visible objects with no description,1
+Column 'dim_date'[year],Maintenance,Visible objects with no description,1
+Column 'dim_date'[quarter],Maintenance,Visible objects with no description,1
+Column 'dim_date'[quarter_label],Maintenance,Visible objects with no description,1
+Column 'dim_date'[month],Maintenance,Visible objects with no description,1
+Column 'dim_date'[month_name],Maintenance,Visible objects with no description,1
+Column 'dim_date'[month_short],Maintenance,Visible objects with no description,1
+Column 'dim_date'[year_month],Maintenance,Visible objects with no description,1
+Column 'dim_date'[year_month_key],Maintenance,Visible objects with no description,1
+Column 'dim_date'[day_of_month],Maintenance,Visible objects with no description,1
+Column 'dim_date'[day_of_week],Maintenance,Visible objects with no description,1
+Column 'dim_date'[day_name],Maintenance,Visible objects with no description,1
+Column 'dim_date'[is_weekend],Maintenance,Visible objects with no description,1
+Column 'dim_date'[week_of_year],Maintenance,Visible objects with no description,1
+Column 'dim_customer'[customer_key],Maintenance,Visible objects with no description,1
+Column 'dim_customer'[customer_id],Maintenance,Visible objects with no description,1
+Column 'dim_customer'[customer_unique_id],Maintenance,Visible objects with no description,1
+Column 'dim_customer'[customer_unique_key],Maintenance,Visible objects with no description,1
+Column 'dim_customer'[customer_zip_code_prefix],Maintenance,Visible objects with no description,1
+Column 'dim_customer'[customer_city],Maintenance,Visible objects with no description,1
+Column 'dim_customer'[customer_state],Maintenance,Visible objects with no description,1
+Column 'dim_customer'[customer_region],Maintenance,Visible objects with no description,1
+Column 'dim_customer'[customer_lat],Maintenance,Visible objects with no description,1
+Column 'dim_customer'[customer_lng],Maintenance,Visible objects with no description,1
+Column 'dim_seller'[seller_key],Maintenance,Visible objects with no description,1
+Column 'dim_seller'[seller_id],Maintenance,Visible objects with no description,1
+Column 'dim_seller'[seller_zip_code_prefix],Maintenance,Visible objects with no description,1
+Column 'dim_seller'[seller_city],Maintenance,Visible objects with no description,1
+Column 'dim_seller'[seller_state],Maintenance,Visible objects with no description,1
+Column 'dim_seller'[seller_region],Maintenance,Visible objects with no description,1
+Column 'dim_seller'[seller_lat],Maintenance,Visible objects with no description,1
+Column 'dim_seller'[seller_lng],Maintenance,Visible objects with no description,1
+Column 'dim_product'[product_key],Maintenance,Visible objects with no description,1
+Column 'dim_product'[product_id],Maintenance,Visible objects with no description,1
+Column 'dim_product'[product_category],Maintenance,Visible objects with no description,1
+Column 'dim_product'[product_category_pt],Maintenance,Visible objects with no description,1
+Column 'dim_product'[weight_band],Maintenance,Visible objects with no description,1
+Column 'dim_product'[product_name_length],Maintenance,Visible objects with no description,1
+Column 'dim_product'[product_description_length],Maintenance,Visible objects with no description,1
+Column 'dim_product'[product_photos_qty],Maintenance,Visible objects with no description,1
+Column 'dim_product'[product_weight_g],Maintenance,Visible objects with no description,1
+Column 'dim_product'[product_length_cm],Maintenance,Visible objects with no description,1
+Column 'dim_product'[product_height_cm],Maintenance,Visible objects with no description,1
+Column 'dim_product'[product_width_cm],Maintenance,Visible objects with no description,1
+Column 'dim_product'[product_volume_cm3],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[order_key],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[order_id],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[customer_key],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[customer_unique_key],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[order_status],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[purchase_timestamp],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[purchase_date_key],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[approved_date_key],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[delivered_date_key],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[estimated_delivery_date_key],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[item_count],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[seller_count],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[product_count],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[items_value],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[freight_value],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[payment_value],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[payment_installments_max],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[payment_methods],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[payment_type_main],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[review_score],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[has_comment],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[order_value],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[is_delivered],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[delivery_days],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[estimated_delivery_days],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[approval_hours],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[carrier_handover_days],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[delay_days],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[is_late],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[delivery_bucket],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[delivery_bucket_sort],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[is_revenue_order],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[has_review],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[is_negative_review],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[dq_date_sequence_issue],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[order_item_key],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[order_id],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[order_item_id],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[order_key],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[customer_key],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[seller_key],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[product_key],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[purchase_date_key],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[shipping_limit_date_key],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[price],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[freight_value],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[item_total],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[order_status],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[is_revenue_order],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[is_delivered],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[is_late],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[review_score],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[seller_customer_distance_km],Maintenance,Visible objects with no description,1
+Column 'security_user_region'[user_principal_name],Maintenance,Visible objects with no description,1
+Column 'security_user_region'[region],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[late_label_calc],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[customer_region_calc],Maintenance,Visible objects with no description,1
+Column 'fact_order_items'[product_category_calc],Maintenance,Visible objects with no description,1
+Column 'dim_date'[date],Formatting,"Provide format string for ""Date"" columns",1
+Measure [Cancellation Rate],Formatting,Provide format string for measures,3
+Measure [Items per Order],Formatting,Provide format string for measures,3
+Measure [Repeat Customer Rate],Formatting,Provide format string for measures,3
+Measure [Revenue per Seller],Formatting,Provide format string for measures,3
+Measure [Avg Approval Hours],Formatting,Provide format string for measures,3
+Measure [Seller Avg Review],Formatting,Provide format string for measures,3
+Column 'dim_date'[year],Formatting,Do not summarize numeric columns,3
+Column 'dim_date'[quarter],Formatting,Do not summarize numeric columns,3
+Column 'dim_date'[month],Formatting,Do not summarize numeric columns,3
+Column 'dim_date'[day_of_month],Formatting,Do not summarize numeric columns,3
+Column 'dim_date'[day_of_week],Formatting,Do not summarize numeric columns,3
+Column 'dim_date'[week_of_year],Formatting,Do not summarize numeric columns,3
+Column 'dim_customer'[customer_lat],Formatting,Do not summarize numeric columns,3
+Column 'dim_customer'[customer_lng],Formatting,Do not summarize numeric columns,3
+Column 'dim_seller'[seller_lat],Formatting,Do not summarize numeric columns,3
+Column 'dim_seller'[seller_lng],Formatting,Do not summarize numeric columns,3
+Column 'dim_product'[product_name_length],Formatting,Do not summarize numeric columns,3
+Column 'dim_product'[product_description_length],Formatting,Do not summarize numeric columns,3
+Column 'dim_product'[product_photos_qty],Formatting,Do not summarize numeric columns,3
+Column 'dim_product'[product_weight_g],Formatting,Do not summarize numeric columns,3
+Column 'dim_product'[product_length_cm],Formatting,Do not summarize numeric columns,3
+Column 'dim_product'[product_height_cm],Formatting,Do not summarize numeric columns,3
+Column 'dim_product'[product_width_cm],Formatting,Do not summarize numeric columns,3
+Column 'dim_product'[product_volume_cm3],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[item_count],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[seller_count],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[product_count],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[items_value],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[freight_value],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[payment_value],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[payment_installments_max],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[payment_methods],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[review_score],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[order_value],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[delivery_days],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[estimated_delivery_days],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[approval_hours],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[carrier_handover_days],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[delay_days],Formatting,Do not summarize numeric columns,3
+Column 'fact_orders'[delivery_bucket_sort],Formatting,Do not summarize numeric columns,3
+Column 'fact_order_items'[order_item_id],Formatting,Do not summarize numeric columns,3
+Column 'fact_order_items'[price],Formatting,Do not summarize numeric columns,3
+Column 'fact_order_items'[freight_value],Formatting,Do not summarize numeric columns,3
+Column 'fact_order_items'[item_total],Formatting,Do not summarize numeric columns,3
+Column 'fact_order_items'[review_score],Formatting,Do not summarize numeric columns,3
+Column 'fact_order_items'[seller_customer_distance_km],Formatting,Do not summarize numeric columns,3
+Measure [Revenue YoY %],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Revenue MoM %],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Revenue % of Total],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Late Delivery Rate],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [On-Time Delivery Rate],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Negative Review Rate],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Negative Review Rate - Late],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Negative Review Rate - On Time],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Seller Late Rate],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Seller Late Rate (30+ orders)],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Cancellation Rate],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Items per Order],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Repeat Customer Rate],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Revenue per Seller],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Avg Approval Hours],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Average Review Score],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Avg Review - Late],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Avg Review - On Time],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Review Gap (On Time - Late)],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Seller Avg Review],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Seller Avg Review (30+ orders)],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Column 'dim_customer'[customer_city],Formatting,Add data category for columns,1
+Column 'dim_seller'[seller_city],Formatting,Add data category for columns,1
+Column 'dim_customer'[customer_key],Formatting,Hide foreign keys,2
+Column 'dim_seller'[seller_key],Formatting,Hide foreign keys,2
+Column 'dim_product'[product_key],Formatting,Hide foreign keys,2
+Column 'fact_orders'[customer_key],Formatting,Hide foreign keys,2
+Column 'fact_orders'[purchase_date_key],Formatting,Hide foreign keys,2
+Column 'fact_orders'[delivered_date_key],Formatting,Hide foreign keys,2
+Column 'fact_order_items'[customer_key],Formatting,Hide foreign keys,2
+Column 'fact_order_items'[seller_key],Formatting,Hide foreign keys,2
+Column 'fact_order_items'[product_key],Formatting,Hide foreign keys,2
+Column 'fact_order_items'[purchase_date_key],Formatting,Hide foreign keys,2
+Column 'dim_date'[date_key],Formatting,Mark primary keys,1
+Column 'dim_customer'[customer_key],Formatting,Mark primary keys,1
+Column 'dim_seller'[seller_key],Formatting,Mark primary keys,1
+Column 'dim_product'[product_key],Formatting,Mark primary keys,1
+Column 'fact_orders'[review_score],Formatting,Hide fact table columns,2
+Column 'fact_orders'[approval_hours],Formatting,Hide fact table columns,2
+Column 'fact_order_items'[order_key],Formatting,Hide fact table columns,2
+Column 'fact_order_items'[seller_key],Formatting,Hide fact table columns,2
+Table (Import) 'dim_date',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'dim_customer',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'dim_seller',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'dim_product',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'fact_orders',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'fact_order_items',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'security_user_region',Formatting,First letter of objects must be capitalized,1
+Column 'fact_orders'[late_label_calc],Formatting,First letter of objects must be capitalized,1
+Column 'fact_order_items'[customer_region_calc],Formatting,First letter of objects must be capitalized,1
+Column 'fact_order_items'[product_category_calc],Formatting,First letter of objects must be capitalized,1
+Column 'dim_date'[month_name],Formatting,Month (as a string) must be sorted,2
+Column 'dim_date'[month_short],Formatting,Month (as a string) must be sorted,2
+Column 'dim_date'[year_month],Formatting,Month (as a string) must be sorted,2

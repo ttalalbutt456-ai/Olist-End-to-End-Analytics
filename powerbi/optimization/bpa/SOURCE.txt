@@ -1,0 +1,6 @@
+Copy of Microsoft BestPracticeRules/BPARules.json
+Source: https://raw.githubusercontent.com/microsoft/Analysis-Services/master/BestPracticeRules/BPARules.json
+Latest commit touching the file when downloaded: 50e8ce5028dd7046e73974ec69cb79af225e41b0 (2026-01-21)
+Downloaded: 2026-12-08
+Licence: MIT (microsoft/Analysis-Services)
+71 rules

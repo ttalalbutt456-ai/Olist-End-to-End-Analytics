@@ -1,0 +1,77 @@
+object,category,rule,severity
+Table Permission security_user_region,Performance,Check if dynamic row level security (RLS) is necessary,1
+Table Permission dim_customer,DAX Expressions,Column references should be fully qualified,3
+Table Permission dim_customer,DAX Expressions,Column references should be fully qualified,3
+Table Permission dim_customer,DAX Expressions,Column references should be fully qualified,3
+Table Permission dim_customer,DAX Expressions,Column references should be fully qualified,3
+Table Permission dim_customer,DAX Expressions,Column references should be fully qualified,3
+Table Permission security_user_region,DAX Expressions,Column references should be fully qualified,3
+Relationship 'fact_orders'[delivered_date_key] --> 'dim_date'[date_key],DAX Expressions,Inactive relationships that are never activated,2
+Column '_Measures'[Anchor],Maintenance,Remove unnecessary columns,2
+Column 'dim_date'[year_month_key],Maintenance,Remove unnecessary columns,2
+Column 'fact_orders'[item_count],Maintenance,Remove unnecessary columns,2
+Column 'fact_orders'[order_value],Maintenance,Remove unnecessary columns,2
+Role Region - North,Maintenance,Remove roles with no members,1
+Role Region - Northeast,Maintenance,Remove roles with no members,1
+Role Region - Central-West,Maintenance,Remove roles with no members,1
+Role Region - Southeast,Maintenance,Remove roles with no members,1
+Role Region - South,Maintenance,Remove roles with no members,1
+Role Regional Manager (dynamic),Maintenance,Remove roles with no members,1
+Table (Import) '_Measures',Maintenance,Ensure tables have relationships,1
+Table (Import) 'security_user_region',Maintenance,Ensure tables have relationships,1
+Table (Import) '_Measures',Maintenance,Visible objects with no description,1
+Table (Import) 'dim_date',Maintenance,Visible objects with no description,1
+Table (Import) 'dim_customer',Maintenance,Visible objects with no description,1
+Table (Import) 'dim_seller',Maintenance,Visible objects with no description,1
+Table (Import) 'dim_product',Maintenance,Visible objects with no description,1
+Table (Import) 'fact_orders',Maintenance,Visible objects with no description,1
+Table (Import) 'fact_order_items',Maintenance,Visible objects with no description,1
+Column 'dim_date'[date],Maintenance,Visible objects with no description,1
+Column 'dim_date'[year],Maintenance,Visible objects with no description,1
+Column 'dim_date'[quarter_label],Maintenance,Visible objects with no description,1
+Column 'dim_date'[month_name],Maintenance,Visible objects with no description,1
+Column 'dim_date'[month_short],Maintenance,Visible objects with no description,1
+Column 'dim_date'[year_month],Maintenance,Visible objects with no description,1
+Column 'dim_date'[day_name],Maintenance,Visible objects with no description,1
+Column 'dim_customer'[customer_city],Maintenance,Visible objects with no description,1
+Column 'dim_customer'[customer_state],Maintenance,Visible objects with no description,1
+Column 'dim_customer'[customer_region],Maintenance,Visible objects with no description,1
+Column 'dim_seller'[seller_id],Maintenance,Visible objects with no description,1
+Column 'dim_seller'[seller_city],Maintenance,Visible objects with no description,1
+Column 'dim_seller'[seller_state],Maintenance,Visible objects with no description,1
+Column 'dim_seller'[seller_region],Maintenance,Visible objects with no description,1
+Column 'dim_product'[product_category],Maintenance,Visible objects with no description,1
+Column 'dim_product'[weight_band],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[order_status],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[payment_type_main],Maintenance,Visible objects with no description,1
+Column 'fact_orders'[delivery_bucket],Maintenance,Visible objects with no description,1
+Column 'dim_date'[date],Formatting,"Provide format string for ""Date"" columns",1
+Measure [Revenue YoY %],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Revenue MoM %],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Revenue % of Total],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Cancellation Rate],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Repeat Customer Rate],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Late Delivery Rate],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [On-Time Delivery Rate],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Negative Review Rate],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Negative Review Rate - Late],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Negative Review Rate - On Time],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Seller Late Rate],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Seller Late Rate (30+ orders)],Formatting,Percentages should be formatted with thousands separators and 1 decimal,2
+Measure [Items per Order],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Average Review Score],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Avg Review - Late],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Avg Review - On Time],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Review Gap (On Time - Late)],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Seller Avg Review],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Measure [Seller Avg Review (30+ orders)],Formatting,Whole numbers should be formatted with thousands separators and no decimals,2
+Column 'dim_customer'[customer_city],Formatting,Add data category for columns,1
+Column 'dim_seller'[seller_city],Formatting,Add data category for columns,1
+Table (Import) 'dim_date',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'dim_customer',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'dim_seller',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'dim_product',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'fact_orders',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'fact_order_items',Formatting,First letter of objects must be capitalized,1
+Table (Import) 'security_user_region',Formatting,First letter of objects must be capitalized,1
+Column 'dim_date'[year_month],Formatting,Month (as a string) must be sorted,2

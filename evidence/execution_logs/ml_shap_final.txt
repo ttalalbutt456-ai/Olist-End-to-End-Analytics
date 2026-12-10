@@ -1,0 +1,21 @@
+SHAP additivity max err: 7.549516567451064e-15
+mlp framework/method: pytorch | GradientExplainer (expected gradients) on the logit output
+LGBM top10: ['orders_last_7d', 'promise_margin_days', 'lane_prior_mean_delivery_days', 'customer_state', 'seller_prior_mean_handover_days', 'cstate_prior_late_rate', 'platform_late_rate_14d', 'distance_km', 'main_category', 'seller_lat']
+MLP top10: ['promise_margin_days', 'lane_prior_mean_delivery_days', 'customer_state', 'lane_prior_deliveries', 'same_state', 'platform_late_rate_14d', 'estimated_delivery_days', 'seller_state', 'main_category', 'orders_last_7d']
+agreement: {'top10_overlap': 6, 'shared': ['customer_state', 'lane_prior_mean_delivery_days', 'main_category', 'orders_last_7d', 'platform_late_rate_14d', 'promise_margin_days']}
+high_risk 0.7869 actual_late= 1 ['orders_last_7d', 'promise_margin_days', 'lane_prior_mean_delivery_days', 'customer_state', 'cstate_prior_late_rate']
+low_risk 0.0105 actual_late= 0 ['seller_count', 'promise_margin_days', 'customer_state', 'orders_last_7d', 'lane_prior_mean_delivery_days']
+be948d8c baseline_random stage1_superseded_single_quarter_validation
+a8d7896d logistic_regression stage1_superseded_single_quarter_validation
+69d19ad4 decision_tree stage1_superseded_single_quarter_validation
+b59b0632 gradient_boosting_lightgbm stage1_superseded_single_quarter_validation
+77f6c06a baseline_random stage2_superseded_single_quarter_validation_plus_5_features
+e0840619 logistic_regression stage2_superseded_single_quarter_validation_plus_5_features
+b7fabaee decision_tree stage2_superseded_single_quarter_validation_plus_5_features
+4910aa74 gradient_boosting_lightgbm stage2_superseded_single_quarter_validation_plus_5_features
+8996f37b baseline_random stage3_final_rolling_origin_cv
+30595015 logistic_regression stage3_final_rolling_origin_cv
+b608a75a decision_tree stage3_final_rolling_origin_cv
+c4628d41 gradient_boosting_lightgbm stage3_final_rolling_origin_cv
+af88e4ad neural_network_mlp stage3_final_rolling_origin_cv
+63ba1839 model_comparison_summary stage3_final_rolling_origin_cv

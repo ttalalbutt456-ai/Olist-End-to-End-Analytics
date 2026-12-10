@@ -1,0 +1,119 @@
+{
+  "expectations": [
+    {
+      "id": "99f33719-b1c0-44df-841b-2ee568b343ca",
+      "kwargs": {
+        "column": "order_item_key"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "b0c1081b-1aab-43aa-b6e1-648b0adbbbf8",
+      "kwargs": {
+        "column_list": [
+          "order_id",
+          "order_item_id"
+        ]
+      },
+      "meta": {},
+      "type": "expect_compound_columns_to_be_unique"
+    },
+    {
+      "id": "c7498194-89db-43b9-98c3-617d02ee6c16",
+      "kwargs": {
+        "value": 112650
+      },
+      "meta": {},
+      "type": "expect_table_row_count_to_equal"
+    },
+    {
+      "id": "9d6a663f-a28a-4405-b200-719c5cbba6de",
+      "kwargs": {
+        "column": "_fk_customer_in_dim",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "c0d00be9-4482-4213-97f4-49423f5fad9a",
+      "kwargs": {
+        "column": "_fk_seller_in_dim",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "f54271e3-380d-4457-b7b4-a89692f8080c",
+      "kwargs": {
+        "column": "_fk_product_in_dim",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "42413785-7917-4b44-8a93-f1a404e82815",
+      "kwargs": {
+        "column": "_fk_date_in_dim",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "fe40912a-787f-44c0-8f2a-e125b8f786c0",
+      "kwargs": {
+        "column": "_total_equals_price_plus_freight",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "e833fa6e-e26c-4f0e-a608-8116c6db5b6c",
+      "kwargs": {
+        "column": "seller_key",
+        "min_value": 1.0
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "c3d5774c-401b-4c55-87cf-20490440686e",
+      "kwargs": {
+        "column": "product_key",
+        "min_value": 1.0
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "8685b30b-9abe-43ff-84d5-8717e1cd72e6",
+      "kwargs": {
+        "column": "price",
+        "min_value": 0.01
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "cf4931ba-d936-4bc0-bc19-379d27c0bcff",
+  "meta": {
+    "great_expectations_version": "1.3.5"
+  },
+  "name": "gold_fact_order_items_suite",
+  "notes": null
+}

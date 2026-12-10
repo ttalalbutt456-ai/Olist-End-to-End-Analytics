@@ -1,0 +1,21 @@
+updated nb_05_ml_late_delivery_mlflow
+  job RunNotebook InProgress
+  job RunNotebook InProgress
+  job RunNotebook InProgress
+  job RunNotebook Failed
+{
+  "id": "0893d944-e357-4f00-9a67-88cd54d412f2",
+  "itemId": "053dbd9d-130a-40bd-8457-fe142dddf00b",
+  "jobType": "RunNotebook",
+  "invokeType": "Manual",
+  "status": "Failed",
+  "failureReason": {
+    "requestId": "a20539d3-4c23-4fea-941d-690f40fa1a84",
+    "errorCode": "System_Cancelled_Session_Statements_Failed",
+    "message": "System cancelled the Spark session due to statement execution failures",
+    "isRetriable": false
+  },
+  "rootActivityId": "13e79271-5c3b-4a57-a976-5630e3c191d4",
+  "startTimeUtc": "2026-12-09T20:47:08.4337095",
+  "endTimeUtc": "2026-12-09T20:48:00.9915612"
+}

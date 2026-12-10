@@ -1,0 +1,2 @@
+2026-12-07 00:47:03,284 | ERROR | pipeline | Ingestion failures - stopping: ['bronze_category_translation']
+2026-12-07 00:55:19,553 | INFO | pipeline | Pipeline finished batch=initial_load timings={'ingest_s': 27.9, 'profile_s': 29.4, 'silver_s': 40.4, 'gold_s': 20.9, 'validate_s': 71.4, 'total_s': 190.0} gx_failed=2

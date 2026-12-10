@@ -1,0 +1,26 @@
+{
+  "expectations": [
+    {
+      "id": "f8837963-681d-4275-85e8-f3e6d21d445b",
+      "kwargs": {
+        "column": "product_category_name"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "399989f8-43a4-4152-8161-0f848e5f6beb",
+      "kwargs": {
+        "column": "product_category_name_english"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_not_be_null"
+    }
+  ],
+  "id": "fd5038d0-7968-4454-8d15-11eb432f67ee",
+  "meta": {
+    "great_expectations_version": "1.3.5"
+  },
+  "name": "silver_category_translation_suite",
+  "notes": null
+}

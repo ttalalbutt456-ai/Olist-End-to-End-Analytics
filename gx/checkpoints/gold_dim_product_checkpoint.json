@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "name": "update_data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "51d89d7a-17fd-4120-9f83-19762f293e96",
+  "name": "gold_dim_product_checkpoint",
+  "result_format": {
+    "result_format": "SUMMARY"
+  },
+  "validation_definitions": [
+    {
+      "id": "b1fc643c-703d-4536-9f72-9189663fd40e",
+      "name": "gold_dim_product_vd"
+    }
+  ]
+}

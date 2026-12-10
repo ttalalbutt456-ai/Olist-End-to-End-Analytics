@@ -1,0 +1,53 @@
+2026-12-07 00:52:09,599 | INFO | ingestion | Ingestion batch=initial_load mode=overwrite source=C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\data\raw\csv
+2026-12-07 00:52:11,568 | INFO | ingestion | customers: olist_customers_dataset.csv rows=99441 cols=5 status=SUCCEEDED
+2026-12-07 00:52:26,426 | INFO | ingestion | geolocation: olist_geolocation_dataset.csv rows=1000163 cols=5 status=SUCCEEDED
+2026-12-07 00:52:29,266 | INFO | ingestion | order_items: olist_order_items_dataset.csv rows=112650 cols=7 status=SUCCEEDED
+2026-12-07 00:52:30,685 | INFO | ingestion | order_payments: olist_order_payments_dataset.csv rows=103886 cols=5 status=SUCCEEDED
+2026-12-07 00:52:33,407 | INFO | ingestion | order_reviews: olist_order_reviews_dataset.csv rows=99224 cols=7 status=SUCCEEDED
+2026-12-07 00:52:36,506 | INFO | ingestion | orders: olist_orders_dataset.csv rows=99441 cols=8 status=SUCCEEDED
+2026-12-07 00:52:37,262 | INFO | ingestion | products: olist_products_dataset.csv rows=32951 cols=9 status=SUCCEEDED
+2026-12-07 00:52:37,364 | INFO | ingestion | sellers: olist_sellers_dataset.csv rows=3095 cols=4 status=SUCCEEDED
+2026-12-07 00:52:37,411 | INFO | ingestion | category_translation: product_category_name_translation.csv rows=71 cols=2 status=SUCCEEDED_WITH_WARNINGS
+C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\src\olist\profiling.py:183: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  col_prof = pd.concat([column_profile(n, df) for n, df in tables.items()], ignore_index=True)
+2026-12-07 00:53:06,776 | INFO | profiling | Profiling complete: 52 columns profiled
+2026-12-07 00:53:06,862 | INFO | cleaning | Building Silver layer from Bronze
+2026-12-07 00:53:26,900 | INFO | cleaning | geolocation: removed 279667 exact duplicate points
+2026-12-07 00:53:43,474 | INFO | cleaning | silver_customers written: 99441 rows x 9 cols
+2026-12-07 00:53:43,515 | INFO | cleaning | silver_sellers written: 3095 rows x 8 cols
+2026-12-07 00:53:45,143 | INFO | cleaning | silver_geolocation written: 720496 rows x 7 cols
+2026-12-07 00:53:45,214 | INFO | cleaning | silver_zip_centroids written: 19011 rows x 6 cols
+2026-12-07 00:53:45,774 | INFO | cleaning | silver_orders written: 99441 rows x 15 cols
+2026-12-07 00:53:46,249 | INFO | cleaning | silver_order_items written: 112650 rows x 10 cols
+2026-12-07 00:53:46,567 | INFO | cleaning | silver_order_payments written: 103886 rows x 9 cols
+2026-12-07 00:53:47,077 | INFO | cleaning | silver_order_reviews written: 99224 rows x 12 cols
+2026-12-07 00:53:47,280 | INFO | cleaning | silver_products written: 32951 rows x 16 cols
+2026-12-07 00:53:47,303 | INFO | cleaning | silver_category_translation written: 71 rows x 4 cols
+2026-12-07 00:53:47,303 | INFO | gold | Building Gold star schema
+2026-12-07 00:54:04,677 | INFO | gold | gold_dim_date: 1096 rows x 15 cols
+2026-12-07 00:54:05,644 | INFO | gold | gold_dim_customer: 99442 rows x 10 cols
+2026-12-07 00:54:05,708 | INFO | gold | gold_dim_seller: 3096 rows x 8 cols
+2026-12-07 00:54:06,018 | INFO | gold | gold_dim_product: 32952 rows x 13 cols
+2026-12-07 00:54:07,274 | INFO | gold | gold_fact_orders: 99441 rows x 35 cols
+2026-12-07 00:54:08,094 | INFO | gold | gold_fact_order_items: 112650 rows x 18 cols
+2026-12-07 00:54:08,118 | INFO | gold | gold_security_user_region: 6 rows x 2 cols
+C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\.venv\Lib\site-packages\great_expectations\data_context\store\_store_backend.py:88: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parsed_store_backend_id = store_backend_id_file_parser.parseString(
+2026-12-07 00:54:22,838 | INFO | quality | silver_customers: PASSED
+2026-12-07 00:54:25,460 | INFO | quality | silver_sellers: PASSED
+2026-12-07 00:54:30,732 | INFO | quality | silver_orders: FAILED
+2026-12-07 00:54:35,281 | INFO | quality | silver_order_items: PASSED
+2026-12-07 00:54:38,874 | INFO | quality | silver_order_payments: PASSED
+2026-12-07 00:54:43,670 | INFO | quality | silver_order_reviews: FAILED
+2026-12-07 00:54:47,113 | INFO | quality | silver_products: PASSED
+2026-12-07 00:54:53,451 | INFO | quality | silver_geolocation: PASSED
+2026-12-07 00:54:55,567 | INFO | quality | silver_category_translation: PASSED
+C:\Users\umair\Desktop\ids assignment 3,4\Olist-End-to-End-Analytics\.venv\Lib\site-packages\great_expectations\data_context\store\_store_backend.py:88: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parsed_store_backend_id = store_backend_id_file_parser.parseString(
+2026-12-07 00:54:58,589 | INFO | quality | gold_dim_date: PASSED
+2026-12-07 00:55:02,476 | INFO | quality | gold_dim_customer: PASSED
+2026-12-07 00:55:04,829 | INFO | quality | gold_dim_seller: PASSED
+2026-12-07 00:55:07,478 | INFO | quality | gold_dim_product: PASSED
+2026-12-07 00:55:13,727 | INFO | quality | gold_fact_orders: PASSED
+2026-12-07 00:55:19,072 | INFO | quality | gold_fact_order_items: PASSED
+2026-12-07 00:55:19,553 | INFO | pipeline | Pipeline finished batch=initial_load timings={'ingest_s': 27.9, 'profile_s': 29.4, 'silver_s': 40.4, 'gold_s': 20.9, 'validate_s': 71.4, 'total_s': 190.0} gx_failed=2

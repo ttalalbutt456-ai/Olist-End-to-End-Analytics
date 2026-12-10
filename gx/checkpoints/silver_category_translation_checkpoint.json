@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "name": "update_data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "e94ac036-2c27-4036-abae-1af544d06274",
+  "name": "silver_category_translation_checkpoint",
+  "result_format": {
+    "result_format": "SUMMARY"
+  },
+  "validation_definitions": [
+    {
+      "id": "2ed98934-59df-457a-a4ac-af470e6d60c6",
+      "name": "silver_category_translation_vd"
+    }
+  ]
+}

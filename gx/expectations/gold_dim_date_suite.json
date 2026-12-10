@@ -1,0 +1,34 @@
+{
+  "expectations": [
+    {
+      "id": "545eef07-a247-4983-ab98-abd1b5370a30",
+      "kwargs": {
+        "column": "date_key"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "fc81723a-a149-4e46-9852-a0706d570efb",
+      "kwargs": {
+        "column": "date_key"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "a37f9d5a-1a4f-4e7a-bec2-5bc8ea6754ef",
+      "kwargs": {
+        "value": 1096
+      },
+      "meta": {},
+      "type": "expect_table_row_count_to_equal"
+    }
+  ],
+  "id": "43b7660b-a4dc-44ff-ab3a-2ba351e301ae",
+  "meta": {
+    "great_expectations_version": "1.3.5"
+  },
+  "name": "gold_dim_date_suite",
+  "notes": null
+}

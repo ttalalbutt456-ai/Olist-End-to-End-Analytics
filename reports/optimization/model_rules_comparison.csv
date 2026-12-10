@@ -1,0 +1,12 @@
+rule,baseline,optimized
+Objects should have descriptions,48,0
+Organise measures in display folders,48,0
+Do not summarize numeric columns,40,0
+Avoid floating-point data types,26,0
+Use the DIVIDE function for division,12,0
+Hide foreign keys,7,0
+Provide a format string for measures,6,0
+Avoid calculated columns (compute upstream),3,0
+Avoid bi-directional relationships,1,0
+Mark a date table,1,0
+Set IsAvailableInMdx to false on hidden columns,1,0

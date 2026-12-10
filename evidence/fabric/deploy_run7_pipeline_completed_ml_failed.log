@@ -1,0 +1,116 @@
+workspace 14ef9de9-aab0-42fc-b6b6-4ae3f884fd40 lakehouse 70be3bc7-0fd3-4463-8e17-b4d834a72c75
+already in OneLake olist_customers_dataset.csv
+already in OneLake olist_geolocation_dataset.csv
+already in OneLake olist_order_items_dataset.csv
+already in OneLake olist_order_payments_dataset.csv
+already in OneLake olist_order_reviews_dataset.csv
+already in OneLake olist_orders_dataset.csv
+already in OneLake olist_products_dataset.csv
+already in OneLake olist_sellers_dataset.csv
+already in OneLake product_category_name_translation.csv
+notebooks {'nb_01_bronze_audit': 'd4d4a43f-324e-45eb-b8f2-61d4b221c6db', 'nb_02_silver_cleaning': 'f005d715-aff3-4aac-9100-d5d55fc8e48e', 'nb_03_gold_star_schema': '339ee3ec-f879-447a-9ede-9c6c2ddcb916', 'nb_04_data_quality_gx': '3909baec-d574-42e8-8674-f6bbdddba104', 'nb_05_ml_late_delivery_mlflow': '053dbd9d-130a-40bd-8457-fe142dddf00b'}
+  job Pipeline NotStarted
+  job Pipeline NotStarted
+  job Pipeline NotStarted
+  job Pipeline NotStarted
+  job Pipeline NotStarted
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline InProgress
+  job Pipeline Completed
+pipeline run Completed
+  job RunNotebook InProgress
+  job RunNotebook InProgress
+  job RunNotebook Failed
+ML notebook run Failed
+SQL endpoint metadata sync Succeeded
+  model refresh Completed
+{
+  "workspace_name": "Olist Analytics",
+  "workspace_id": "14ef9de9-aab0-42fc-b6b6-4ae3f884fd40",
+  "lakehouse_id": "70be3bc7-0fd3-4463-8e17-b4d834a72c75",
+  "notebooks": {
+    "nb_01_bronze_audit": "d4d4a43f-324e-45eb-b8f2-61d4b221c6db",
+    "nb_02_silver_cleaning": "f005d715-aff3-4aac-9100-d5d55fc8e48e",
+    "nb_03_gold_star_schema": "339ee3ec-f879-447a-9ede-9c6c2ddcb916",
+    "nb_04_data_quality_gx": "3909baec-d574-42e8-8674-f6bbdddba104",
+    "nb_05_ml_late_delivery_mlflow": "053dbd9d-130a-40bd-8457-fe142dddf00b"
+  },
+  "pipeline_id": "e29f6bfe-9a82-4c07-bcbb-cb51b176bba0",
+  "pipeline_run": {
+    "id": "99b13ff4-8aba-4ff1-94d0-0651c149ad1b",
+    "itemId": "e29f6bfe-9a82-4c07-bcbb-cb51b176bba0",
+    "jobType": "Pipeline",
+    "invokeType": "Manual",
+    "status": "Completed",
+    "failureReason": null,
+    "rootActivityId": "2ba9a61a-21a9-480c-8d5a-ffec1c5a04e0",
+    "startTimeUtc": "2026-12-09T20:34:30.0560694",
+    "endTimeUtc": "2026-12-09T20:44:08.17"
+  },
+  "ml_run": {
+    "id": "a20d8d5f-612e-4531-bc2c-1dde5362e556",
+    "itemId": "053dbd9d-130a-40bd-8457-fe142dddf00b",
+    "jobType": "RunNotebook",
+    "invokeType": "Manual",
+    "status": "Failed",
+    "failureReason": {
+      "requestId": "a621b4e5-4e29-4fe1-bf0b-3eea67811f19",
+      "errorCode": "System_Cancelled_Session_Statements_Failed",
+      "message": "System cancelled the Spark session due to statement execution failures",
+      "isRetriable": false
+    },
+    "rootActivityId": "ae21ad05-fa70-47ec-8536-e85079a88256",
+    "startTimeUtc": "2026-12-09T20:44:15.5741018",
+    "endTimeUtc": "2026-12-09T20:44:58.2672578"
+  },
+  "semantic_model_id": "4ceade6a-d5c5-42f3-b74e-8520742dec16",
+  "report_id": "6d96d332-2bd8-4070-9c12-cd6fb98d92f0",
+  "sql_endpoint_sync": "Succeeded",
+  "model_check": {
+    "refresh_request_status": 202,
+    "refresh": {
+      "requestId": "e36f9795-1203-43a1-87ab-6eff4e84015c",
+      "id": 9284786,
+      "refreshType": "ViaEnhancedApi",
+      "startTime": "2026-12-09T20:46:27.383Z",
+      "endTime": "2026-12-09T20:46:35.617Z",
+      "status": "Completed",
+      "extendedStatus": "Completed",
+      "refreshAttempts": [
+        {
+          "attemptId": 1,
+          "startTime": "2026-12-09T20:46:28.130953Z",
+          "endTime": "2026-12-09T20:46:35.6165063Z",
+          "type": "Data",
+          "executionMetrics": []
+        }
+      ]
+    },
+    "check_query_status": 200
+  }
+}
+exit=0

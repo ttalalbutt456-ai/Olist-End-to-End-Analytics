@@ -1,0 +1,84 @@
+{
+  "expectations": [
+    {
+      "id": "5b95219a-da26-463b-b961-6770404641dd",
+      "kwargs": {
+        "column": "seller_id"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "696c37a8-c75b-4e76-bec0-9263db537907",
+      "kwargs": {
+        "column": "seller_id"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "f57b6cc0-a4b2-4836-a28f-99d214e8fe70",
+      "kwargs": {
+        "column": "seller_zip_code_prefix",
+        "regex": "^\\d{5}$"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "8cd97d13-309b-4119-83ad-5c6d35b87cdc",
+      "kwargs": {
+        "column": "seller_state",
+        "value_set": [
+          "AC",
+          "AL",
+          "AM",
+          "AP",
+          "BA",
+          "CE",
+          "DF",
+          "ES",
+          "GO",
+          "MA",
+          "MG",
+          "MS",
+          "MT",
+          "PA",
+          "PB",
+          "PE",
+          "PI",
+          "PR",
+          "RJ",
+          "RN",
+          "RO",
+          "RR",
+          "RS",
+          "SC",
+          "SE",
+          "SP",
+          "TO"
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "3a712d7c-4c74-421f-87e2-df69226f3052",
+      "kwargs": {
+        "column": "_zip_geolocated",
+        "mostly": 0.99,
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "40ffca9e-cec4-4cfd-9373-f22669e2f7e6",
+  "meta": {
+    "great_expectations_version": "1.3.5"
+  },
+  "name": "silver_sellers_suite",
+  "notes": null
+}

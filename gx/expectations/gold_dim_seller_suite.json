@@ -1,0 +1,34 @@
+{
+  "expectations": [
+    {
+      "id": "edfb014e-418d-48b8-9933-0714665d58eb",
+      "kwargs": {
+        "column": "seller_key"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "5b7f4598-d7c4-41ad-ba58-de5fb4bc0b2f",
+      "kwargs": {
+        "column": "seller_id"
+      },
+      "meta": {},
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "3cfbb1d6-1d01-4e0c-b7b2-f7a66dfbf8eb",
+      "kwargs": {
+        "value": 3096
+      },
+      "meta": {},
+      "type": "expect_table_row_count_to_equal"
+    }
+  ],
+  "id": "97d3f67d-aa6c-4218-8c4b-1fb6cf1d7dd5",
+  "meta": {
+    "great_expectations_version": "1.3.5"
+  },
+  "name": "gold_dim_seller_suite",
+  "notes": null
+}

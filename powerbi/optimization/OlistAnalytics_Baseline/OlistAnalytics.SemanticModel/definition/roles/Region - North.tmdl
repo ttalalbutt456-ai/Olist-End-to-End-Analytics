@@ -1,0 +1,8 @@
+role 'Region - North'
+	modelPermission: read
+
+	tablePermission dim_customer = [customer_region] = "North"
+
+	tablePermission security_user_region = FALSE()
+
+	annotation PBI_Id = 182d1d46ee625bda88201359a0fa4739
