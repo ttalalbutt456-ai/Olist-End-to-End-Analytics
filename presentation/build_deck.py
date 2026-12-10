@@ -591,8 +591,7 @@ cols = [("Limitations of the evidence", BLUE,
          ["Fabric report visuals and RLS Test as role not checked in the portal",
           "DAX Studio Server Timings (engine split) not captured",
           "Model refresh time did not improve",
-          "Instructor's late data drop not yet received",
-          "GitHub push waits for the student's approval"]
+          "Instructor's late data drop not yet received"]
          + ([] if FAB_ML == "Completed" else [f"Fabric ML notebook run: {FAB_ML.lower()}"])),
         ("Next steps", GREEN,
          ["Open the Fabric report; Test as role for each RLS role",

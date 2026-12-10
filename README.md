@@ -23,7 +23,7 @@ does that cost in customer satisfaction, and can risky orders be flagged when th
 
 ## Project status
 
-37 of 40 requirements are VERIFIED (status counts: 37 VERIFIED, 2 TESTED, 1 IMPLEMENTED). What is not finished is listed
+38 of 40 requirements are VERIFIED (status counts: 38 VERIFIED, 2 TESTED). What is not finished is listed
 honestly in [`documentation/outstanding_issues.md`](documentation/outstanding_issues.md). The main open items are:
 
 * **Microsoft Fabric was deployed and run, but not checked in the portal.** On the student's Fabric trial capacity

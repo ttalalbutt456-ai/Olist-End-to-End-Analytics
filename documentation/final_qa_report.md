@@ -7,10 +7,10 @@ untested is marked as passed.*
 ## 1. Verdict
 
 **The assignment is not yet complete.** Everything that could be run has been built, executed and checked
-(37 of 40 requirements VERIFIED; all counts: 37 VERIFIED, 2 TESTED, 1 IMPLEMENTED). This includes the deployment to the
+(38 of 40 requirements VERIFIED; all counts: 38 VERIFIED, 2 TESTED). This includes the deployment to the
 student's Microsoft Fabric trial (pipeline run Completed, ML notebook Completed, Direct Lake refresh
 Completed; Fabric tables equal the local ones in 46 of 46 checks), Tabular Editor 2
-BPA, DAX Studio and Performance Analyzer. Still open: the push to GitHub (needs the student's account and approval),
+BPA, DAX Studio and Performance Analyzer, and the push to a private GitHub repository (2026-12-10). Still open:
 checks that only the student can do in the Fabric portal and the Power BI interface (report visuals in the service, RLS
 "Test as role" and "View as", DAX Studio Server Timings), and the instructor's late data drop, which has not arrived.
 Each item, with the exact steps to close it, is in [`outstanding_issues.md`](outstanding_issues.md).
@@ -104,7 +104,7 @@ What the suite covers, following section 10 of the brief:
 | 36 | Complete documentation prepared | Done | `project_documentation.md` and linked documents |
 | 37 | AI usage log prepared | Done | `ai_usage_log.md` |
 | 38 | Reproducibility instructions prepared | Done | `reproducibility.md` |
-| 39 | GitHub repository prepared | Partly - local repository ready, not pushed | needs the student's remote and approval |
+| 39 | GitHub repository prepared | Done - pushed to a private repository on 2026-12-10 | `https://github.com/ttalalbutt456-ai/Olist-End-to-End-Analytics`; the instructor needs to be given access |
 | 40 | 12-14 slide executive presentation created | Done | 14 slides |
 | 41 | Presentation script prepared | Done | `presentation_script.md` |
 | 42 | Evidence collected | Done | `evidence/`: execution logs, result files, Power BI screenshots and Performance Analyzer exports, Tabular Editor and DAX Studio outputs, Fabric run results (API); no Fabric portal screenshots |
@@ -146,7 +146,7 @@ in [`progress_tracker.md`](progress_tracker.md)).
 | R24 | SHAP explainability | VERIFIED | artifacts/metrics/shap_results.json; artifacts/plots/ | - |
 | R25 | Leakage audit | VERIFIED | reports/model_evaluation/leakage_audit.json | - |
 | R26 | MLflow tracking in Fabric | VERIFIED | evidence/ml/mlflow_runs.csv; evidence/fabric/ml_run.json; evidence/fabric/fabric_vs_local_model_comparison.csv | Fabric reproduces the scores of 4 of the 5 models exactly and selects the same model; the neural network differs (Fabric used a newer PyTorch). Details in documentation/fabric_deployment.md 2.5. Fabric experiment not viewed in the portal |
-| R27 | Fabric workspace (or exported project) and GitHub repo | IMPLEMENTED | README.md; .gitignore | Push needs the student's GitHub remote and approval |
+| R27 | Fabric workspace (or exported project) and GitHub repo | VERIFIED | README.md; .gitignore; https://github.com/ttalalbutt456-ai/Olist-End-to-End-Analytics | Private repository: the instructor must be given access |
 | R28 | Power BI .pbix/PBIP with semantic model | VERIFIED | documentation/powerbi_model.md | GoldFolder parameter holds an absolute path - edit it if the folder moves |
 | R29 | Python notebooks reproducible with requirements.txt | VERIFIED | evidence/execution_logs/notebook_run_*.json; evidence/execution_logs/pip_freeze.txt | - |
 | R30 | 2-page technical appendix | VERIFIED | documentation/technical_appendix.pdf | Page count in Word itself not checked automatically |

@@ -4,14 +4,13 @@
 Allowed statuses: NOT STARTED, IN PROGRESS, BLOCKED, IMPLEMENTED, TESTED, VERIFIED. A task is VERIFIED only when it has
 been executed and its result checked.*
 
-**Summary:** 37 VERIFIED, 2 TESTED, 1 IMPLEMENTED (40 tasks). Last full test run: 72 passed, 1 xfailed.
+**Summary:** 38 VERIFIED, 2 TESTED (40 tasks). Last full test run: 72 passed, 1 xfailed.
 
 ## Open tasks
 
 | ID | Requirement | Status | Why / what is needed |
 |---|---|---|---|
 | R18 | DAX Studio / VertiPaq Analyzer / Performance Analyzer screenshots | TESTED | DAX Studio Server Timings trace could not be activated - no storage/formula engine split. Captured by the AI agent (ai_usage_log.md) |
-| R27 | Fabric workspace (or exported project) and GitHub repo | IMPLEMENTED | Push needs the student's GitHub remote and approval |
 | R33 | Late data drop (W6-7) | TESTED | Instructor drop not received; nothing simulates it |
 
 ## All tasks
@@ -45,7 +44,7 @@ been executed and its result checked.*
 | R24 | SHAP explainability | TreeExplainer (LightGBM) + GradientExplainer (MLP) | src/olist/ml.py; notebooks/13_shap_explainability.ipynb | VERIFIED | Executed locally (run_pipeline.py + notebooks) | Additivity check passes (max error < 1e-12) | artifacts/metrics/shap_results.json; artifacts/plots/ | - |
 | R25 | Leakage audit | Narrative audit + programmatic checks + leaky-model demonstration | src/olist/features.py; reports/model_evaluation/leakage_audit.json | VERIFIED | Executed locally (run_pipeline.py + notebooks) | tests/test_features.py PASS (point-in-time checks) | reports/model_evaluation/leakage_audit.json | - |
 | R26 | MLflow tracking in Fabric | Local MLflow file store (every run tagged by protocol stage; listing in evidence/ml/mlflow_runs.csv); Fabric notebook nb_05 logs the same five models to the workspace ML experiment and registers the selected model | artifacts/experiment_tracking/ (git-ignored); fabric/notebooks/nb_05_ml_late_delivery_mlflow.py | VERIFIED | Local: executed. Fabric: nb_05 run Completed on the trial capacity (selected model registered) | Run listing exported; Fabric dataset identical to the local one; Fabric scores compared with the local ones | evidence/ml/mlflow_runs.csv; evidence/fabric/ml_run.json; evidence/fabric/fabric_vs_local_model_comparison.csv | Fabric reproduces the scores of 4 of the 5 models exactly and selects the same model; the neural network differs (Fabric used a newer PyTorch). Details in documentation/fabric_deployment.md 2.5. Fabric experiment not viewed in the portal |
-| R27 | Fabric workspace (or exported project) and GitHub repo | Exported project folder + local git repository | . | IMPLEMENTED | git init done locally; not pushed | Secrets check on tracked files | README.md; .gitignore | Push needs the student's GitHub remote and approval |
+| R27 | Fabric workspace (or exported project) and GitHub repo | Exported project folder + private GitHub repository | . | VERIFIED | Done - pushed 2026-12-10 to a private GitHub repository | Secrets scan of the files and the history; GitHub's commit and file tree compared with the local ones | README.md; .gitignore; https://github.com/ttalalbutt456-ai/Olist-End-to-End-Analytics | Private repository: the instructor must be given access |
 | R28 | Power BI .pbix/PBIP with semantic model | PBIP (TMDL + PBIR) | powerbi/OlistAnalytics/OlistAnalytics.pbip | VERIFIED | Opened and refreshed in Power BI Desktop | See R07-R09 | documentation/powerbi_model.md | GoldFolder parameter holds an absolute path - edit it if the folder moves |
 | R29 | Python notebooks reproducible with requirements.txt | 13 notebooks executed end to end from build_notebooks.py; pinned requirements; fixed seeds | notebooks/; requirements.txt | VERIFIED | Re-executed; outputs identical to the first run | evidence/execution_logs/notebooks_execution.txt | evidence/execution_logs/notebook_run_*.json; evidence/execution_logs/pip_freeze.txt | - |
 | R30 | 2-page technical appendix | Generated from result files | documentation/technical_appendix.docx\|.pdf\|.md | VERIFIED | Built by build_documents.py | PDF = 2 pages (checked) | documentation/technical_appendix.pdf | Page count in Word itself not checked automatically |

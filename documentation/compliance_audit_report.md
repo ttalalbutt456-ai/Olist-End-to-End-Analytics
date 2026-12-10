@@ -4,7 +4,7 @@
 
 The audit was carried out by the AI agent and changed nothing in the project. The only files written are this report and the matrix.
 
-> **Updated after the correction phase (2026-12-10).** R52 (presenter name) moved from FAIL to PASS. The memo, deck and appendix now name both models the same way. No other status changed: the remaining PARTIAL and BLOCKED items need the student, a login, a live event or the instructor. Each change is recorded in the matrix column `change_in_correction_phase`. Procedures for the manual items: `documentation/manual_evidence_procedures.md`. Initial audit: 53 of 62 PASS (85.5%), 81.5 points verified.
+> **Updated after the correction phase (2026-12-10).** R52 (presenter name) moved from FAIL to PASS, and R55 (GitHub repository) from BLOCKED to PASS once the project was pushed and the upload checked. The memo, deck and appendix now name both models the same way. No other status changed: the remaining PARTIAL and BLOCKED items need the student, a live event or the instructor. Each change is recorded in the matrix column `change_in_correction_phase`. Procedures for the manual items: `documentation/manual_evidence_procedures.md`. Initial audit: 53 of 62 PASS (85.5%), 81.5 points verified.
 
 ## How the audit was done
 
@@ -37,13 +37,13 @@ Every requirement in the brief was listed: the 7 core stages, the Track 5 scope,
 
 | Status | Requirements |
 |---|---|
-| PASS | 54 |
+| PASS | 55 |
 | PARTIAL | 3 |
 | FAIL | 0 |
-| BLOCKED | 5 |
+| BLOCKED | 4 |
 | **Total** | **62** |
 
-**Compliance: 54 of 62 requirements pass (87.1%)** (initial audit: 53, 85.5%). No requirement that can be checked from the files is missing outright. All 5 BLOCKED items depend on a login, a live event or the instructor.
+**Compliance: 55 of 62 requirements pass (88.7%)** (initial audit: 53, 85.5%). No requirement that can be checked from the files is missing outright. All 4 BLOCKED items depend on a live event or the instructor.
 
 ## 2. Marks coverage against the rubric (100 points)
 
@@ -57,14 +57,16 @@ Each rubric component's weight is multiplied by the share of its requirements th
 | Specialization track | 20 | 10 | 10 | 0 | 0 | 0 | 20.0 | 0.0 |
 | Executive presentation and storytelling | 15 | 7 | 6 | 0 | 0 | 1 | 12.9 | 2.1 |
 | Live viva / Q&A | 10 | 1 | 0 | 0 | 0 | 1 | 0.0 | 10.0 |
-| Process evidence, documentation, AI log | 5 | 8 | 5 | 0 | 0 | 3 | 3.1 | 1.9 |
-| **Total** | **100** | **62** | **54** | **3** | **0** | **5** | **83.6** | **16.4** |
+| Process evidence, documentation, AI log | 5 | 8 | 6 | 0 | 0 | 2 | 3.8 | 1.2 |
+| **Total** | **100** | **62** | **55** | **3** | **0** | **4** | **84.2** | **15.8** |
 
-- **Verified:** 83.6 points have evidence checked in this audit (81.5 before the correction phase).
-- **Not verified:** 16.4 points. Of these:
+Rows are rounded to one decimal, so they may not add up exactly to the total.
+
+- **Verified:** 84.2 points have evidence checked in this audit (81.5 in the initial audit).
+- **Not verified:** 15.8 points. Of these:
   - 10.0 is the viva and about 2.1 is the in-person presentation. Both happen live.
   - 2.4 is optimisation evidence that needs the student's own screenshots.
-  - 1.9 is the GitHub push, the late data drop and the personalised scope.
+  - 1.2 is the late data drop and the personalised scope.
 - **Unverified estimate:** if the student completes the corrective actions below, every file-checkable requirement would pass. The live 12.1 points would still depend on the presentation and the viva.
 
 ## 3. Missing, failed and incomplete requirements
@@ -74,7 +76,6 @@ Each rubric component's weight is multiplied by the share of its requirements th
 | R21 | Row-level security by region | PARTIAL | The dynamic role was tested only by evaluating its filter expression, never through *View as* (Desktop) or *Test as role* (Fabric). The 5 static roles passed with real engine enforcement |
 | R31 | DAX Studio | PARTIAL | Only the optimised model's q06 run was captured. No baseline run, no Server Timings (storage vs formula engine) |
 | R32 | Screenshots of the student's own model metrics | PARTIAL | No screenshot of model size (VertiPaq Analyzer) or of the BPA results. The 3 optimisation screenshots that exist were taken by the AI agent |
-| R55 | GitHub repo | BLOCKED | 1 local commit (718 files, no secrets found), but no remote; GitHub CLI is not logged in. The login is open in the terminal |
 | R61 | Late data drop processed | BLOCKED | The instructor's drop has not been received; the mechanism is ready and tested (R60) |
 | R62 | Personalised scope (W1 "seed assignment") | BLOCKED | No instructor-assigned scope found in the brief or the project |
 | R53 | Presented in person (~12 min + Q&A) | BLOCKED | Live event; the script estimates 12.2 min |
@@ -95,7 +96,7 @@ Ingestion, Silver, Gold, Great Expectations, Direct Lake and MLflow all run in F
    - the existing screenshots were captured by the AI agent, as `ai_usage_log.md` says openly.
 
    This is the most likely point of challenge.
-2. **The GitHub repo is a named deliverable and is not pushed yet.** Before pushing, decide the commit author: the existing local commit is authored under a different name from the presenter on the deck and memo. The correction-phase changes are not committed yet, pending that decision.
+2. **Resolved 2026-12-10:** the project is in the private repository `https://github.com/ttalalbutt456-ai/Olist-End-to-End-Analytics`. Both commits are credited to Talal Saleem Butt, and GitHub's commit and file tree equal the local ones. **Still to do:** a private repository is visible only to the people added to it, so give the instructor access before submitting. *Original finding:* ~~The GitHub repo is a named deliverable and is not pushed yet.~~
 3. ~~Placeholder name on the title slide and the memo.~~ **Resolved 2026-12-10:** Talal Saleem Butt on slide 1, in the memo and in the file metadata.
 4. **Resolved 2026-12-10:** the memo, slides 2 and 12, the README and the viva notes now name both models (LightGBM, chosen in advance by cross-validation: 23% / 0.69; logistic regression, best on test: 25% / 0.74), consistent with slide 11 and the appendix. *Original finding:* ~~The memo quotes the best test result without naming the model.~~ Section 2 says the riskiest 10% held 25% of late orders, with ROC-AUC 0.74. Those are logistic regression's numbers. The model chosen in advance by cross-validation is LightGBM: 23.2% and 0.687.
 
@@ -114,7 +115,7 @@ Ingestion, Silver, Gold, Great Expectations, Direct Lake and MLflow all run in F
 
 | # | Action | Fixes | Who | Effort |
 |---|---|---|---|---|
-| 1 | Decide the commit author identity, finish the GitHub login, then approve: commit the corrections, create a private repo and push (or make it public / add the instructor) | R55 | Student, then the agent | 10 min |
+| 1 | ~~Commit the corrections, create a private repo and push~~ **Done 2026-12-10.** Still open: add the instructor as a collaborator | R55 | Student | 2 min |
 | 2 | ~~Put the real name in both build scripts and re-run them~~ **Done 2026-12-10** | R52 | Agent | - |
 | 3 | ~~Name the model behind the memo's top-10% and ROC-AUC figures; rebuild~~ **Done 2026-12-10** | Issue 4 | Agent | - |
 | 4 | Take your own optimisation screenshots: VertiPaq Analyzer for both models, Tabular Editor BPA before/after, Performance Analyzer before/after, DAX Studio Server Timings for q06 on both models. Save them to `evidence/optimization/` and add them to deck slide 10 | R31, R32 | Student | 45-60 min |
@@ -127,14 +128,10 @@ Ingestion, Silver, Gold, Great Expectations, Direct Lake and MLflow all run in F
 
 Run from the project folder in PowerShell.
 
-**GitHub (R55):** log in, then create a private repository and push:
+**GitHub (R55):** pushed 2026-12-10 to `https://github.com/ttalalbutt456-ai/Olist-End-to-End-Analytics` (private). To give the instructor access, replace `<username>` with their GitHub username:
 
 ```powershell
-gh auth login --hostname github.com --git-protocol https --web
-```
-
-```powershell
-gh repo create Olist-End-to-End-Analytics --private --source . --remote origin --push
+gh api -X PUT repos/ttalalbutt456-ai/Olist-End-to-End-Analytics/collaborators/<username> -f permission=pull
 ```
 
 **Re-run the tests and the notebooks.** The notebook build re-executes all 13 notebooks and overwrites their saved outputs:
