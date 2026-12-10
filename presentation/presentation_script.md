@@ -8,59 +8,59 @@ Timing is estimated at 140 words per minute.
 
 This project answers one business question about Olist, a Brazilian online marketplace: where and why are orders delivered after the promised date, what does that cost in customer satisfaction, and can risky orders be flagged when the payment is approved? The data is the public Olist dataset: 99,441 orders from 2016-09 to 2018-10. The short answer: 6.8% of delivered orders arrive late, and 62% of the late orders get a 1 or 2 star review, against 9% of on-time orders. I will show the evidence, the platform behind it, the dashboard, the optimisation and the machine-learning track, and I will keep what was measured apart from what is projected.
 
-## 2. Executive summary  (~48 s, cumulative 1:34)
+## 2. Executive summary  (~56 s, cumulative 1:42)
 
-Four findings. One: 6,534 orders were late, and Northeast customers are late 2.1 times as often as Southeast customers. Two: a late order is 6.7 times as likely to get one or two stars, and the gap survives a regression with controls. Three: a model scored at payment approval puts 25% of late orders into the riskiest ten percent - useful for triage, not for exact prediction. Four: the Power BI model is 78 percent smaller and the slowest visual went from about 35 seconds to a fraction of a second, with identical results. Hence the recommendation: promises per route, a seller hand-over SLA, and a shadow pilot of the risk score.
+Four findings. One: 6,534 orders were late, and Northeast customers are late 2.1 times as often as Southeast customers. Two: a late order is 6.7 times as likely to get one or two stars, and the gap survives a regression with controls. Three: scored at payment approval, logistic regression - the best model on the test period - puts 25% of late orders into the riskiest ten percent; LightGBM, the model chosen in advance by cross-validation, puts 23% there. Useful for triage, not for exact prediction. Four: the Power BI model is 78 percent smaller and the slowest visual went from about 35 seconds to a fraction of a second, with identical results. Hence the recommendation: promises per route, a seller hand-over SLA, and a shadow pilot of both risk scores.
 
-## 3. Business context and KPIs  (~43 s, cumulative 2:18)
+## 3. Business context and KPIs  (~43 s, cumulative 2:26)
 
 Context: 3,053 sellers, 94,990 customers and about R$ 15.7 million of revenue including freight; revenue in January to August 2018 was 140 percent above the same months of 2017. Two facts frame the problem. Only 3.0% of customers ever buy again, so reviews matter for winning new customers. And the late rate is unstable: three to five percent in normal months, but 12% in November 2017, 14% in February 2018, 19% in March 2018. The average promise is generous - 24 days promised against a median of 10 actual - so the problem is specific routes and periods, not the average.
 
-## 4. Data landscape and data quality  (~45 s, cumulative 3:03)
+## 4. Data landscape and data quality  (~45 s, cumulative 3:11)
 
 Nine CSV files, about 1.55 million rows. The pipeline loads them unchanged into Bronze and checks every row count against an independent count. Profiling found real problems: a quarter of the geolocation rows are exact duplicates, 551 orders have several reviews, 166 orders reached the carrier before they were purchased, and one file starts with a byte-order mark, which broke the first load. The rule: never invent or silently correct values. Lossless duplicates are removed; everything else is flagged and kept. Great Expectations runs 97 checks; 95 pass, and the 2 failures are exactly these documented issues - which is what the checks are for.
 
-## 5. Architecture  (~59 s, cumulative 4:01)
+## 5. Architecture  (~59 s, cumulative 4:09)
 
 The architecture is a medallion lakehouse. Bronze stores the files as received, with lineage columns: batch, file and load time. Silver types and cleans the data, keeps the latest version of each key when a new batch arrives, and adds the quality flags. Gold is the star schema that Power BI and the models read. The same design was deployed to Microsoft Fabric on a trial capacity: the pipeline copies the nine files and runs the audit, Silver, Gold and data-quality notebooks, and a Direct Lake model sits on the lakehouse. Compared table by table, 46 of 46 checks give the same result as the local run, and 5 of 5 key measures return the same values as in Power BI Desktop. The numbers in this deck come from the local run, which uses the same code.
 
-## 6. Data model and semantic layer  (~47 s, cumulative 4:48)
+## 6. Data model and semantic layer  (~47 s, cumulative 4:57)
 
 Gold is a star schema with two fact tables at explicit grains - one row per order and one per order line - sharing the customer, seller, product and date dimensions. Every relationship filters one way, from dimension to fact, and orphan keys go to an Unknown member, so totals never lose rows. On top sit 49 documented DAX measures and row-level security by customer region: five static roles and one dynamic role. 26 of 26 RLS checks pass. One limitation: the desktop engine cannot impersonate a cloud user, so the dynamic role was tested through its own filter expression and should be confirmed with Test as role after publishing.
 
-## 7. Insight 1: where lateness happens  (~43 s, cumulative 5:32)
+## 7. Insight 1: where lateness happens  (~43 s, cumulative 5:40)
 
 Insight one is about where. The Northeast has a late rate of 12.7%, against 6.1% in the Southeast, and its customers wait 20 days on average instead of 11. The five worst states are all in the Northeast, led by Alagoas at 21.4%, and average reviews follow the same order. A national KPI hides this, because the Southeast holds 69% of all orders. In the dashboard this is the region bar on page one and the state bar on page three. The practical reading: promised dates for long routes into the Northeast are too optimistic for the logistics that serve them.
 
-## 8. Insight 2: statistical evidence  (~57 s, cumulative 6:29)
+## 8. Insight 2: statistical evidence  (~57 s, cumulative 6:37)
 
 Insight two is the formal test. The null hypothesis: review scores have the same distribution for late and on-time orders. Scores are ordinal and not normal, so the primary test is Mann-Whitney U, with Cliff's delta of minus 0.64 - a large effect - and a p-value too small to represent. The other tests agree: the mean drops by two points, the 1-2 star share is 6.7 times higher, and a regression that controls for region, value, basket, payment and month still gives an odds ratio of about 17. The chart shows a dose-response: about ten percent bad reviews up to the promised day, a third at one to three days late, about eighty percent after a week. We reject H0 - as an association; the timing makes a causal effect plausible, not proven.
 
-## 9. Dashboard walkthrough  (~47 s, cumulative 7:16)
+## 9. Dashboard walkthrough  (~47 s, cumulative 7:24)
 
 The report has exactly three pages, following the analysis. Page one, the executive summary: revenue, orders, customers, order value, review score and on-time rate, with the monthly trend that shows the peaks. Page two, the drill-down: region to state to city, year to quarter to month, categories and sellers - this is where the Northeast stands out. Page three, diagnostics: bad-review rate by delivery outcome, late rate by state, actual versus promised days, the worst sellers and data-quality indicators. Year and region slicers are on every page, and security filters everything for regional managers. [Demo: open the PBIP in Power BI Desktop and follow the path on the slide.]
 
-## 10. Optimisation before and after  (~65 s, cumulative 8:20)
+## 10. Optimisation before and after  (~65 s, cumulative 8:29)
 
 The before model is a deliberately naive first import: every column, calculated columns, a bi-directional relationship and measures that filter whole tables. Both versions were measured the same way in Power BI Desktop: size from the storage DMVs that VertiPaq Analyzer reads, and eight DAX queries that replay the visuals with a cold cache. The model shrank from 104 to 22 megabytes, mainly by dropping high-cardinality text columns. The seller table fell from 35 seconds to 241 milliseconds, because the measures now use column filters; in Performance Analyzer the seller visual went from 71 seconds to about one second. Both models were measured back to back in one session. Tabular Editor's Best Practice Analyzer found 76 issues in the submitted model; after the fixes 18 remain, each one a documented exception. Not everything improved: refresh time is unchanged and the city drill-down is not faster. All shared measures return identical values.
 
-## 11. ML/DL deep-dive  (~57 s, cumulative 9:17)
+## 11. ML/DL deep-dive  (~57 s, cumulative 9:26)
 
 The track: predict at payment approval whether an order will be late, using only what is known at that moment; history features use only orders delivered earlier. Late orders are rare, so the metric is PR-AUC, not accuracy. Models were tuned on three rolling quarters, never on the April to August 2018 test period - grey bars are cross-validation, blue bars test. Cross-validation preferred LightGBM and the neural network, but on test the regularised logistic regression was significantly better: PR-AUC 0.10, 2.3 times no-skill. The flexible models learned the disruption peaks of the training period. I kept the selection rule fixed in advance instead of switching after seeing the test. A leaky model scores 0.99, which is why delivery dates are excluded. SHAP drivers: demand surges, tight promises for the route, slow sellers.
 
-## 12. Recommendations and quantified impact  (~49 s, cumulative 10:06)
+## 12. Recommendations and quantified impact  (~51 s, cumulative 10:16)
 
-Measured: 6,534 late orders, and 3,983 of the reviewed ones got one or two stars. Projected, on assumptions: if the late rate fell from 6.8% to five percent, about 1,710 fewer orders would have been late over these two years, and about 909 fewer bad reviews would follow - if lateness causes them. Five percent is illustrative, not a forecast, and there is no revenue figure, because only three percent of customers re-order. Four actions: promised dates per route, starting with the Northeast; a seller hand-over SLA; the risk score in shadow mode before anyone acts on it; and carrier capacity before the known peaks. Each has a KPI that the dashboard already tracks.
+Measured: 6,534 late orders, and 3,983 of the reviewed ones got one or two stars. Projected, on assumptions: if the late rate fell from 6.8% to five percent, about 1,710 fewer orders would have been late over these two years, and about 909 fewer bad reviews would follow - if lateness causes them. Five percent is illustrative, not a forecast, and there is no revenue figure, because only three percent of customers re-order. Four actions: promised dates per route, starting with the Northeast; a seller hand-over SLA; both risk scores in shadow mode, keeping the better one, before anyone acts on them; and carrier capacity before the known peaks. Each has a KPI that the dashboard already tracks.
 
-## 13. Risks, limitations and next steps  (~74 s, cumulative 11:20)
+## 13. Risks, limitations and next steps  (~74 s, cumulative 11:30)
 
 Limitations: the data is observational, so the review effect is an association; it is one marketplace over two years without carrier or weather data; and the prediction signal is modest and shifts between periods. I also disclose that the test period was scored in three earlier attempts: two before the final protocol was fixed, and one with the feature defect described below. Not done: the report and the security roles have not been checked in the Fabric portal itself, the DAX Studio engine-split trace was not captured, refresh time did not improve, and the late data drop has not arrived - the pipeline is ready for it. Running the models in Fabric showed that two tie-breaks in the feature code depended on the order of the input rows; that was fixed and the models re-trained with the same protocol, and Fabric now builds exactly the same dataset. Next: check the report and roles in Fabric, load the late drop through the Fabric pipeline and re-score the model, and A/B test route-based promises.
 
-## 14. AI use and reproducibility  (~51 s, cumulative 12:11)
+## 14. AI use and reproducibility  (~51 s, cumulative 12:20)
 
 How this was built: an AI coding assistant, Claude by Anthropic, wrote and executed the code, tests, notebooks, Power BI files, documentation and this deck from my specification. Three safeguards. No number was typed by hand: slides and documents read the result files. Mistakes along the way - such as a model-selection protocol that had to change - are logged in the AI usage log. And everything reproduces with four commands, with fixed seeds, frozen versions, MLflow runs and checksums. Tests: 72 passed, 1 expected failure (decision tree below the 0.6 ROC bar, kept visible). My part was the specification, the review, and being able to explain each step. Thank you - I am happy to take questions.
 
-**Total: about 12.2 minutes.**
+**Total: about 12.3 minutes.**
 
 ## Q&A preparation (short answers; full question bank in `documentation/viva_preparation.md`)
 

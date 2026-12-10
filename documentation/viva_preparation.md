@@ -528,7 +528,8 @@ the AI agent on your laptop; re-run at least one yourself before the viva.  Item
 * **Technical:** See the numbers in the project column.
 * **In this project:** 1-2 star share 62.4% late vs 9.3% on time (risk ratio 6.7); Northeast late 12.7% vs
   Southeast 6.1% (2.1x), worst state AL (21.4%); late-rate peaks Nov 2017 12%, Feb 2018 14%, Mar 2018 19%; 9 of 627 sellers with
-  30+ orders are late more than 20% of the time; the riskiest 10% of orders hold 25.0% of late orders.
+  30+ orders are late more than 20% of the time; the riskiest 10% of orders hold 25.0% of late orders with logistic
+  regression (best on test) and 23.2% with LightGBM (the model chosen in advance by cross-validation).
 * **Follow-up:** *Which finding surprised you?* - That the average promise is generous (23.7 days vs a
   10.2-day median): the issue is specific routes and peaks, not the average.
 

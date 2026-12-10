@@ -38,3 +38,17 @@ Thumbs.db
 *.pfx
 *.pem
 fabric/deploy/deployment.json
+
+# Added before the first GitHub push (2026-12-10): protective rules for files that may appear later
+.env.*
+!.env.example
+kaggle.json
+*.key
+*.p12
+**/mlruns/
+node_modules/
+.vscode/
+.idea/
+desktop.ini
+*.tmp
+*.bak

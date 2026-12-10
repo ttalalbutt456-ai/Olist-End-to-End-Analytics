@@ -528,7 +528,8 @@ the AI agent on your laptop; re-run at least one yourself before the viva.  Item
 * **Technical:** See the numbers in the project column.
 * **In this project:** 1-2 star share {neg_late} late vs {neg_on} on time (risk ratio {rr}); Northeast late {ne} vs
   Southeast {se} ({ne_se}x), worst state {worst_state}; late-rate peaks {peaks}; {sellers_bad} of {sellers30} sellers with
-  30+ orders are late more than 20% of the time; the riskiest 10% of orders hold {lr_recall} of late orders.
+  30+ orders are late more than 20% of the time; the riskiest 10% of orders hold {lr_recall} of late orders with logistic
+  regression (best on test) and {lgb_recall} with LightGBM (the model chosen in advance by cross-validation).
 * **Follow-up:** *Which finding surprised you?* - That the average promise is generous ({est_days} days vs a
   {med_days}-day median): the issue is specific routes and peaks, not the average.
 

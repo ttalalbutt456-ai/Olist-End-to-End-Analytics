@@ -101,3 +101,17 @@
 2026-12-10 03:56:39,543 | INFO | ingestion | sellers: olist_sellers_dataset.csv rows=2 cols=5 status=SUCCEEDED_WITH_WARNINGS
 2026-12-10 03:56:39,687 | INFO | ingestion | Ingestion batch=bad mode=append source=C:\Users\umair\AppData\Local\Temp\pytest-of-umair\pytest-156\test_batch_missing_contract_co0\bad
 2026-12-10 03:56:39,691 | ERROR | ingestion | sellers: Missing contract columns: ['seller_state']
+2026-12-10 14:30:53,999 | INFO | ingestion | Ingestion batch=b0_initial mode=overwrite source=C:\Users\umair\AppData\Local\Temp\pytest-of-umair\pytest-157\test_append_batch_latest_wins_0\initial
+2026-12-10 14:30:54,177 | INFO | ingestion | sellers: olist_sellers_dataset.csv rows=50 cols=4 status=SUCCEEDED
+2026-12-10 14:30:54,224 | INFO | ingestion | Ingestion batch=b1_drop mode=append source=C:\Users\umair\AppData\Local\Temp\pytest-of-umair\pytest-157\test_append_batch_latest_wins_0\drop1
+2026-12-10 14:30:54,226 | WARNING | ingestion | sellers: Schema drift - new columns carried through: ['seller_tier']
+2026-12-10 14:30:54,284 | INFO | ingestion | sellers: olist_sellers_dataset.csv rows=2 cols=5 status=SUCCEEDED_WITH_WARNINGS
+2026-12-10 14:30:54,395 | INFO | ingestion | Ingestion batch=bad mode=append source=C:\Users\umair\AppData\Local\Temp\pytest-of-umair\pytest-157\test_batch_missing_contract_co0\bad
+2026-12-10 14:30:54,398 | ERROR | ingestion | sellers: Missing contract columns: ['seller_state']
+2026-12-10 14:53:54,084 | INFO | ingestion | Ingestion batch=b0_initial mode=overwrite source=C:\Users\umair\AppData\Local\Temp\pytest-of-umair\pytest-158\test_append_batch_latest_wins_0\initial
+2026-12-10 14:53:54,207 | INFO | ingestion | sellers: olist_sellers_dataset.csv rows=50 cols=4 status=SUCCEEDED
+2026-12-10 14:53:54,232 | INFO | ingestion | Ingestion batch=b1_drop mode=append source=C:\Users\umair\AppData\Local\Temp\pytest-of-umair\pytest-158\test_append_batch_latest_wins_0\drop1
+2026-12-10 14:53:54,233 | WARNING | ingestion | sellers: Schema drift - new columns carried through: ['seller_tier']
+2026-12-10 14:53:54,268 | INFO | ingestion | sellers: olist_sellers_dataset.csv rows=2 cols=5 status=SUCCEEDED_WITH_WARNINGS
+2026-12-10 14:53:54,326 | INFO | ingestion | Ingestion batch=bad mode=append source=C:\Users\umair\AppData\Local\Temp\pytest-of-umair\pytest-158\test_batch_missing_contract_co0\bad
+2026-12-10 14:53:54,328 | ERROR | ingestion | sellers: Missing contract columns: ['seller_state']

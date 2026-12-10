@@ -1,6 +1,6 @@
 # Decision memo: reduce late deliveries to protect Olist's review scores
 
-***To: **Olist management   **From: **[student name], data science project (Assignment 3 + 4)   **Date: **10 December 2026   **Data: **99,441 Olist orders, 2016-09 to 2018-10*
+***To: **Olist management   **From: **Talal Saleem Butt, data science project (Assignment 3 + 4)   **Date: **10 December 2026   **Data: **99,441 Olist orders, 2016-09 to 2018-10*
 
 ## 1. Business problem
 
@@ -11,7 +11,7 @@
 * **Lateness is concentrated. **Northeast customers are late 12.7% of the time against 6.1% in the Southeast (worst: AL 21%, MA 17%, SE 15%); late rates peaked at Nov 2017 12%, Feb 2018 14%, Mar 2018 19%.
 * **The average promise is not the problem: **24 days are promised against a median of 10 days actual. Promises fail on specific routes and in peak periods.
 * **A few sellers matter: **9 of 627 sellers with 30+ orders are late on more than 20% of them; seller lateness and review scores move together (r = -0.47).
-* **Risk can be ranked at payment approval: **on unseen orders (Apr-Aug 2018) the riskiest 10% contained 25% of late orders (10% at random). The signal is real but modest (ROC-AUC 0.74).
+* **Risk can be ranked at payment approval: **on unseen orders (Apr-Aug 2018) the riskiest 10% held 23% of late orders with LightGBM, the model chosen in advance by cross-validation (ROC-AUC 0.69), and 25% with logistic regression, the best on these orders (ROC-AUC 0.74); 10% at random. The signal is real but modest.
 
 ## 3. Statistical evidence
 
@@ -31,7 +31,7 @@ On 95,824 reviewed orders, late orders average 2.27 stars against 4.29; 62.4% of
 |---|---|---|---|
 | 1 | Set promised dates per route from delivery history, starting with Northeast and North; A/B test against today's promises | Logistics, product | Late rate by region; conversion |
 | 2 | Seller hand-over SLA; review the 9 chronically late sellers | Seller operations | Seller late rate (30+ orders) |
-| 3 | Run the risk score in shadow mode for 4-8 weeks, then contact the riskiest 10% of orders proactively | Data team, customer service | Share of late orders in the top 10% |
+| 3 | Run both risk scores in shadow mode for 4-8 weeks and keep the one that ranks better, then contact the riskiest 10% proactively | Data team, customer service | Share of late orders in the top 10% |
 | 4 | Plan carrier capacity before Black Friday and the first quarter | Logistics | Monthly late rate |
 
 **Decision requested: **approve action 1 as a one-quarter controlled pilot and actions 2-4 as low-cost operational changes; review the results after the quarter.

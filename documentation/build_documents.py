@@ -68,6 +68,10 @@ TARGET = 0.05                                                     # illustrative
 AVOID_LATE = LATE - TARGET * DELIVERED
 AVOID_NEG = AVOID_LATE * CH["risk_difference"]
 LR, SEL = COMP.loc["logistic_regression"], COMP.loc[ML["selected_model"]]
+AUTHOR = "Talal Saleem Butt"                                     # presenter / author of the submission
+# The memo and the deck name the two models in words; stop if the results no longer match those words.
+assert ML["selected_model"] == "gradient_boosting_lightgbm", ML["selected_model"]
+assert COMP["test_pr_auc"].drop("baseline_random").idxmax() == "logistic_regression"
 ne, se = REGION.loc["Northeast", "late_rate"], REGION.loc["Southeast", "late_rate"]
 m = MONTHLY[(MONTHLY["purchase_month"] >= "2017-01-01") & (MONTHLY["purchase_month"] <= "2018-08-01")]
 PEAKS = m.nlargest(3, "late_rate").sort_values("purchase_month")
@@ -211,7 +215,7 @@ def to_docx(blocks, path: Path, body=11):
             sp = d.add_paragraph()
             fmt_par(sp, after=0)
             sp.add_run().font.size = Pt(3)
-    d.core_properties.author = "Olist analytics project"
+    d.core_properties.author = AUTHOR
     d.core_properties.title = path.stem.replace("_", " ")
     d.save(path)
 
@@ -248,7 +252,7 @@ peaks = ", ".join(f"{pd.Timestamp(r.purchase_month):%b %Y} {pct(r.late_rate, 0)}
 ws = EDA["worst_states_late_rate"]
 memo = [
     ("title", "Decision memo: reduce late deliveries to protect Olist's review scores"),
-    ("meta", [("To: ", "b"), "Olist management   ", ("From: ", "b"), "[student name], data science project (Assignment 3 + 4)   ",
+    ("meta", [("To: ", "b"), "Olist management   ", ("From: ", "b"), f"{AUTHOR}, data science project (Assignment 3 + 4)   ",
               ("Date: ", "b"), f"{date.today():%d %B %Y}   ", ("Data: ", "b"),
               f"{K['orders_total']:,} Olist orders, {K['period_start'][:7]} to {K['period_end'][:7]}"]),
     ("h", "1. Business problem"),
@@ -264,9 +268,10 @@ memo = [
            [("A few sellers matter: ", "b"), f"{EDA['sellers_30plus_late_rate_gt_20pct']} of {EDA['sellers_30plus_orders']} sellers "
             f"with 30+ orders are late on more than 20% of them; seller lateness and review scores move together "
             f"(r = {EDA['corr_seller_late_rate_vs_avg_review']:.2f})."],
-           [("Risk can be ranked at payment approval: ", "b"), f"on unseen orders (Apr-Aug 2018) the riskiest 10% contained "
-            f"{pct(LR['test_recall_at_top10pct'], 0)} of late orders (10% at random). The signal is real but modest "
-            f"(ROC-AUC {LR['test_roc_auc']:.2f})."]]),
+           [("Risk can be ranked at payment approval: ", "b"), f"on unseen orders (Apr-Aug 2018) the riskiest 10% held "
+            f"{pct(SEL['test_recall_at_top10pct'], 0)} of late orders with LightGBM, the model chosen in advance by cross-validation "
+            f"(ROC-AUC {SEL['test_roc_auc']:.2f}), and {pct(LR['test_recall_at_top10pct'], 0)} with logistic regression, the best "
+            f"on these orders (ROC-AUC {LR['test_roc_auc']:.2f}); 10% at random. The signal is real but modest."]]),
     ("h", "3. Statistical evidence"),
     ("p", [f"On {ST['n_total']:,} reviewed orders, late orders average {ST['descriptives']['late']['mean']:.2f} stars against "
            f"{ST['descriptives']['on_time']['mean']:.2f}; {pct(CH['negative_rate_late'])} of them get 1-2 stars against "
@@ -289,7 +294,7 @@ memo = [
             "Logistics, product", "Late rate by region; conversion"],
            ["2", f"Seller hand-over SLA; review the {EDA['sellers_30plus_late_rate_gt_20pct']} chronically late sellers",
             "Seller operations", "Seller late rate (30+ orders)"],
-           ["3", "Run the risk score in shadow mode for 4-8 weeks, then contact the riskiest 10% of orders proactively",
+           ["3", "Run both risk scores in shadow mode for 4-8 weeks and keep the one that ranks better, then contact the riskiest 10% proactively",
             "Data team, customer service", "Share of late orders in the top 10%"],
            ["4", "Plan carrier capacity before Black Friday and the first quarter", "Logistics", "Monthly late rate"]],
      [0.3, 3.9, 1.3, 1.27], 10),
@@ -509,7 +514,7 @@ def viva_values() -> dict:
         "rls_pass": int((RLS["result"] == "PASS").sum()), "rls_n": len(RLS),
         "rand_pr": f"{g('baseline_random')['test_pr_auc']:.3f}", "lr_pr": f"{LR['test_pr_auc']:.3f}",
         "lr_pr_ci": cib(LR["test_pr_auc_ci"], 3), "lr_roc": f"{LR['test_roc_auc']:.3f}", "lr_cv": f"{LR['mean_cv_pr_auc']:.3f}",
-        "lr_recall": pct(LR["test_recall_at_top10pct"]), "lr_prec": pct(LR["test_precision_at_top10pct"]),
+        "lr_recall": pct(LR["test_recall_at_top10pct"]), "lgb_recall": pct(SEL["test_recall_at_top10pct"]), "lr_prec": pct(LR["test_precision_at_top10pct"]),
         "lr_lift": f"{LR['test_pr_auc_lift']:.1f}", "lgb_cv": f"{g('gradient_boosting_lightgbm')['mean_cv_pr_auc']:.3f}",
         "lgb_pr": f"{g('gradient_boosting_lightgbm')['test_pr_auc']:.3f}", "lgb_roc": f"{g('gradient_boosting_lightgbm')['test_roc_auc']:.3f}",
         "lgb_diff_ci": cib(g("gradient_boosting_lightgbm")["pr_auc_diff_vs_logreg_ci"], 3),

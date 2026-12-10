@@ -13,8 +13,9 @@ does that cost in customer satisfaction, and can risky orders be flagged when th
 * Late orders get a 1-2 star review {neg_late} of the time against {neg_on} for on-time orders (risk ratio {rr},
   95% CI {rr_ci}). The gap remains after controls: adjusted odds ratio {aor} (95% CI {aor_ci}). This is an
   association in observational data, not a proven causal effect.
-* A model scored at payment approval puts {lr_recall} of late orders in the riskiest 10% (test PR-AUC {lr_pr},
-  {lr_lift}x the no-skill rate). That is useful for triage, not for exact prediction.
+* Scored at payment approval, logistic regression (best on the test period) puts {lr_recall} of late orders in the
+  riskiest 10% (test PR-AUC {lr_pr}, {lr_lift}x the no-skill rate); LightGBM, the model chosen in advance by
+  cross-validation, puts {lgb_recall} there (test PR-AUC {lgb_pr}). That is useful for triage, not for exact prediction.
 * The optimised Power BI model is {size_cut}% smaller ({size_b} -> {size_o} MB) and the slowest visual's query fell
   from {q06_b} ms to {q06_o} ms (Performance Analyzer: {pa_seller_b} s -> {pa_seller_o} s for the visual), with
   identical results for all {n_measures_common} shared measures. Tabular Editor's Best Practice Analyzer findings fell

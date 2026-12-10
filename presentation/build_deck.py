@@ -91,6 +91,10 @@ FEATURE_TEXT = {"orders_last_7d": "orders in last 7 days (demand surge)", "promi
                 "platform_late_rate_14d": "platform late rate, last 14 days", "distance_km": "seller-customer distance"}
 SELECTED = ML["selected_model"]
 best_test = COMP["test_pr_auc"].drop("baseline_random").idxmax()
+AUTHOR = "Talal Saleem Butt"                                     # presenter / author of the submission
+# The memo and the deck name the two models in words; stop if the results no longer match those words.
+assert ML["selected_model"] == "gradient_boosting_lightgbm", ML["selected_model"]
+assert COMP["test_pr_auc"].drop("baseline_random").idxmax() == "logistic_regression"
 
 
 def pct(x, d=1):
@@ -152,7 +156,7 @@ tiles = [(f"{K['orders_total']:,}", f"orders, {K['period_start'][:7]} to {K['per
          (f"{CH['risk_ratio']:.1f}x", f"the 1-2 star rate of on-time orders ({pct(NEG_ON, 0)})")]
 for i, (v, lab) in enumerate(tiles):
     stat(s, MARGIN + IN(i * 4.1), IN(4.55), IN(3.8), IN(1.35), v, lab, value_color=WHITE, fill=NAVY2, size=34, label_size=14)
-text(s, MARGIN, IN(6.45), IN(8), IN(0.35), "Presented by: [student name]   |   Data: Olist Brazilian e-commerce public dataset (Kaggle)",
+text(s, MARGIN, IN(6.45), IN(8), IN(0.35), f"Presented by: {AUTHOR}   |   Data: Olist Brazilian e-commerce public dataset (Kaggle)",
      size=13, color=ICE)
 add_notes(s, "1. Title and business question", f"""
 This project answers one business question about Olist, a Brazilian online marketplace: where and why are orders
@@ -180,8 +184,9 @@ rows = [
                                           f"{pct(NEG_ON, 0)}); the gap holds after controlling for region, value, payment and month "
                                           f"(adjusted odds ratio {ST['logistic_regression']['adjusted_odds_ratio_late']:.1f})."]),
     (pct(lr["test_recall_at_top10pct"], 0), BLUE, [("Risk can be ranked, not predicted exactly: ", {"bold": True}),
-                                                   f"scoring orders at payment approval, the riskiest 10% contain {pct(lr['test_recall_at_top10pct'], 0)} "
-                                                   f"of late orders (10% at random); best test ROC-AUC {lr['test_roc_auc']:.2f}."]),
+                                                   f"at payment approval, the riskiest 10% hold {pct(lr['test_recall_at_top10pct'], 0)} of late "
+                                                   f"orders with logistic regression (best on test) and {pct(COMP.loc[SELECTED, 'test_recall_at_top10pct'], 0)} "
+                                                   f"with LightGBM (chosen in advance by CV); 10% at random."]),
     (f"-{size_cut * 100:.0f}%", GREEN, [("Power BI model optimised: ", {"bold": True}),
                                         f"{SIZE.loc['baseline', 'total_mb']:.1f} MB to {SIZE.loc['optimized', 'total_mb']:.1f} MB; "
                                         f"slowest visual query {q06['baseline'] / 1000:.0f} s to {q06['optimized'] / 1000:.1f} s; "
@@ -195,17 +200,18 @@ for i, (big, col, body) in enumerate(rows):
 card(s, MARGIN, IN(6.0), IN(12.13), IN(0.82), fill=NAVY)
 text(s, MARGIN + IN(0.25), IN(6.0), IN(11.6), IN(0.82),
      [[("Recommendation: ", {"bold": True, "color": WHITE}),
-       "set delivery promises per route from history, enforce a seller hand-over SLA, and pilot the risk score in shadow "
-       "mode before acting on it."]], size=16, color=ICE, anchor=MSO_ANCHOR.MIDDLE, spacing_after=0)
+       "set delivery promises per route from history, enforce a seller hand-over SLA, and pilot both risk scores in "
+       "shadow mode before acting on them."]], size=16, color=ICE, anchor=MSO_ANCHOR.MIDDLE, spacing_after=0)
 footer(s, 2, "Sources: eda_summary.json, statistical_results.json, model_comparison.csv, optimization_results.md")
 add_notes(s, "2. Executive summary", f"""
 Four findings. One: {LATE:,} orders were late, and Northeast customers are late {ne / se:.1f} times as often as
 Southeast customers. Two: a late order is {CH['risk_ratio']:.1f} times as likely to get one or two stars, and the gap
-survives a regression with controls. Three: a model scored at payment approval puts
-{pct(lr['test_recall_at_top10pct'], 0)} of late orders into the riskiest ten percent - useful for triage, not for exact
-prediction. Four: the Power BI model is {size_cut * 100:.0f} percent smaller and the slowest visual went from about
+survives a regression with controls. Three: scored at payment approval, logistic regression - the best model on the
+test period - puts {pct(lr['test_recall_at_top10pct'], 0)} of late orders into the riskiest ten percent; LightGBM, the model
+chosen in advance by cross-validation, puts {pct(COMP.loc[SELECTED, 'test_recall_at_top10pct'], 0)} there. Useful for
+triage, not for exact prediction. Four: the Power BI model is {size_cut * 100:.0f} percent smaller and the slowest visual went from about
 {q06['baseline'] / 1000:.0f} seconds to a fraction of a second, with identical results. Hence the recommendation:
-promises per route, a seller hand-over SLA, and a shadow pilot of the risk score.""")
+promises per route, a seller hand-over SLA, and a shadow pilot of both risk scores.""")
 
 # ================================================================== 3. Business context / KPIs
 s = blank(prs)
@@ -542,7 +548,7 @@ bullets(s, MARGIN + IN(0.22), IN(1.9), IN(5.55), IN(1.65),
         [f"{LATE:,} late orders; {CH['contingency']['late_negative']:,} of the reviewed ones got 1-2 stars",
          f"1-2 star share: late {pct(NEG_LATE)} vs on time {pct(NEG_ON)} ({RISK_DIFF * 100:.0f} points)",
          f"{EDA['sellers_30plus_late_rate_gt_20pct']} sellers with 30+ orders are late on more than 20% of them",
-         f"Risk score: top 10% holds {pct(bt['test_recall_at_top10pct'], 0)} of late orders (test)"], size=13, gap=3)
+         f"Top 10% risk scores hold {pct(bt['test_recall_at_top10pct'], 0)} of late orders (logistic regression; LightGBM {pct(sel['test_recall_at_top10pct'], 0)})"], size=13, gap=3)
 card(s, MARGIN + IN(6.18), IN(1.35), IN(5.95), IN(2.05), fill=CARD, line=ORANGE)
 text(s, MARGIN + IN(6.4), IN(1.48), IN(5.5), IN(0.4), "PROJECTED (illustrative - rests on assumptions)", size=14, bold=True, color=ORANGE)
 bullets(s, MARGIN + IN(6.4), IN(1.9), IN(5.55), IN(1.65),
@@ -557,8 +563,9 @@ recs = [["Action", "Evidence", "KPI to track"],
         ["2. Seller hand-over SLA; coach or limit chronic late sellers",
          f"{EDA['sellers_30plus_late_rate_gt_20pct']} sellers > 20% late; seller late rate vs review r = {EDA['corr_seller_late_rate_vs_avg_review']:.2f}",
          "Seller late rate (30+ orders)"],
-        ["3. Pilot the risk score in shadow mode; then proactive contact for the riskiest 10%",
-         f"Catches ~{pct(bt['test_recall_at_top10pct'], 0)} of late orders at 10% workload", "Recall@10% on matured orders"],
+        ["3. Shadow-pilot both risk scores, keep the better one; then contact the riskiest 10%",
+         f"Catches ~{pct(sel['test_recall_at_top10pct'], 0)}-{pct(bt['test_recall_at_top10pct'], 0)} of late orders at 10% workload (LightGBM / logistic regression)",
+         "Recall@10% on matured orders"],
         ["4. Add carrier capacity before Black Friday and Q1", "Late rate peaks of 12-19% (Nov 2017, Feb-Mar 2018)", "Monthly late rate"]]
 table(s, MARGIN, IN(3.65), IN(12.13), recs, col_w=[5.0, 4.63, 2.5], font=13, row_h=0.64, left_cols=(0, 1, 2))
 footer(s, 12, "Projection = (late orders - 5% x deliveries) x risk difference in 1-2 star share. Sources: fact_orders, statistical_results.json")
@@ -568,7 +575,7 @@ Projected, on assumptions: if the late rate fell from {pct(LATE_RATE)} to five p
 orders would have been late over these two years, and about {AVOIDED_NEG:,.0f} fewer bad reviews would follow - if
 lateness causes them. Five percent is illustrative, not a forecast, and there is no revenue figure, because only three
 percent of customers re-order. Four actions: promised dates per route, starting with the Northeast; a seller hand-over
-SLA; the risk score in shadow mode before anyone acts on it; and carrier capacity before the known peaks. Each has a
+SLA; both risk scores in shadow mode, keeping the better one, before anyone acts on them; and carrier capacity before the known peaks. Each has a
 KPI that the dashboard already tracks.""")
 
 # ================================================================== 13. Risks / limitations / next steps
@@ -648,6 +655,8 @@ are logged in the AI usage log. And everything reproduces with four commands, wi
 MLflow runs and checksums. {tests_line}. My part was the specification, the review, and being able to explain each
 step. Thank you - I am happy to take questions.""")
 
+prs.core_properties.author = AUTHOR
+prs.core_properties.last_modified_by = ""   # python-pptx template default otherwise
 prs.save(OUT_PPTX)
 
 # ----------------------------------------------------------------------------------------------- presentation script
